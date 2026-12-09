@@ -92,6 +92,18 @@
       z-index: 40;
       animation: petalFloat 10s linear infinite;
     }
+
+    /* 行程可愛小圖案微動畫 */
+    @keyframes kawaiiBounce {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-3px) rotate(2deg); }
+    }
+    .kawaii-mascot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: kawaiiBounce 2.8s ease-in-out infinite;
+    }
   </style>
 </head>
 <body>
@@ -112,11 +124,11 @@
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <h1 id="trip-title-display" onclick="window.momoApp.editTripTitle()" class="font-black text-base text-[#2D1E22] truncate cursor-pointer hover:opacity-80">
-                2026 九州粉紅生日之旅 🎂
+                202612 生日九州之旅 🎂
               </h1>
               <i data-lucide="edit-3" class="w-3.5 h-3.5 theme-deep-text shrink-0"></i>
             </div>
-            <p class="text-[11px] text-[#6B4F56] font-medium">もも旅 MomoTabi · 可愛日系旅遊手帳</p>
+            <p class="text-[11px] text-[#6B4F56] font-medium">もも旅 MomoTabi · 可愛日系粉色旅遊手帳</p>
           </div>
         </div>
 
@@ -129,7 +141,7 @@
       <!-- 快捷工具列：版面顏色選擇 + 匯入/匯出 Word & PDF -->
       <div class="flex items-center justify-between gap-1.5 mt-3 pt-2.5 border-t theme-border overflow-x-auto no-scrollbar">
         <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="window.momoApp.openThemeModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl sakura-gradient text-[11px] font-black cursor-pointer shrink-0 transition shadow-2xs">
+          <button onclick="window.momoApp.openThemeModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl sakura-gradient text-[#2D1E22] text-[11px] font-black cursor-pointer shrink-0 transition shadow-2xs">
             <i data-lucide="palette" class="w-3.5 h-3.5"></i>
             <span>版面顏色</span>
           </button>
@@ -190,7 +202,7 @@
     // 1. 儲存版本號、預設主題調色盤與 LocalStorage 持久化引擎
     // =========================================================================
     const STORAGE_KEY = 'momotabi_pink_planner_data';
-    const DATA_VERSION = '1.1.0';
+    const DATA_VERSION = '1.2.0';
 
     const THEME_PALETTES = {
       sakura: {
@@ -260,11 +272,115 @@
       }
     };
 
+    // 符合旅遊行程的可愛 SVG 小圖案庫（飛機 / 美食 / 景點 / 購物 / 住宿 / 交通）
+    const TRIP_ICONS = {
+      plane: {
+        label: '✈️ 航班飛機',
+        emoji: '✈️',
+        svg: (size = 32) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="航班">
+            <circle cx="32" cy="32" r="24" fill="#E7F5FF" stroke="#2D1E22" stroke-width="2.3"/>
+            <path d="M16 36L26 34L36 18L40 19L35 33L47 31L51 25L54 26L52 34L54 38L51 39L47 36L35 39L41 51L37 52L27 40L18 41L16 36Z" fill="#FF85A1" stroke="#2D1E22" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        `
+      },
+      food: {
+        label: '🍜 美食餐飲',
+        emoji: '🍜',
+        svg: (size = 32) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="美食">
+            <circle cx="32" cy="32" r="24" fill="#FFF4E6" stroke="#2D1E22" stroke-width="2.3"/>
+            <path d="M16 31H48C48 41 41 47 32 47C23 47 16 41 16 31Z" fill="#FF922B" stroke="#2D1E22" stroke-width="2.2"/>
+            <path d="M22 31C22 25 26 22 26 18M32 31C32 24 36 22 36 17M41 31C41 26 44 24 44 20" stroke="#C2255C" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M24 50H40" stroke="#2D1E22" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      scenic: {
+        label: '🗻 景點打卡',
+        emoji: '🗻',
+        svg: (size = 32) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="景點">
+            <circle cx="32" cy="32" r="24" fill="#EBFBEE" stroke="#2D1E22" stroke-width="2.3"/>
+            <path d="M14 45L28 21L35 31L40 24L50 45H14Z" fill="#69DB7C" stroke="#2D1E22" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M24 28L28 21L32 28L29 30L27 28L24 28Z" fill="#FFFFFF" stroke="#2D1E22" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        `
+      },
+      shopping: {
+        label: '🛍️ 購物手信',
+        emoji: '🛍️',
+        svg: (size = 32) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="購物">
+            <circle cx="32" cy="32" r="24" fill="#FFF0F6" stroke="#2D1E22" stroke-width="2.3"/>
+            <path d="M20 25H44L46 48H18L20 25Z" fill="#F783AC" stroke="#2D1E22" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M26 25V21C26 17.7 28.7 15 32 15C35.3 15 38 17.7 38 21V25" stroke="#2D1E22" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      hotel: {
+        label: '🏨 酒店住宿',
+        emoji: '🏨',
+        svg: (size = 32) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="酒店">
+            <circle cx="32" cy="32" r="24" fill="#F3F0FF" stroke="#2D1E22" stroke-width="2.3"/>
+            <rect x="20" y="18" width="24" height="30" rx="3" fill="#B197FC" stroke="#2D1E22" stroke-width="2.2"/>
+            <rect x="25" y="24" width="5" height="5" rx="1" fill="#FFF9DB" stroke="#2D1E22" stroke-width="1.5"/>
+            <rect x="34" y="24" width="5" height="5" rx="1" fill="#FFF9DB" stroke="#2D1E22" stroke-width="1.5"/>
+            <rect x="25" y="33" width="5" height="5" rx="1" fill="#FFF9DB" stroke="#2D1E22" stroke-width="1.5"/>
+            <rect x="34" y="33" width="5" height="5" rx="1" fill="#FFF9DB" stroke="#2D1E22" stroke-width="1.5"/>
+          </svg>
+        `
+      },
+      transit: {
+        label: '🚃 交通移動',
+        emoji: '🚃',
+        svg: (size = 32) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="交通">
+            <circle cx="32" cy="32" r="24" fill="#FFF9DB" stroke="#2D1E22" stroke-width="2.3"/>
+            <rect x="21" y="17" width="22" height="26" rx="6" fill="#FFD43B" stroke="#2D1E22" stroke-width="2.2"/>
+            <rect x="25" y="22" width="14" height="9" rx="2" fill="#E7F5FF" stroke="#2D1E22" stroke-width="1.8"/>
+            <circle cx="26" cy="38" r="2.2" fill="#2D1E22"/>
+            <circle cx="38" cy="38" r="2.2" fill="#2D1E22"/>
+            <path d="M24 47L20 51M40 47L44 51" stroke="#2D1E22" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        `
+      }
+    };
+
+    const MASCOT_KEYS = Object.keys(TRIP_ICONS);
+
+    function getMascotSvg(mascotType = 'scenic', size = 34) {
+      const cfg = TRIP_ICONS[mascotType] || TRIP_ICONS.scenic;
+      return cfg.svg(size);
+    }
+
+    // AI 智慧餐廳推薦資料庫（依食物種類分類，附人氣與距離）
+    const AI_FOOD_SUGGESTIONS = {
+      breakfast: [
+        { foodType: '日式定食・飯糰', name: '食堂 おわん 精緻和食早餐', popularity: '★★★★★ 人氣 4.9', distance: '距酒店 650m (步行 8 分鐘)', note: '現煮土鍋白飯與日式小菜，元氣滿分' },
+        { foodType: '西式咖啡・烘培', name: 'Doutor Cafe 博多早餐套餐', popularity: '★★★★☆ 人氣 4.7', distance: '距酒店 750m (步行 9 分鐘)', note: '現烤熱壓吐司與香醇咖啡' },
+        { foodType: '美式快食・輕食', name: 'McDonald’s 博多筑紫口早餐', popularity: '★★★★☆ 人氣 4.6', distance: '距酒店 850m (步行 10 分鐘)', note: '快速享用鬆餅早餐後準時出發' }
+      ],
+      lunch: [
+        { foodType: '九州拉麵・麵食', name: '久留米拉麵 清陽軒 / LaLaport 美食', popularity: '★★★★★ 人氣 4.8', distance: '距景點 150m (步行 2 分鐘)', note: '醇厚豚骨湯頭配香脆豬油渣' },
+        { foodType: '在地丼飯・定食', name: '草千里餐廳 阿蘇赤牛丼', popularity: '★★★★★ 人氣 4.9', distance: '草千里旁 100m (步行 2 分鐘)', note: '鮮嫩阿蘇赤牛肉搭配溫泉蛋' },
+        { foodType: '海鮮丼飯・黑豚', name: '鹿兒島港 / 水族館周邊黑豚定食', popularity: '★★★★★ 人氣 4.8', distance: '距碼頭 250m (步行 3 分鐘)', note: '道地九州鮮味與黑豚料理' }
+      ],
+      dinner: [
+        { foodType: '和牛燒肉・鍋物', name: '天神燒肉 / 博多華味鳥 慶生大餐', popularity: '★★★★★ 人氣 4.9', distance: '距酒店 800m (步行 10 分鐘)', note: '嚴選九州和牛燒肉或膠原水炊鍋' },
+        { foodType: '鄉土料理・甜品', name: '鹿兒島天文館 餐廳 / 白熊冰', popularity: '★★★★★ 人氣 4.8', distance: '天文館商圈 200m (步行 3 分鐘)', note: '品嚐薩摩黑豚與經典白熊冰' },
+        { foodType: '海鮮定食・屋台', name: '食堂光 / 博多中洲美食', popularity: '★★★★★ 人氣 4.9', distance: '距酒店 650m (步行 8 分鐘)', note: '新鮮漁獲與道地九州晚餐' }
+      ]
+    };
+
+    // 完全以附件 Word《202612生日九洲之旅_2.docx》為本建立的 6 天完整行程
     const DEFAULT_STATE = {
       version: DATA_VERSION,
       themeId: 'sakura',
       customColorHex: '#FF85A1',
-      tripTitle: '2026 九州粉紅生日之旅 🎂',
+      tripTitle: '202612 生日九州之旅 🎂',
+      hotelName: 'HOTEL TORIFITO HAKATA GION',
       activeTab: 'itinerary',
       selectedDate: '2026-12-17',
       jpyToHkdRate: 0.052,
@@ -273,118 +389,571 @@
       days: [
         {
           date: '2026-12-17',
-          label: '12/17 (四)',
-          region: '福岡・博多',
+          label: '17/12 福岡',
+          region: '福岡・博多祇園',
+          hotelName: 'HOTEL TORIFITO HAKATA GION',
+          weather: { icon: '☀️', condition: '晴朗微寒', tempMin: 6, tempMax: 13 },
           spots: [
             {
-              id: 's-101',
-              time: '13:00',
-              name: '福岡機場國際線航廈',
-              category: '交通抵達',
-              note: '國泰 CX512 抵達，領取行李與購買地鐵票',
-              mapUrl: 'https://www.google.com/maps/search/?api=1&query=Fukuoka+Airport+International+Terminal',
-              transitToNext: '搭乘免費接駁巴士至國內線，轉乘福岡地鐵空港線至「祇園站」，從【5號出口】搭乘電梯離開步行約 2 分鐘'
+              id: 'w17-1',
+              time: '08:45',
+              name: '去程航班：香港國際機場 (HKI) → 福岡機場 (FUK) [國泰 CX512]',
+              category: '首日出發航班',
+              mealSlot: 'none',
+              mascot: 'plane',
+              note: '首天出發點為機場：去程 08:45 – 13:00 HKI to FUK（國泰航空公司 CX512）',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=Fukuoka+Airport',
+              transitToNext: '14:00 – 15:30 由福岡機場 (FUK) 搭乘地鐵或接駁車前往 HOTEL TORIFITO HAKATA GION，由【祇園站 5號出口】離開步行約 2 分鐘'
             },
             {
-              id: 's-102',
-              time: '14:30',
-              name: 'HOTEL TORIFITO HAKATA GION',
-              category: '粉嫩住宿',
-              note: '辦理入住 Check-in，整理行李稍作休息',
+              id: 'w17-2',
+              time: '14:00',
+              name: 'FUK to Hotel (HOTEL TORIFITO HAKATA GION)',
+              category: '酒店移動',
+              mealSlot: 'none',
+              mascot: 'hotel',
+              note: '14:00 – 15:30 抵達博多祇園鳥居酒店並寄放/整理行李',
               mapUrl: 'https://www.google.com/maps/search/?api=1&query=HOTEL+TORIFITO+HAKATA+GION',
-              transitToNext: '從飯店正門出發，沿冷泉公園散步約 8 分鐘即可抵達（無需地鐵）'
+              transitToNext: '於酒店內辦理入住與休息後，由酒店出發步行約 10 分鐘前往食堂光'
             },
             {
-              id: 's-103',
+              id: 'w17-3',
+              time: '15:30',
+              name: 'Settle in hotel (HOTEL TORIFITO HAKATA GION)',
+              category: '酒店入住',
+              mealSlot: 'none',
+              mascot: 'hotel',
+              note: '15:30 – 17:00 酒店辦理入住與稍作休息',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=HOTEL+TORIFITO+HAKATA+GION',
+              transitToNext: '由酒店出發步行約 10 分鐘前往食堂光享用晚餐'
+            },
+            {
+              id: 'w17-4',
               time: '18:00',
-              name: '食堂光 (Shokudo Hikari) 海鮮定食',
-              category: '必吃美食',
-              note: '必點超豪華鮮魚刺身定食與明太子玉子燒',
+              name: 'Dinner @ 食堂光',
+              category: '晚餐',
+              mealSlot: 'dinner',
+              mascot: 'food',
+              note: '18:00 – 19:00 享用食堂光海鮮定食晚餐',
               mapUrl: 'https://www.google.com/maps/search/?api=1&query=食堂光+福岡',
-              transitToNext: '步行至地鐵「櫛田神社前站」搭一站至「博多站」，由【博多口】出站直通 JR 博多城 8F'
+              transitToNext: '由餐廳步行或搭地鐵至博多站，由【博多口】進入 JR 博多城 8F'
             },
             {
-              id: 's-104',
+              id: 'w17-5',
               time: '19:30',
-              name: 'Pokémon Center Fukuoka & 博多聖誕市集',
+              name: 'Pokemon Centre (JR 博多城 8F)',
               category: '購物打卡',
-              note: '逛 JR 博多城 8F 寶可夢中心，20:30 到 1F 站前廣場看藍色聖誕燈海',
+              mealSlot: 'none',
+              mascot: 'shopping',
+              note: '19:30 逛福岡 Pokemon Centre 採買限定商品',
               mapUrl: 'https://www.google.com/maps/search/?api=1&query=Pokemon+Center+Fukuoka',
-              transitToNext: ''
+              transitToNext: '搭電梯下樓至博多站前廣場，由【博多站中央改札口 / 博多口】離開前往聖誕市集'
+            },
+            {
+              id: 'w17-6',
+              time: '20:30',
+              name: '博多站聖誕市集',
+              category: '絕美景點',
+              mealSlot: 'none',
+              mascot: 'scenic',
+              note: '20:30 欣賞博多站聖誕市集燈飾與市集攤位',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=博多站聖誕市集',
+              transitToNext: '逛完市集後返回 HOTEL TORIFITO HAKATA GION 休息'
             }
           ]
         },
         {
           date: '2026-12-18',
-          label: '12/18 (五)',
+          label: '18/12 福岡',
           region: '福岡・LaLaport & 天神',
+          hotelName: 'HOTEL TORIFITO HAKATA GION',
+          weather: { icon: '⛅', condition: '多雲時晴', tempMin: 7, tempMax: 14 },
           spots: [
             {
-              id: 's-201',
-              time: '10:30',
-              name: '三井購物園區 LaLaport 福岡 (1:1 ν鋼彈)',
-              category: '購物打卡',
-              note: '與實物大 RX-93ff ν鋼彈合照、逛日系雜貨與 3F 美食廣場',
-              mapUrl: 'https://www.google.com/maps/search/?api=1&query=LaLaport+Fukuoka',
-              transitToNext: '於 LaLaport 巴士總站搭乘西鐵直達巴士至「天神大丸前」下車，由【天神地下街東6b出口】進入商圈'
+              id: 'w18-0',
+              time: '08:00',
+              name: '出發點：HOTEL TORIFITO HAKATA GION',
+              category: '出發酒店',
+              mealSlot: 'none',
+              mascot: 'hotel',
+              note: '每日出發點：由酒店出發展開本日福岡行程',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=HOTEL+TORIFITO+HAKATA+GION',
+              transitToNext: '由酒店出發步行約 6 分鐘前往早餐店'
             },
             {
-              id: 's-202',
+              id: 'w18-1',
+              time: '08:30',
+              name: 'FUK COFFEE 招牌布丁拿鐵早餐 (AI 建議)',
+              category: '早餐',
+              mealSlot: 'breakfast',
+              mascot: 'food',
+              note: '【西式咖啡・烘培】人氣 4.7 · 距酒店 450m（AI 早餐建議）',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=FUK+COFFEE+Fukuoka',
+              transitToNext: '搭西鐵巴士前往 LaLaport 福岡，由【1樓中央入口】進入'
+            },
+            {
+              id: 'w18-2',
+              time: '10:30',
+              name: 'AM: LalaPort 福岡',
+              category: '購物打卡',
+              mealSlot: 'none',
+              mascot: 'shopping',
+              note: '上午前往 LalaPort 福岡逛街與打卡',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=LaLaport+Fukuoka',
+              transitToNext: '前往 LalaPort 3F 美食區或附近餐廳享用午餐'
+            },
+            {
+              id: 'w18-3',
+              time: '13:00',
+              name: 'Lunch: LalaPort / 久留米拉麵 清陽軒 (AI 建議)',
+              category: '午餐',
+              mealSlot: 'lunch',
+              mascot: 'food',
+              note: '【九州拉麵・麵食】人氣 4.8 · 距景點 150m（LalaPort / AI 建議）',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=LaLaport+Fukuoka+美食',
+              transitToNext: '搭西鐵巴士前往天神，由【天神地下街東6b出口】離開前往天神商圈'
+            },
+            {
+              id: 'w18-4',
               time: '15:00',
-              name: '天神地下街 & 大名黑毛和牛燒肉慶生',
-              category: '必吃美食',
-              note: '天神美妝藥妝採買，晚餐享用九州黑毛和牛燒肉與天神聖誕市集',
-              mapUrl: 'https://www.google.com/maps/search/?api=1&query=天神地下街+福岡',
+              name: 'PM: 天神',
+              category: '購物打卡',
+              mealSlot: 'none',
+              mascot: 'scenic',
+              note: '下午於天神商圈逛街與探索',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=天神+福岡',
+              transitToNext: '於天神商圈步行約 6 分鐘前往燒肉餐廳'
+            },
+            {
+              id: 'w18-5',
+              time: '18:30',
+              name: 'Dinner: 天神燒肉慶生大餐 (AI 建議)',
+              category: '晚餐',
+              mealSlot: 'dinner',
+              mascot: 'food',
+              note: '【和牛燒肉・鍋物】人氣 4.9 · 距酒店 800m（天神/燒肉/AI 建議）',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=天神+燒肉+福岡',
+              transitToNext: '由燒肉店步行約 8 分鐘前往天神聖誕市集'
+            },
+            {
+              id: 'w18-6',
+              time: '20:30',
+              name: 'Night: 天神聖誕市集',
+              category: '絕美景點',
+              mealSlot: 'none',
+              mascot: 'scenic',
+              note: '夜晚逛天神聖誕市集感受節慶氣氛',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=天神聖誕市集',
+              transitToNext: '由天神聖誕市集搭地鐵或步行返回 HOTEL TORIFITO HAKATA GION'
+            },
+            {
+              id: 'w18-99',
+              time: '21:30',
+              name: '回程終點：HOTEL TORIFITO HAKATA GION',
+              category: '回程酒店',
+              mealSlot: 'none',
+              mascot: 'hotel',
+              note: '每日回程終點：返回酒店休息',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=HOTEL+TORIFITO+HAKATA+GION',
               transitToNext: ''
             }
           ]
         },
         {
           date: '2026-12-19',
-          label: '12/19 (六)',
-          region: '阿蘇火山 & 高千穗峽',
+          label: '19/12 阿蘇 Day Tour',
+          region: '阿蘇・高千穗 Day Tour',
+          hotelName: 'HOTEL TORIFITO HAKATA GION',
+          weather: { icon: '☁️', condition: '山區多雲微涼', tempMin: 2, tempMax: 10 },
           spots: [
             {
-              id: 's-301',
-              time: '07:50',
-              name: '阿蘇中岳火山口 & 草千里之濱',
-              category: '絕美景點',
-              note: '於博多站【筑紫口】福岡東方酒店前集合上車，欣賞壯麗火山與赤牛丼午餐',
-              mapUrl: 'https://www.google.com/maps/search/?api=1&query=阿蘇山草千里',
-              transitToNext: '搭乘一日遊專車前往南阿蘇秘境，下車後沿苔蘚石燈籠參道步行約 10 分鐘'
+              id: 'w19-0',
+              time: '07:00',
+              name: '出發點：HOTEL TORIFITO HAKATA GION',
+              category: '出發酒店',
+              mealSlot: 'none',
+              mascot: 'hotel',
+              note: '每日出發點：由酒店出發前往早餐與集合地點',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=HOTEL+TORIFITO+HAKATA+GION',
+              transitToNext: '由酒店步行前往早餐店，再由【博多站筑紫口】離開前往福岡東方酒店'
             },
             {
-              id: 's-302',
-              time: '13:30',
-              name: '上色見熊野座神社 & 高千穗峽谷遊船',
+              id: 'w19-1',
+              time: '07:15',
+              name: 'Breakfast: Mc-Donald',
+              category: '早餐',
+              mealSlot: 'breakfast',
+              mascot: 'food',
+              note: '享用 Mc-Donald 早餐後準備搭車',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=McDonald+博多筑紫口',
+              transitToNext: '步行約 3 分鐘前往福岡東方酒店上車點'
+            },
+            {
+              id: 'w19-2',
+              time: '07:50',
+              name: '07:50 上車去程 (福岡東方酒店)',
+              category: '交通移動',
+              mealSlot: 'none',
+              mascot: 'transit',
+              note: '07:50 於福岡東方酒店準時上車出發參加阿蘇 Day Tour',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=福岡東方酒店',
+              transitToNext: '搭乘 Day Tour 專車前往 AM 1 阿蘇山'
+            },
+            {
+              id: 'w19-3',
+              time: '10:00',
+              name: 'AM 1: 阿蘇山',
               category: '絕美景點',
-              note: '夢幻動畫聖地參拜與真名井瀑布手划船體驗，18:00 專車返回博多站筑紫口',
-              mapUrl: 'https://www.google.com/maps/search/?api=1&query=高千穂峡',
+              mealSlot: 'none',
+              mascot: 'scenic',
+              note: '觀賞阿蘇火山自然景觀',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=阿蘇山',
+              transitToNext: '搭乘專車前往 AM 2 上色見熊野座神社'
+            },
+            {
+              id: 'w19-4',
+              time: '11:00',
+              name: 'AM 2: 上色見熊野座神社',
+              category: '絕美景點',
+              mealSlot: 'none',
+              mascot: 'scenic',
+              note: '參拜秘境上色見熊野座神社',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=上色見熊野座神社',
+              transitToNext: '搭乘專車前往 AM 3 草千里海濱'
+            },
+            {
+              id: 'w19-5',
+              time: '11:45',
+              name: 'AM 3: 草千里海濱',
+              category: '絕美景點',
+              mealSlot: 'none',
+              mascot: 'scenic',
+              note: '漫步草千里草原風光',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=草千里',
+              transitToNext: '步行至草千里餐廳享用午餐'
+            },
+            {
+              id: 'w19-6',
+              time: '12:30',
+              name: 'Lunch: 草千里餐廳',
+              category: '午餐',
+              mealSlot: 'lunch',
+              mascot: 'food',
+              note: '於草千里餐廳享用午餐',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=草千里餐廳',
+              transitToNext: '搭乘專車前往 PM 1 高千穗峽谷'
+            },
+            {
+              id: 'w19-7',
+              time: '14:15',
+              name: 'PM 1: 高千穗峽谷',
+              category: '絕美景點',
+              mealSlot: 'none',
+              mascot: 'scenic',
+              note: '欣賞高千穗峽谷壯麗地形',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=高千穗峽谷',
+              transitToNext: '步行至高千穗遊船碼頭'
+            },
+            {
+              id: 'w19-8',
+              time: '15:15',
+              name: 'PM 2: 高千穗遊船',
+              category: '絕美景點',
+              mealSlot: 'none',
+              mascot: 'scenic',
+              note: '體驗高千穗峽谷遊船',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=高千穗峽谷遊船',
+              transitToNext: '18:00 準時上車回程前往博多站筑紫口'
+            },
+            {
+              id: 'w19-9',
+              time: '18:00',
+              name: '18:00 上車回程 (博多站筑紫口)',
+              category: '交通移動',
+              mealSlot: 'none',
+              mascot: 'transit',
+              note: '18:00 上車回程返回博多站筑紫口',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=博多站筑紫口',
+              transitToNext: '由博多站筑紫口離開前往晚餐餐廳'
+            },
+            {
+              id: 'w19-10',
+              time: '20:30',
+              name: 'Dinner: 博多もつ鍋 おおやま (AI 建議)',
+              category: '晚餐',
+              mealSlot: 'dinner',
+              mascot: 'food',
+              note: '【和牛燒肉・鍋物】人氣 4.9 · 距酒店 850m（AI 晚餐建議）',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=博多もつ鍋おおやま',
+              transitToNext: '晚餐後返回 HOTEL TORIFITO HAKATA GION 休息'
+            },
+            {
+              id: 'w19-99',
+              time: '21:30',
+              name: '回程終點：HOTEL TORIFITO HAKATA GION',
+              category: '回程酒店',
+              mealSlot: 'none',
+              mascot: 'hotel',
+              note: '每日回程終點：返回酒店休息',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=HOTEL+TORIFITO+HAKATA+GION',
               transitToNext: ''
             }
           ]
         },
         {
           date: '2026-12-20',
-          label: '12/20 (日)',
-          region: '鹿兒島・櫻島',
+          label: '20/12 鹿兒島',
+          region: '鹿兒島・櫻島・天文館',
+          hotelName: 'HOTEL TORIFITO HAKATA GION',
+          weather: { icon: '☀️', condition: '南國晴朗', tempMin: 8, tempMax: 16 },
           spots: [
             {
-              id: 's-401',
-              time: '10:30',
-              name: '仙巖園 & 櫻島熔岩海濱足湯',
-              category: '絕美景點',
-              note: '搭九州新幹線至鹿兒島中央站【東口】4號月台搭觀光巴士，遠眺櫻島火山與品嚐兩棒餅',
-              mapUrl: 'https://www.google.com/maps/search/?api=1&query=仙巖園+鹿兒島',
-              transitToNext: '搭乘櫻島渡輪返回鹿兒島港，步行 10 分鐘至「水族館口站」搭市電至「天文館通站」【A出口】'
+              id: 'w20-0',
+              time: '07:15',
+              name: '出發點：HOTEL TORIFITO HAKATA GION',
+              category: '出發酒店',
+              mealSlot: 'none',
+              mascot: 'hotel',
+              note: '每日出發點：由酒店出發前往早餐店與鹿兒島去程交通',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=HOTEL+TORIFITO+HAKATA+GION',
+              transitToNext: '由酒店出發步行前往 Doutor Cafe'
             },
             {
-              id: 's-402',
+              id: 'w20-1',
+              time: '07:45',
+              name: 'Breakfast: Doutor Cafe',
+              category: '早餐',
+              mealSlot: 'breakfast',
+              mascot: 'food',
+              note: '於 Doutor Cafe 享用早餐',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=Doutor+Coffee+博多',
+              transitToNext: '去程交通 (AI 建議)：由【博多站新幹線中央口】搭乘九州新幹線至鹿兒島中央站，再轉乘觀光巴士/市電前往仙巖園'
+            },
+            {
+              id: 'w20-2',
+              time: '10:30',
+              name: 'AM 1: 仙巖園',
+              category: '絕美景點',
+              mealSlot: 'none',
+              mascot: 'scenic',
+              note: '參觀鹿兒島名勝仙巖園',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=仙巖園',
+              transitToNext: '搭巴士或渡輪前往 AM 2 櫻島港'
+            },
+            {
+              id: 'w20-3',
+              time: '12:00',
+              name: 'AM 2: 櫻島港',
+              category: '絕美景點',
+              mealSlot: 'none',
+              mascot: 'scenic',
+              note: '前往櫻島港欣賞櫻島與海景',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=櫻島港',
+              transitToNext: '前往附近餐廳享用午餐'
+            },
+            {
+              id: 'w20-4',
+              time: '13:15',
+              name: 'Lunch: 鹿兒島港 / 黑豚定食 (AI 建議)',
+              category: '午餐',
+              mealSlot: 'lunch',
+              mascot: 'food',
+              note: '【海鮮丼飯・黑豚】人氣 4.8 · 距碼頭 250m（AI 午餐建議）',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=鹿兒島+黑豚+午餐',
+              transitToNext: '步行或搭市電前往 PM 鹿兒島水族館'
+            },
+            {
+              id: 'w20-5',
+              time: '15:00',
+              name: 'PM: 鹿兒島水族館',
+              category: '絕美景點',
+              mealSlot: 'none',
+              mascot: 'scenic',
+              note: '下午參觀鹿兒島水族館',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=鹿兒島水族館',
+              transitToNext: '搭鹿兒島市電至【天文館通站】離開前往天文館晚餐'
+            },
+            {
+              id: 'w20-6',
               time: '17:30',
-              name: '天文館黑豚料理 & 山形屋聖誕市集',
-              category: '必吃美食',
-              note: '品嚐六白黑豚炸豬排、白熊冰，逛山形屋百貨 2026 聖誕燈飾',
-              mapUrl: 'https://www.google.com/maps/search/?api=1&query=天文館+鹿兒島',
+              name: 'Dinner: 鹿兒島天文館 餐廳 / 吾愛人 (AI 建議)',
+              category: '晚餐',
+              mealSlot: 'dinner',
+              mascot: 'food',
+              note: '【鄉土料理・甜品】人氣 4.8 · 天文館商圈 200m（鹿兒島天文館 餐廳/AI 建議）',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=鹿兒島+天文館+餐廳',
+              transitToNext: '步行前往鹿兒島聖誕市集 / 山形屋 2026 聖誕市集'
+            },
+            {
+              id: 'w20-7',
+              time: '19:30',
+              name: 'Night: 鹿兒島聖誕市集 / 山形屋 2026聖誕市集',
+              category: '絕美景點',
+              mealSlot: 'none',
+              mascot: 'shopping',
+              note: '逛鹿兒島聖誕市集 / 山形屋 2026 聖誕市集',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=山形屋+鹿兒島',
+              transitToNext: '回程交通 (AI 建議)：由鹿兒島中央站搭乘九州新幹線返回博多站，再返回 HOTEL TORIFITO HAKATA GION'
+            },
+            {
+              id: 'w20-99',
+              time: '22:30',
+              name: '回程終點：HOTEL TORIFITO HAKATA GION',
+              category: '回程酒店',
+              mealSlot: 'none',
+              mascot: 'hotel',
+              note: '每日回程終點：由鹿兒島返回福岡酒店休息',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=HOTEL+TORIFITO+HAKATA+GION',
+              transitToNext: ''
+            }
+          ]
+        },
+        {
+          date: '2026-12-21',
+          label: '21/12 福岡',
+          region: '福岡・博多採買',
+          hotelName: 'HOTEL TORIFITO HAKATA GION',
+          weather: { icon: '⛅', condition: '晴時多雲', tempMin: 6, tempMax: 13 },
+          spots: [
+            {
+              id: 'w21-0',
+              time: '08:00',
+              name: '出發點：HOTEL TORIFITO HAKATA GION',
+              category: '出發酒店',
+              mealSlot: 'none',
+              mascot: 'hotel',
+              note: '每日出發點：由酒店出發前往食堂 おわん',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=HOTEL+TORIFITO+HAKATA+GION',
+              transitToNext: '由酒店出發步行約 8 分鐘前往食堂 おわん'
+            },
+            {
+              id: 'w21-1',
+              time: '08:30',
+              name: 'Breakfast: 食堂 おわん',
+              category: '早餐',
+              mealSlot: 'breakfast',
+              mascot: 'food',
+              note: '享用食堂 おわん 早餐',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=食堂おわん+福岡',
+              transitToNext: '步行前往博多站周邊，由【博多口】進入商場採買'
+            },
+            {
+              id: 'w21-2',
+              time: '10:30',
+              name: 'AM: Hands, Daiso、3Coins',
+              category: '購物打卡',
+              mealSlot: 'none',
+              mascot: 'shopping',
+              note: '上午逛 Hands、Daiso、3Coins 採買小物',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hands+博多',
+              transitToNext: '步行前往午餐餐廳（TBC）'
+            },
+            {
+              id: 'w21-3',
+              time: '13:00',
+              name: 'Lunch: TBC (久留米拉麵 清陽軒 AI 建議)',
+              category: '午餐',
+              mealSlot: 'lunch',
+              mascot: 'food',
+              note: '午餐 TBC（可參考 AI 建議或現場決定）',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=博多站+美食',
+              transitToNext: '前往 JR 博多城 8F Pokemon Centre'
+            },
+            {
+              id: 'w21-4',
+              time: '15:00',
+              name: 'PM: Pokemon Centre',
+              category: '購物打卡',
+              mealSlot: 'none',
+              mascot: 'shopping',
+              note: '下午再次前往 Pokemon Centre 補貨',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=Pokemon+Center+Fukuoka',
+              transitToNext: '前往晚餐餐廳（TBC）'
+            },
+            {
+              id: 'w21-5',
+              time: '18:30',
+              name: 'Dinner: TBC (博多もつ鍋 おおやま AI 建議)',
+              category: '晚餐',
+              mealSlot: 'dinner',
+              mascot: 'food',
+              note: '晚餐 TBC（可參考 AI 建議或現場決定）',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=博多+晚餐',
+              transitToNext: '晚餐後返回 HOTEL TORIFITO HAKATA GION 打包行李'
+            },
+            {
+              id: 'w21-99',
+              time: '21:00',
+              name: '回程終點：HOTEL TORIFITO HAKATA GION',
+              category: '回程酒店',
+              mealSlot: 'none',
+              mascot: 'hotel',
+              note: '每日回程終點：返回酒店整理行李準備明日回港',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=HOTEL+TORIFITO+HAKATA+GION',
+              transitToNext: ''
+            }
+          ]
+        },
+        {
+          date: '2026-12-22',
+          label: '22/12 回港',
+          region: '福岡 → 機場回港',
+          hotelName: 'HOTEL TORIFITO HAKATA GION',
+          weather: { icon: '☀️', condition: '晴朗好天氣', tempMin: 7, tempMax: 14 },
+          spots: [
+            {
+              id: 'w22-0',
+              time: '08:00',
+              name: '出發點：HOTEL TORIFITO HAKATA GION',
+              category: '出發酒店',
+              mealSlot: 'none',
+              mascot: 'hotel',
+              note: '由酒店退房出發享用最後一天早餐',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=HOTEL+TORIFITO+HAKATA+GION',
+              transitToNext: '由酒店步行前往早餐店'
+            },
+            {
+              id: 'w22-1',
+              time: '08:30',
+              name: 'Breakfast: FUK COFFEE 早餐 (AI 建議)',
+              category: '早餐',
+              mealSlot: 'breakfast',
+              mascot: 'food',
+              note: '【西式咖啡・烘培】人氣 4.7 · 距酒店 450m（AI 早餐建議）',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=FUK+COFFEE+Fukuoka',
+              transitToNext: '由酒店出發前往 AM 行程（TBC）'
+            },
+            {
+              id: 'w22-2',
+              time: '10:00',
+              name: 'AM: TBC (最後採買與整理)',
+              category: '購物打卡',
+              mealSlot: 'none',
+              mascot: 'shopping',
+              note: '上午行程 TBC，準備 12:00 前往機場',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=博多站',
+              transitToNext: '12:00 前往福岡機場 (FUK)，由【祇園站 / 博多站】搭乘地鐵空港線至福岡機場站並轉乘國際線接駁車'
+            },
+            {
+              id: 'w22-3',
+              time: '12:00',
+              name: '12:00 前往機場 (福岡機場 FUK)',
+              category: '交通移動',
+              mealSlot: 'none',
+              mascot: 'transit',
+              note: '12:00 前往福岡機場辦理登機手續',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=Fukuoka+Airport',
+              transitToNext: '於福岡機場國際線航廈辦理登機與安檢，準備搭乘回程航班'
+            },
+            {
+              id: 'w22-4',
+              time: '16:35',
+              name: '回程航班：福岡機場 (FUK) → 香港國際機場 (HKI) [國泰 CX589]',
+              category: '最後回程航班',
+              mealSlot: 'none',
+              mascot: 'plane',
+              note: '最後一天回程為機場航班：回程 16:35 – 19:40 FUK to HKI（國泰航空公司 CX589）',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport',
               transitToNext: ''
             }
           ]
@@ -393,7 +962,7 @@
       expenses: [
         {
           id: 'exp-demo-1',
-          title: '食堂光 海鮮刺身午餐',
+          title: '食堂光 晚餐代墊',
           amount: 5000,
           currency: 'JPY',
           payer: '小櫻',
@@ -405,7 +974,7 @@
         },
         {
           id: 'exp-demo-2',
-          title: '天神黑毛和牛燒肉晚餐 (各自點餐)',
+          title: '天神燒肉晚餐 (按餐點分開付)',
           amount: 6000,
           currency: 'JPY',
           payer: '小桃',
@@ -500,84 +1069,104 @@
     }
 
     // =========================================================================
-    // 2. 輔助格式化與分帳結算數學核心
+    // 2. 雙幣種換算與多天多項目互相代墊結算引擎
     // =========================================================================
-    const fmtNum = (n) => new Intl.NumberFormat('zh-HK', { maximumFractionDigits: 1 }).format(Number(n) || 0);
+    function fmtNum(n) {
+      const num = Number(n) || 0;
+      return Number.isInteger(num) ? num.toLocaleString('en-US') : num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
 
-    function formatDualCurrency(amount, baseCurrency) {
+    function toJpy(amount, currency) {
       const rate = Number(appState.jpyToHkdRate) || 0.052;
-      if (baseCurrency === 'HKD') {
-        const hkd = Number(amount) || 0;
-        const jpy = rate > 0 ? hkd / rate : 0;
-        return `HK$${fmtNum(hkd)} <span class="text-[11px] font-medium text-[#6B4F56]">(約 ¥${fmtNum(jpy)})</span>`;
+      const val = Number(amount) || 0;
+      if (currency === 'HKD') return rate > 0 ? val / rate : 0;
+      return val;
+    }
+
+    function formatDualCurrency(amount, currency) {
+      const rate = Number(appState.jpyToHkdRate) || 0.052;
+      const val = Number(amount) || 0;
+      if (currency === 'JPY') {
+        const hkdVal = val * rate;
+        return `¥${fmtNum(val)}  (≈ HK$${fmtNum(hkdVal)})`;
       } else {
-        const jpy = Number(amount) || 0;
-        const hkd = jpy * rate;
-        return `¥${fmtNum(jpy)} <span class="text-[11px] font-medium text-[#6B4F56]">(約 HK$${fmtNum(hkd)})</span>`;
+        const jpyVal = rate > 0 ? Math.round(val / rate) : 0;
+        return `HK$${fmtNum(val)}  (≈ ¥${fmtNum(jpyVal)})`;
       }
     }
 
     function calculateUnsettledBalance() {
-      const rate = Number(appState.jpyToHkdRate) || 0.052;
-      const netJpyByPerson = {};
-      appState.members.forEach((m) => { netJpyByPerson[m] = 0; });
+      const unsettled = appState.expenses.filter((e) => !e.settled);
+      const netBalanceJpy = {};
+      appState.members.forEach((m) => { netBalanceJpy[m] = 0; });
 
-      const activeExpenses = appState.expenses.filter((e) => !e.settled);
+      unsettled.forEach((exp) => {
+        const payer = exp.payer;
+        if (netBalanceJpy[payer] === undefined) netBalanceJpy[payer] = 0;
 
-      activeExpenses.forEach((exp) => {
-        const toJpy = (val) => (exp.currency === 'HKD' ? (rate > 0 ? val / rate : 0) : val);
-        const totalJpy = toJpy(Number(exp.amount) || 0);
-
-        if (netJpyByPerson[exp.payer] === undefined) netJpyByPerson[exp.payer] = 0;
-        netJpyByPerson[exp.payer] += totalJpy;
-
-        if (exp.splitMode === 'equal') {
-          const count = Math.max(1, Number(exp.participantsCount) || appState.members.length);
-          const perHeadJpy = totalJpy / count;
-          const involved = appState.members.slice(0, count);
-          involved.forEach((person) => {
-            if (netJpyByPerson[person] === undefined) netJpyByPerson[person] = 0;
-            netJpyByPerson[person] -= perHeadJpy;
+        if (exp.splitMode === 'custom' && exp.customSplits) {
+          let totalCustomInCurrency = 0;
+          Object.entries(exp.customSplits).forEach(([person, shareAmt]) => {
+            if (netBalanceJpy[person] === undefined) netBalanceJpy[person] = 0;
+            const share = Number(shareAmt) || 0;
+            totalCustomInCurrency += share;
+            const shareJpy = toJpy(share, exp.currency);
+            netBalanceJpy[payer] += shareJpy;
+            netBalanceJpy[person] -= shareJpy;
           });
+          const remainder = (Number(exp.amount) || 0) - totalCustomInCurrency;
+          if (Math.abs(remainder) > 0.001) {
+            const remJpy = toJpy(remainder, exp.currency);
+            netBalanceJpy[payer] += remJpy;
+          }
         } else {
-          const splits = exp.customSplits || {};
-          Object.entries(splits).forEach(([person, oweAmt]) => {
-            if (netJpyByPerson[person] === undefined) netJpyByPerson[person] = 0;
-            netJpyByPerson[person] -= toJpy(Number(oweAmt) || 0);
+          const count = Math.max(1, Number(exp.participantsCount) || appState.members.length);
+          const perHeadInCurrency = (Number(exp.amount) || 0) / count;
+          const perHeadJpy = toJpy(perHeadInCurrency, exp.currency);
+          const activeParticipants = appState.members.slice(0, Math.min(count, appState.members.length));
+
+          activeParticipants.forEach((person) => {
+            if (person !== payer) {
+              netBalanceJpy[payer] += perHeadJpy;
+              netBalanceJpy[person] -= perHeadJpy;
+            }
           });
         }
       });
 
       const debtors = [];
       const creditors = [];
-      Object.entries(netJpyByPerson).forEach(([name, bal]) => {
-        if (bal < -0.5) debtors.push({ name, amountJpy: -bal });
-        else if (bal > 0.5) creditors.push({ name, amountJpy: bal });
+      Object.entries(netBalanceJpy).forEach(([person, bal]) => {
+        if (bal < -0.5) debtors.push({ person, amount: Math.abs(bal) });
+        else if (bal > 0.5) creditors.push({ person, amount: bal });
       });
 
       const transfers = [];
-      let i = 0, j = 0;
+      let i = 0;
+      let j = 0;
+      const rate = Number(appState.jpyToHkdRate) || 0.052;
+
       while (i < debtors.length && j < creditors.length) {
-        const payJpy = Math.min(debtors[i].amountJpy, creditors[j].amountJpy);
-        if (payJpy > 0.5) {
+        const payAmtJpy = Math.min(debtors[i].amount, creditors[j].amount);
+        if (payAmtJpy >= 1) {
           transfers.push({
-            from: debtors[i].name,
-            to: creditors[j].name,
-            amountJpy: payJpy,
-            amountHkd: payJpy * rate
+            from: debtors[i].person,
+            to: creditors[j].person,
+            amountJpy: Math.round(payAmtJpy),
+            amountHkd: payAmtJpy * rate
           });
         }
-        debtors[i].amountJpy -= payJpy;
-        creditors[j].amountJpy -= payJpy;
-        if (debtors[i].amountJpy < 0.5) i++;
-        if (creditors[j].amountJpy < 0.5) j++;
+        debtors[i].amount -= payAmtJpy;
+        creditors[j].amount -= payAmtJpy;
+        if (debtors[i].amount < 0.5) i++;
+        if (creditors[j].amount < 0.5) j++;
       }
 
-      return { activeCount: activeExpenses.length, netJpyByPerson, transfers };
+      return { activeCount: unsettled.length, transfers };
     }
 
     // =========================================================================
-    // 3. 三大頁面渲染器 (全面採用高對比深色字體，無白字)
+    // 3. 三大頁面渲染器 (每日天氣預報 + 航班/酒店起訖 + AI 三餐 + 符合行程圖案)
     // =========================================================================
     function renderItineraryTab() {
       const days = appState.days || [];
@@ -585,6 +1174,20 @@
         appState.selectedDate = days[0].date;
       }
       const currentDay = days.find((d) => d.date === appState.selectedDate) || days[0];
+      const dayIndex = days.findIndex((d) => d.date === currentDay?.date);
+      const isFirstDay = dayIndex === 0;
+      const isLastDay = dayIndex === days.length - 1;
+      const hotelLabel = currentDay?.hotelName || appState.hotelName || 'HOTEL TORIFITO HAKATA GION';
+      const weather = currentDay?.weather || { icon: '☀️', condition: '晴朗微寒', tempMin: 6, tempMax: 14 };
+
+      const hasBreakfast = currentDay ? currentDay.spots.some((s) => s.mealSlot === 'breakfast' || s.category === '早餐') : true;
+      const hasLunch = currentDay ? currentDay.spots.some((s) => s.mealSlot === 'lunch' || s.category === '午餐') : true;
+      const hasDinner = currentDay ? currentDay.spots.some((s) => s.mealSlot === 'dinner' || s.category === '晚餐') : true;
+      const missingMeals = [
+        !hasBreakfast ? { slot: 'breakfast', label: '早餐' } : null,
+        !hasLunch ? { slot: 'lunch', label: '午餐' } : null,
+        !hasDinner ? { slot: 'dinner', label: '晚餐' } : null
+      ].filter(Boolean);
 
       return `
         <!-- 每日日期膠囊按鈕列 -->
@@ -601,16 +1204,20 @@
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
             ${days.map((d) => {
               const isSel = d.date === currentDay?.date;
+              const wIcon = d.weather?.icon || '☀️';
               return `
                 <button onclick="window.momoApp.selectDate('${d.date}')"
-                  class="px-4 py-2.5 rounded-2xl shrink-0 text-left transition-all border ${
+                  class="px-3.5 py-2.5 rounded-2xl shrink-0 text-left transition-all border ${
                     isSel
                       ? 'sakura-gradient text-[#2D1E22] shadow-md scale-[1.02]'
                       : 'bg-white text-[#2D1E22] theme-border hover:opacity-90'
                   }">
-                  <div class="text-xs font-black tracking-wide text-[#2D1E22]">${d.date}</div>
+                  <div class="text-xs font-black tracking-wide text-[#2D1E22] flex items-center gap-1">
+                    <span>${wIcon}</span>
+                    <span>${d.label || d.date.slice(5)}</span>
+                  </div>
                   <div class="text-[10px] mt-0.5 font-bold ${isSel ? 'text-[#2D1E22]/85' : 'text-[#6B4F56]'}">
-                    ${d.label || ''} · ${d.spots.length}站
+                    ${d.weather?.tempMin ?? 6}°~${d.weather?.tempMax ?? 14}° · ${d.spots.length}站
                   </div>
                 </button>
               `;
@@ -619,36 +1226,123 @@
         </div>
 
         ${currentDay ? `
-          <!-- 當日地區標頭卡片 -->
-          <div class="kawaii-card p-4 flex items-center justify-between">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full theme-soft-bg theme-deep-text text-[11px] font-black">${currentDay.date}</span>
-                <span class="text-xs font-bold text-[#6B4F56]">${currentDay.label || ''}</span>
+          <!-- 當日地區、天氣預報與起訖點標頭卡片 -->
+          <div class="kawaii-card p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full theme-soft-bg theme-deep-text text-[11px] font-black">${currentDay.date}</span>
+                  <span class="text-xs font-bold text-[#6B4F56]">${currentDay.label || ''}</span>
+                </div>
+                <h2 class="text-lg font-black text-[#2D1E22] mt-1">📍 ${currentDay.region || '日本自由行'}</h2>
               </div>
-              <h2 class="text-lg font-black text-[#2D1E22] mt-1">📍 ${currentDay.region || '日本自由行'}</h2>
+              <button onclick="window.momoApp.openSpotModal()" class="px-3.5 py-2.5 rounded-2xl sakura-gradient text-[#2D1E22] text-xs font-black shadow-sm flex items-center gap-1 active:scale-95 transition shrink-0">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>新增行程</span>
+              </button>
             </div>
-            <button onclick="window.momoApp.openSpotModal()" class="px-3.5 py-2.5 rounded-2xl sakura-gradient text-[#2D1E22] text-xs font-black shadow-sm flex items-center gap-1 active:scale-95 transition">
-              <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>新增景點</span>
-            </button>
+
+            <!-- 每日天氣預報條（可點擊編輯） -->
+            <div onclick="window.momoApp.openWeatherModal()" class="p-3 rounded-2xl theme-soft-bg border theme-border flex items-center justify-between gap-2 cursor-pointer hover:opacity-90 transition">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">${weather.icon || '☀️'}</span>
+                <div>
+                  <div class="text-xs font-black text-[#2D1E22]">
+                    當日天氣預報：${weather.condition || '晴朗'} · ${weather.tempMin ?? 6}°C ～ ${weather.tempMax ?? 14}°C
+                  </div>
+                  <div class="text-[10px] font-bold text-[#6B4F56]">點擊可調整當天天氣預報與高低溫</div>
+                </div>
+              </div>
+              <i data-lucide="edit-3" class="w-3.5 h-3.5 theme-deep-text shrink-0"></i>
+            </div>
+
+            <!-- 起訖點說明（首天機場出發 / 最後一天機場回程 / 其餘酒店起訖） -->
+            <div class="pt-1 flex items-center justify-between gap-2 text-[11px] font-bold text-[#6B4F56]">
+              <span class="truncate">
+                ${isFirstDay ? '✈️ 首天出發：香港 (HKI) → 福岡機場 (FUK) CX512' : ''}
+                ${isLastDay ? '✈️ 最後回程：12:00 前往機場 · CX589 FUK → HKI' : ''}
+                ${!isFirstDay && !isLastDay ? `🏨 酒店起訖：${hotelLabel}` : ''}
+              </span>
+              <button onclick="window.momoApp.ensureHotelStartEnd()" class="theme-deep-text underline shrink-0">
+                校準起訖點
+              </button>
+            </div>
           </div>
 
-          <!-- 當天收納的行程卡片列表 -->
+          <!-- 三餐狀態列 + 若缺餐則顯示 AI 智慧推薦面板 -->
+          <div class="kawaii-card p-4 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-1">
+              <span class="text-xs font-black text-[#2D1E22]">🍽️ 每日三餐安排檢核</span>
+              <div class="flex items-center gap-1.5 text-[11px] font-black">
+                <span class="px-2 py-0.5 rounded-full border theme-border ${hasBreakfast ? 'bg-emerald-100 text-emerald-900' : 'theme-soft-bg theme-deep-text'}">
+                  ${hasBreakfast ? '✓ 早餐' : '! 缺早餐'}
+                </span>
+                <span class="px-2 py-0.5 rounded-full border theme-border ${hasLunch ? 'bg-emerald-100 text-emerald-900' : 'theme-soft-bg theme-deep-text'}">
+                  ${hasLunch ? '✓ 午餐' : '! 缺午餐'}
+                </span>
+                <span class="px-2 py-0.5 rounded-full border theme-border ${hasDinner ? 'bg-emerald-100 text-emerald-900' : 'theme-soft-bg theme-deep-text'}">
+                  ${hasDinner ? '✓ 晚餐' : '! 缺晚餐'}
+                </span>
+              </div>
+            </div>
+
+            ${missingMeals.length > 0 ? `
+              <div class="p-3 rounded-2xl theme-soft-bg border theme-border space-y-2.5">
+                <div class="text-xs font-black theme-deep-text">
+                  🤖 AI 美食建議（依食物種類分類 · 標示人氣與距離）：
+                </div>
+                ${missingMeals.map((m) => {
+                  const list = AI_FOOD_SUGGESTIONS[m.slot] || AI_FOOD_SUGGESTIONS.lunch;
+                  return `
+                    <div class="space-y-1.5">
+                      <div class="text-[11px] font-black text-[#2D1E22]">【${m.label}推薦】</div>
+                      ${list.map((sug) => `
+                        <div class="bg-white rounded-xl p-2.5 border theme-border flex items-center justify-between gap-2">
+                          <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                              <span class="px-2 py-0.5 rounded-md theme-soft-bg theme-deep-text text-[10px] font-black">${sug.foodType}</span>
+                              <span class="text-[10px] font-bold text-amber-700">${sug.popularity}</span>
+                            </div>
+                            <div class="text-xs font-black text-[#2D1E22] mt-0.5 truncate">${sug.name}</div>
+                            <div class="text-[10px] text-[#6B4F56]">📏 ${sug.distance} · ${sug.note}</div>
+                          </div>
+                          <button onclick="window.momoApp.applyAiMeal('${m.slot}', '${m.label}', '${sug.name.replace(/'/g, "\\'")}', '${sug.foodType}', '${sug.popularity}', '${sug.distance}')"
+                            class="px-2.5 py-1.5 rounded-xl sakura-gradient text-[#2D1E22] text-[11px] font-black shrink-0 active:scale-95 transition">
+                            + 加入${m.label}
+                          </button>
+                        </div>
+                      `).join('')}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <div class="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
+                ✨ 今日早餐、午餐、晚餐已全數安排妥當！
+              </div>
+            `}
+          </div>
+
+          <!-- 當天收納的行程卡片列表（每個行程皆有符合行程的可愛小圖案） -->
           <div class="space-y-3">
             ${currentDay.spots.length === 0 ? `
               <div class="kawaii-card p-8 text-center space-y-2 border-dashed">
-                <div class="text-3xl">🎀</div>
-                <p class="text-xs font-bold text-[#6B4F56]">這一天還沒有安排景點喔，點擊右上角新增吧！</p>
+                <div class="kawaii-mascot">${getMascotSvg('plane', 44)}</div>
+                <p class="text-xs font-bold text-[#6B4F56]">這一天還沒有安排行程喔，點擊右上角新增吧！</p>
               </div>
             ` : currentDay.spots.map((spot, idx) => {
               const isLast = idx === currentDay.spots.length - 1;
+              const mascotType = TRIP_ICONS[spot.mascot] ? spot.mascot : 'scenic';
+              const mascotInfo = TRIP_ICONS[mascotType];
               return `
                 <div class="space-y-2.5">
                   <!-- 景點卡片 -->
                   <div class="kawaii-card p-4 relative group transition">
                     <div class="flex items-start justify-between gap-2">
                       <div class="flex items-center gap-2 flex-wrap">
+                        <span class="kawaii-mascot shrink-0" title="${mascotInfo.label}">
+                          ${getMascotSvg(mascotType, 32)}
+                        </span>
                         <span class="px-2.5 py-1 rounded-xl theme-soft-bg theme-deep-text text-xs font-black">
                           ⏰ ${spot.time}
                         </span>
@@ -658,6 +1352,9 @@
                       </div>
 
                       <div class="flex items-center gap-1">
+                        <button onclick="window.momoApp.cycleSpotMascot('${spot.id}')" class="px-2 py-1 rounded-xl theme-soft-bg theme-deep-text text-[10px] font-black transition" title="切換符合行程的可愛小圖案">
+                          ${mascotInfo.emoji} 換圖
+                        </button>
                         <button onclick="window.momoApp.openSpotModal('${spot.id}')" class="p-1.5 rounded-xl theme-deep-text hover:opacity-75 transition" title="編輯">
                           <i data-lucide="edit-3" class="w-4 h-4"></i>
                         </button>
@@ -775,7 +1472,7 @@
 
           <form onsubmit="window.momoApp.addExpense(event)" class="space-y-3">
             <div class="grid grid-cols-3 gap-2">
-              <input type="text" name="title" required placeholder="項目名稱 (如：一蘭拉麵)" class="col-span-2 px-3 py-2.5 rounded-xl bg-white border theme-border text-xs font-bold text-[#2D1E22] outline-none" />
+              <input type="text" name="title" required placeholder="項目名稱 (如：食堂光晚餐)" class="col-span-2 px-3 py-2.5 rounded-xl bg-white border theme-border text-xs font-bold text-[#2D1E22] outline-none" />
               <input type="date" name="date" value="${appState.selectedDate}" class="px-2 py-2.5 rounded-xl bg-white border theme-border text-[11px] font-bold text-[#2D1E22] outline-none" />
             </div>
 
@@ -958,7 +1655,7 @@
             <div class="relative">
               <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-black theme-deep-text">HK$</span>
               <input id="input-hkd" type="number" step="0.01" value="${hkd}" oninput="window.momoApp.convertHkdToJpy(this.value)"
-                class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white border-2 theme-border text-xl font-black theme-deep-text outline-none" />
+                class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white border-2 theme-border text-xl font-black text-[#2D1E22] outline-none" />
             </div>
           </div>
 
@@ -1001,7 +1698,7 @@
     }
 
     // =========================================================================
-    // 4. 所有使用者互動事件 (含自訂版面顏色選擇器)
+    // 4. 所有使用者互動事件 (含航班/酒店起訖、天氣預報、AI 餐飲加入、行程小圖案)
     // =========================================================================
     window.momoApp = {
       switchTab: (tab) => {
@@ -1011,6 +1708,184 @@
 
       selectDate: (dateStr) => {
         appState.selectedDate = dateStr;
+        saveToStorage(true);
+      },
+
+      // 編輯當天天氣預報
+      openWeatherModal: () => {
+        const day = appState.days.find((d) => d.date === appState.selectedDate);
+        if (!day) return;
+        const w = day.weather || { icon: '☀️', condition: '晴朗微寒', tempMin: 6, tempMax: 14 };
+        const root = document.getElementById('modal-container');
+        root.innerHTML = `
+          <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+            <div class="kawaii-card w-full max-w-sm p-5 space-y-4">
+              <h3 class="text-base font-black text-[#2D1E22]">🌤️ 調整當天天氣預報 (${day.date})</h3>
+              <form onsubmit="window.momoApp.submitWeatherForm(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold text-[#2D1E22] mb-1">天氣圖示</label>
+                  <select name="icon" class="w-full px-3 py-2 rounded-xl border theme-border text-xs font-bold text-[#2D1E22]">
+                    ${['☀️', '⛅', '☁️', '🌧️', '❄️'].map((ic) => `<option value="${ic}" ${w.icon === ic ? 'selected' : ''}>${ic}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#2D1E22] mb-1">天氣狀況描述</label>
+                  <input type="text" name="condition" required value="${w.condition || '晴朗'}" class="w-full px-3.5 py-2 rounded-xl border theme-border text-xs font-bold text-[#2D1E22]" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-xs font-bold text-[#2D1E22] mb-1">最低溫 (°C)</label>
+                    <input type="number" name="tempMin" required value="${w.tempMin ?? 6}" class="w-full px-3 py-2 rounded-xl border theme-border text-xs font-bold text-[#2D1E22]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-[#2D1E22] mb-1">最高溫 (°C)</label>
+                    <input type="number" name="tempMax" required value="${w.tempMax ?? 14}" class="w-full px-3 py-2 rounded-xl border theme-border text-xs font-bold text-[#2D1E22]" />
+                  </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                  <button type="button" onclick="document.getElementById('modal-container').innerHTML=''" class="px-4 py-2 rounded-xl text-xs font-bold text-[#6B4F56]">取消</button>
+                  <button type="submit" class="px-4 py-2 rounded-xl sakura-gradient text-[#2D1E22] text-xs font-black">儲存天氣</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+      },
+
+      submitWeatherForm: (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const day = appState.days.find((d) => d.date === appState.selectedDate);
+        if (day) {
+          day.weather = {
+            icon: fd.get('icon').toString(),
+            condition: fd.get('condition').toString().trim(),
+            tempMin: Number(fd.get('tempMin')) || 0,
+            tempMax: Number(fd.get('tempMax')) || 0
+          };
+        }
+        document.getElementById('modal-container').innerHTML = '';
+        saveToStorage(true);
+      },
+
+      // 首天機場出發 / 最後一天機場回程 / 中間天數酒店起訖校準
+      ensureHotelStartEnd: () => {
+        const dayIndex = appState.days.findIndex((d) => d.date === appState.selectedDate);
+        const day = appState.days[dayIndex];
+        if (!day) return;
+
+        const isFirstDay = dayIndex === 0;
+        const isLastDay = dayIndex === appState.days.length - 1;
+        const hotel = day.hotelName || appState.hotelName || 'HOTEL TORIFITO HAKATA GION';
+        const hotelMap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hotel)}`;
+
+        if (isFirstDay) {
+          const hasFlightStart = day.spots.some((s) => s.name.includes('CX512') || s.category === '首日出發航班');
+          if (!hasFlightStart) {
+            day.spots.unshift({
+              id: `flight-start-${Date.now()}`,
+              time: '08:45',
+              name: '去程航班：香港國際機場 (HKI) → 福岡機場 (FUK) [國泰 CX512]',
+              category: '首日出發航班',
+              mealSlot: 'none',
+              mascot: 'plane',
+              note: '首天出發點為機場：去程 08:45 – 13:00 HKI to FUK（國泰航空公司 CX512）',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=Fukuoka+Airport',
+              transitToNext: '14:00 – 15:30 由福岡機場 (FUK) 前往 HOTEL TORIFITO HAKATA GION'
+            });
+          }
+        } else {
+          const hasStart = day.spots.some((s) => s.category === '出發酒店' || s.name.startsWith('出發點：'));
+          if (!hasStart) {
+            day.spots.unshift({
+              id: `hotel-start-${Date.now()}`,
+              time: '08:30',
+              name: `出發點：${hotel}`,
+              category: '出發酒店',
+              mealSlot: 'none',
+              mascot: 'hotel',
+              note: '每日出發點：由酒店出發開始本日行程',
+              mapUrl: hotelMap,
+              transitToNext: `由 ${hotel} 出發前往下一站`
+            });
+          }
+        }
+
+        if (isLastDay) {
+          const hasFlightEnd = day.spots.some((s) => s.name.includes('CX589') || s.category === '最後回程航班');
+          if (!hasFlightEnd) {
+            day.spots.push({
+              id: `flight-end-${Date.now()}`,
+              time: '16:35',
+              name: '回程航班：福岡機場 (FUK) → 香港國際機場 (HKI) [國泰 CX589]',
+              category: '最後回程航班',
+              mealSlot: 'none',
+              mascot: 'plane',
+              note: '最後一天回程為機場航班：12:00 前往機場 · 回程 16:35 – 19:40 FUK to HKI（國泰航空公司 CX589）',
+              mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport',
+              transitToNext: ''
+            });
+          }
+        } else {
+          const hasEnd = day.spots.some((s) => s.category === '回程酒店' || s.name.startsWith('回程終點：'));
+          if (!hasEnd) {
+            day.spots.push({
+              id: `hotel-end-${Date.now() + 1}`,
+              time: '21:00',
+              name: `回程終點：${hotel}`,
+              category: '回程酒店',
+              mealSlot: 'none',
+              mascot: 'hotel',
+              note: '每日回程終點：返回酒店休息',
+              mapUrl: hotelMap,
+              transitToNext: ''
+            });
+          }
+        }
+
+        saveToStorage(true);
+      },
+
+      // 一鍵將 AI 建議的早/午/晚餐加入當日行程
+      applyAiMeal: (slot, mealLabel, name, foodType, popularity, distance) => {
+        const day = appState.days.find((d) => d.date === appState.selectedDate);
+        if (!day) return;
+        const defaultTimes = { breakfast: '08:30', lunch: '13:00', dinner: '18:30' };
+        const hotel = day.hotelName || appState.hotelName || 'HOTEL TORIFITO HAKATA GION';
+
+        const newSpot = {
+          id: `meal-${slot}-${Date.now()}`,
+          time: defaultTimes[slot] || '12:30',
+          name,
+          category: mealLabel,
+          mealSlot: slot,
+          mascot: 'food',
+          note: `【${foodType}】${popularity} · ${distance}`,
+          mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}`,
+          transitToNext: slot === 'dinner'
+            ? `晚餐後返回酒店：${hotel}`
+            : '用餐完畢後前往下一個行程景點'
+        };
+
+        const endIdx = day.spots.findIndex((s) => s.category === '回程酒店' || s.name.startsWith('回程終點：') || s.category === '最後回程航班');
+        if (endIdx >= 0) {
+          day.spots.splice(endIdx, 0, newSpot);
+        } else {
+          day.spots.push(newSpot);
+        }
+        saveToStorage(true);
+      },
+
+      // 循環切換符合行程的可愛小圖案（不再使用耿鬼或三眼仔）
+      cycleSpotMascot: (spotId) => {
+        const day = appState.days.find((d) => d.date === appState.selectedDate);
+        if (!day) return;
+        day.spots = day.spots.map((s) => {
+          if (s.id !== spotId) return s;
+          const curIdx = MASCOT_KEYS.indexOf(s.mascot);
+          const nextMascot = MASCOT_KEYS[(curIdx + 1) % MASCOT_KEYS.length];
+          return { ...s, mascot: nextMascot };
+        });
         saveToStorage(true);
       },
 
@@ -1107,15 +1982,15 @@
               <form onsubmit="window.momoApp.submitAddDay(event)" class="space-y-3">
                 <div>
                   <label class="block text-xs font-bold text-[#2D1E22] mb-1">選擇日期 *</label>
-                  <input type="date" name="date" required value="2026-12-21" class="w-full px-3.5 py-2 rounded-xl border theme-border text-xs font-bold text-[#2D1E22]" />
+                  <input type="date" name="date" required value="2026-12-23" class="w-full px-3.5 py-2 rounded-xl border theme-border text-xs font-bold text-[#2D1E22]" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-[#2D1E22] mb-1">日期簡稱 (如：12/21 週一)</label>
-                  <input type="text" name="label" placeholder="12/21 (一)" class="w-full px-3.5 py-2 rounded-xl border theme-border text-xs font-bold text-[#2D1E22]" />
+                  <label class="block text-xs font-bold text-[#2D1E22] mb-1">日期簡稱 (如：23/12 週三)</label>
+                  <input type="text" name="label" placeholder="23/12 週三" class="w-full px-3.5 py-2 rounded-xl border theme-border text-xs font-bold text-[#2D1E22]" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-[#2D1E22] mb-1">當日地區主題</label>
-                  <input type="text" name="region" placeholder="例如：福岡・博多採買" class="w-full px-3.5 py-2 rounded-xl border theme-border text-xs font-bold text-[#2D1E22]" />
+                  <input type="text" name="region" placeholder="例如：福岡・博多" class="w-full px-3.5 py-2 rounded-xl border theme-border text-xs font-bold text-[#2D1E22]" />
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                   <button type="button" onclick="document.getElementById('modal-container').innerHTML=''" class="px-4 py-2 rounded-xl text-xs font-bold text-[#6B4F56]">取消</button>
@@ -1133,8 +2008,40 @@
         const date = fd.get('date').toString();
         const label = fd.get('label').toString().trim() || date.slice(5);
         const region = fd.get('region').toString().trim() || '日本自由行';
+        const hotel = appState.hotelName || 'HOTEL TORIFITO HAKATA GION';
+        const hotelMap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hotel)}`;
         if (!appState.days.some((d) => d.date === date)) {
-          appState.days.push({ date, label, region, spots: [] });
+          appState.days.push({
+            date,
+            label,
+            region,
+            hotelName: hotel,
+            weather: { icon: '☀️', condition: '晴朗舒適', tempMin: 7, tempMax: 14 },
+            spots: [
+              {
+                id: `start-${Date.now()}`,
+                time: '09:00',
+                name: `出發點：${hotel}`,
+                category: '出發酒店',
+                mealSlot: 'none',
+                mascot: 'hotel',
+                note: '每日出發點：由酒店出發',
+                mapUrl: hotelMap,
+                transitToNext: '由酒店出發前往今日第一站'
+              },
+              {
+                id: `end-${Date.now() + 1}`,
+                time: '21:00',
+                name: `回程終點：${hotel}`,
+                category: '回程酒店',
+                mealSlot: 'none',
+                mascot: 'hotel',
+                note: '每日回程終點：返回酒店休息',
+                mapUrl: hotelMap,
+                transitToNext: ''
+              }
+            ]
+          });
           appState.days.sort((a, b) => a.date.localeCompare(b.date));
         }
         appState.selectedDate = date;
@@ -1146,13 +2053,14 @@
         const day = appState.days.find((d) => d.date === appState.selectedDate);
         if (!day) return;
         const spot = spotId ? day.spots.find((s) => s.id === spotId) : null;
+        const currentMascot = TRIP_ICONS[spot?.mascot] ? spot.mascot : 'scenic';
 
         const root = document.getElementById('modal-container');
         root.innerHTML = `
           <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
             <div class="kawaii-card w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4">
               <div class="flex items-center justify-between">
-                <h3 class="text-base font-black text-[#2D1E22]">${spot ? '✏️ 編輯景點與出口交通' : '🌸 新增行程景點'}</h3>
+                <h3 class="text-base font-black text-[#2D1E22]">${spot ? '✏️ 編輯行程與出口交通' : '🌸 新增行程項目'}</h3>
                 <button onclick="document.getElementById('modal-container').innerHTML=''" class="text-[#6B4F56] font-bold">✕</button>
               </div>
               <form onsubmit="window.momoApp.submitSpotForm(event, '${spot?.id || ''}')" class="space-y-3">
@@ -1164,8 +2072,23 @@
                   <div>
                     <label class="block text-xs font-bold text-[#2D1E22] mb-1">標籤分類</label>
                     <select name="category" class="w-full px-3 py-2 rounded-xl border theme-border text-xs font-bold text-[#2D1E22]">
-                      ${['必吃美食', '絕美景點', '購物打卡', '粉嫩住宿', '交通抵達'].map((c) => `<option value="${c}" ${spot?.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                      ${['首日出發航班', '最後回程航班', '出發酒店', '回程酒店', '早餐', '午餐', '晚餐', '必吃美食', '絕美景點', '購物打卡', '交通移動'].map((c) => `<option value="${c}" ${spot?.category === c ? 'selected' : ''}>${c}</option>`).join('')}
                     </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-[#2D1E22] mb-1">符合行程的可愛小圖案</label>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    ${Object.entries(TRIP_ICONS).map(([key, cfg]) => `
+                      <label class="cursor-pointer">
+                        <input type="radio" name="mascot" value="${key}" ${currentMascot === key ? 'checked' : ''} class="hidden peer" />
+                        <div class="p-1.5 rounded-xl border theme-border bg-white peer-checked:bg-amber-100 peer-checked:border-[#2D1E22] flex items-center justify-center gap-1 text-[11px] font-black text-[#2D1E22]">
+                          <span>${cfg.emoji}</span>
+                          <span>${cfg.label.split(' ')[1]}</span>
+                        </div>
+                      </label>
+                    `).join('')}
                   </div>
                 </div>
 
@@ -1203,11 +2126,15 @@
         e.preventDefault();
         const fd = new FormData(e.target);
         const name = fd.get('name').toString().trim();
+        const category = fd.get('category').toString();
         const rawUrl = fd.get('mapUrl').toString().trim();
+        const mealMap = { '早餐': 'breakfast', '午餐': 'lunch', '晚餐': 'dinner' };
         const spotData = {
           id: editingId || `spot-${Date.now()}`,
           time: fd.get('time').toString(),
-          category: fd.get('category').toString(),
+          category,
+          mealSlot: mealMap[category] || 'none',
+          mascot: fd.get('mascot')?.toString() || 'scenic',
           name,
           mapUrl: rawUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}`,
           note: fd.get('note').toString().trim(),
@@ -1502,6 +2429,7 @@
                 id: `imp-${Date.now()}-${idx}`,
                 time: tm ? tm[1].padStart(5, '0') : `${String(9 + idx).padStart(2, '0')}:00`,
                 category: '匯入行程',
+                mascot: /航班|CX|FUK|HKI/i.test(cleanName) ? 'plane' : /餐|食|Cafe|Donald/i.test(cleanName) ? 'food' : 'scenic',
                 name: cleanName,
                 note: '由 Word/PDF 檔案匯入',
                 mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cleanName)}`,
@@ -1524,13 +2452,13 @@
           <body style="font-family:sans-serif;color:#2D1E22;">
             <h1 style="color:#C2255C;">🌸 ${appState.tripTitle}</h1>
             ${appState.days.map((d) => `
-              <h2 style="background:#FFE4EC;padding:6px 10px;color:#2D1E22;">${d.date} (${d.label || ''}) - ${d.region || ''}</h2>
+              <h2 style="background:#FFE4EC;padding:6px 10px;color:#2D1E22;">${d.date} (${d.label || ''}) - ${d.region || ''} 【天氣：${d.weather?.icon || ''} ${d.weather?.condition || ''} ${d.weather?.tempMin ?? ''}°~${d.weather?.tempMax ?? ''}°C】</h2>
               <table border="1" cellspacing="0" cellpadding="6" width="100%">
                 <tr><th>時間</th><th>地點名稱</th><th>備註與精準出口交通說明</th><th>Google Maps 連結</th></tr>
                 ${d.spots.map((s) => `
                   <tr>
                     <td>${s.time}</td>
-                    <td><strong>${s.name}</strong></td>
+                    <td>${TRIP_ICONS[s.mascot]?.emoji || '📍'} <strong>${s.name}</strong></td>
                     <td>${s.note || ''} ${s.transitToNext ? `<br/><span style="color:#C2255C;">🚃 交通：${s.transitToNext}</span>` : ''}</td>
                     <td><a href="${s.mapUrl}">${s.mapUrl}</a></td>
                   </tr>
@@ -1560,10 +2488,10 @@
           </style></head><body>
           <h1>🌸 ${appState.tripTitle}</h1>
           ${appState.days.map((d) => `
-            <div class="day">${d.date} (${d.label || ''}) · ${d.region || ''}</div>
+            <div class="day">${d.date} (${d.label || ''}) · ${d.region || ''} · ${d.weather?.icon || '☀️'} ${d.weather?.condition || ''} ${d.weather?.tempMin ?? 6}°~${d.weather?.tempMax ?? 14}°C</div>
             ${d.spots.map((s) => `
               <div class="spot">
-                <strong>${s.time}</strong> · <strong>${s.name}</strong><br/>
+                ${TRIP_ICONS[s.mascot]?.emoji || '📍'} <strong>${s.time}</strong> · <strong>${s.name}</strong><br/>
                 <span style="color:#6B4F56">${s.note || ''}</span>
                 ${s.transitToNext ? `<div style="color:#C2255C;margin-top:4px;">🚃 交通出口指南：${s.transitToNext}</div>` : ''}
               </div>
