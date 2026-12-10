@@ -103,6 +103,8 @@
   .modal.on{ display:flex; }
   .sheet{ background:var(--card); width:100%; max-width:560px; max-height:88vh; overflow:auto; border-radius:24px 24px 0 0; padding:18px; }
   @media (min-width:760px){ .modal{ align-items:center; } .sheet{ border-radius:24px; } }
+  .userrow{ display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1.5px dashed var(--line); }
+  .userrow .nm{ flex:1; font-weight:800; min-width:0; }
   .swatches{ display:flex; gap:10px; flex-wrap:wrap; }
   .sw{ width:46px; height:46px; border-radius:50%; border:3px solid var(--line); cursor:pointer; }
   .sw.on{ border-color:var(--ink); }
@@ -332,7 +334,7 @@
         <b>✅ Firebase 已設定 — 即時同步已啟用</b><br/>
         專案：<b>gogogothere-18bcb</b> ・ Realtime Database（asia-southeast1）<br/>
         Trip ID：<code>gogogothere-kyushu-2026</code> — 同行者用同一個 Trip ID／掃 QR code 加入，就會開到同一個行程。<br/>
-        有人改行程、記帳、購物清單或匯率，其他裝置會即時自動更新 🎉 同步已改用<b>逐件合併</b>：兩部裝置同時新加嘅項目會一齊保留，唔會再俾舊資料成份覆寫抹走。資料同時會喺呢部裝置嘅 localStorage 留備份，斷線都唔會唔見。
+        有人改行程、記帳、購物清單或匯率，其他裝置會即時自動更新 🎉 同步已改用<b>逐件合併</b>：兩部裝置同時新加嘅項目會一齊保留，唔會再俾舊資料成份覆寫抹走；刪咗嘅項目同<b>同行者</b>都有刪除紀錄，唔會俾雲端舊資料帶返嚟。資料同時會喺呢部裝置嘅 localStorage 留備份，斷線都唔會唔見。
       </div>
       <div class="savebar">
         <button class="btn primary" data-save type="button">💾 儲存並同步</button>
@@ -380,8 +382,11 @@
 <div class="modal" id="usersModal">
   <div class="sheet">
     <h3 style="margin-top:0;">👥 同行者資料</h3>
-    <p class="muted">每行一個名，記帳同購物清單都會用到呢啲名。</p>
+    <p class="muted">記帳同購物清單都會用到呢啲名。<b>撳「🗑️ 刪除」會即刻刪除嗰位同行者並同步</b>，刪咗嘅名唔會再俾其他裝置／雲端帶返嚟。</p>
+    <div id="usersList"></div>
+    <label class="f" for="usersText">新增／改名（每行一個名）</label>
     <textarea id="usersText" rows="5"></textarea>
+    <p class="muted">文字框入面嘅修改（包括喺文字框刪走個名）要撳「✔ 儲存同行者」先會生效；撳「取消」只會捨棄文字框未儲存嘅修改，唔會影響上面已經刪除咗嘅同行者。</p>
     <div class="row" style="margin-top:14px;">
       <button class="btn primary" id="usersSaveBtn" type="button">✔ 儲存同行者</button>
       <button class="btn ghost" id="usersCancelBtn" type="button">取消</button>
@@ -503,6 +508,8 @@ expenses: [],
 shopping: [],
 settledHistory: [],
 tombstones: [],
+deletedTravelers: [],
+travelerAddedAt: {},
 lastEdited: null
 };
 }
@@ -551,6 +558,9 @@ function addTombstone(id){ if(id===undefined||id===null||id==="") return; if(!st
 function ensureItemIds(st){
 if(!st) return;
 if(!st.tombstones) st.tombstones=[];
+if(!st.deletedTravelers) st.deletedTravelers=[];
+st.deletedTravelers = st.deletedTravelers.map(function(x){ return (typeof x==="string")? {name:x, ts:0}: x;}).filter(function(x){ return x && x.name;});
+if(!st.travelerAddedAt || typeof st.travelerAddedAt!=="object") st.travelerAddedAt={};
 if(st.days){ for(var dk in st.days){ (st.days[dk]||[]).forEach(function(it, idx){
 if(!it.id) it.id = "d_" + dk + "_" + hashStr((it.time||"")+"|"+(it.title||"")) + "_" + idx;
 if(!it.updatedAt) it.updatedAt = 0;
@@ -578,10 +588,21 @@ out.tripId = local.tripId || remote.tripId;
 out.tripTitle = newer.tripTitle || local.tripTitle || remote.tripTitle;
 out.rate = (newer.rate!==undefined)? newer.rate: local.rate;
 out.theme = newer.theme || local.theme;
-/* 同行者：聯集，唔好因為一方舊名單蓋走另一方新加嘅名 */
+/* 同行者：逐個名合併，但要尊重刪除紀錄（deletedTravelers）。
+   刪咗嘅名會記低刪除時間；只有刪除之後再重新加入（travelerAddedAt 較新）先會返嚟，
+   雲端／另一部裝置嘅舊名單唔可以將刪咗嘅名帶返嚟；新加嘅名就會兩邊一齊保留。 */
+var tombT = {};
+function addTombT(list){ (list||[]).forEach(function(x){ var n = (typeof x==="string")? x: (x && x.name); if(!n) return; var ts = (x && typeof x==="object" && x.ts)? x.ts: 0; if(tombT[n]===undefined || ts>tombT[n]) tombT[n]=ts;});}
+addTombT(local.deletedTravelers); addTombT(remote.deletedTravelers);
+var addedAt = {};
+[local, remote].forEach(function(st){ var m = st.travelerAddedAt||{}; for(var nm in m){ if(typeof m[nm]==="number" && (addedAt[nm]===undefined || m[nm]>addedAt[nm])) addedAt[nm]=m[nm];}});
+function travAlive(n){ if(tombT[n]===undefined) return true; return (addedAt[n]||0) > tombT[n];}
 var trav = [], seenT = {};
-(local.travelers||[]).concat(remote.travelers||[]).forEach(function(n){ if(n &&!seenT[n]){ seenT[n]=1; trav.push(n);}});
-out.travelers = trav.length? trav: (local.travelers||[]);
+(local.travelers||[]).concat(remote.travelers||[]).forEach(function(n){ if(n &&!seenT[n] && travAlive(n)){ seenT[n]=1; trav.push(n);}});
+if(!trav.length && (local.travelers||[]).length) trav = [local.travelers[0]]; /* 兩邊各自刪剩唔同嘅人嗰陣，至少留返本機第一位，唔好成個名單清空 */
+out.travelers = trav;
+out.deletedTravelers = Object.keys(tombT).map(function(n){ return {name:n, ts:tombT[n]};});
+out.travelerAddedAt = addedAt;
 /* 以下係每部裝置自己嘅選擇，永遠保留本機，唔俾遠端蓋過 */
 out.currentUser = local.currentUser;
 out.selectedDay = local.selectedDay;
@@ -745,6 +766,7 @@ function renderLastEdited(){
 $("lastEdited").textContent = state.lastEdited? ("最後編輯："+state.lastEdited.time+" ・ 由 "+state.lastEdited.by+" 更新"): "最後編輯：—";
 }
 function renderUsers(){
+if(state.travelers.length && state.travelers.indexOf(state.currentUser)<0) state.currentUser = state.travelers[0];
 var opts = state.travelers.map(function(n){ return '<option value="'+esc(n)+'">'+esc(n)+'</option>';}).join("");
 $("currentUserSel").innerHTML = opts; $("currentUserSel").value = state.currentUser;
 $("expPayer").innerHTML = opts; $("shopOwner").innerHTML = opts;
@@ -828,11 +850,54 @@ $("itemModal").classList.remove("on"); renderDay(); save(true);
 });
 
 /* ---------- users ---------- */
-$("editUsersBtn").addEventListener("click", function(){ $("usersText").value = state.travelers.join("\n"); $("usersModal").classList.add("on");});
+function renderUsersList(){
+var box = $("usersList"); if(!box) return;
+if(!state.travelers.length){ box.innerHTML = '<p class="muted">暫時未有同行者。</p>'; return;}
+box.innerHTML = state.travelers.map(function(n){
+return '<div class="userrow"><span class="nm">'+esc(n)+(n===state.currentUser?'<span class="tag">而家用緊</span>':"")+'</span>'
++ '<button type="button" class="iconbtn" data-del-user="'+esc(n)+'">🗑️ 刪除</button></div>';
+}).join("");
+}
+/* 即時刪除一位同行者：寫入刪除紀錄（帶時間戳），同步合併嗰陣雲端舊名單唔會將佢帶返嚟 */
+function deleteTraveler(name){
+ensureItemIds(state);
+var ts = Date.now();
+state.deletedTravelers = state.deletedTravelers.filter(function(x){ return x.name!==name;});
+state.deletedTravelers.push({name:name, ts:ts});
+delete state.travelerAddedAt[name];
+state.travelers = state.travelers.filter(function(n){ return n!==name;});
+if(state.currentUser===name) state.currentUser = state.travelers[0]||"";
+expParticipantsSel = expParticipantsSel.filter(function(n){ return n!==name;});
+}
+$("usersList").addEventListener("click", function(e){
+var b = e.target.closest("[data-del-user]"); if(!b) return;
+var name = b.getAttribute("data-del-user");
+if(state.travelers.length<=1){ toast("⚠️ 至少要留返一位同行者"); return;}
+deleteTraveler(name);
+$("usersText").value = state.travelers.join("\n");
+renderUsersList(); renderUsers(); renderExpenses(); renderShopping();
+save(false);
+toast("🗑️ 已刪除同行者「"+name+"」，唔會再俾同步帶返嚟");
+});
+$("editUsersBtn").addEventListener("click", function(){ $("usersText").value = state.travelers.join("\n"); renderUsersList(); $("usersModal").classList.add("on");});
 $("usersCancelBtn").addEventListener("click", function(){ $("usersModal").classList.remove("on");});
 $("usersSaveBtn").addEventListener("click", function(){
-var names = $("usersText").value.split("\n").map(function(s){return s.trim();}).filter(Boolean);
-if(names.length){ state.travelers = names; if(names.indexOf(state.currentUser)<0) state.currentUser = names[0];}
+var rawNames = $("usersText").value.split("\n").map(function(s){return s.trim();}).filter(Boolean);
+var names = []; rawNames.forEach(function(n){ if(names.indexOf(n)<0) names.push(n);});
+if(names.length){
+ensureItemIds(state);
+var ts = Date.now();
+/* 喺文字框刪走嘅名：同逐個刪除一樣寫入刪除紀錄，唔會俾雲端舊名單帶返嚟 */
+state.travelers.forEach(function(old){ if(names.indexOf(old)<0){
+state.deletedTravelers = state.deletedTravelers.filter(function(x){ return x.name!==old;});
+state.deletedTravelers.push({name:old, ts:ts});
+delete state.travelerAddedAt[old];
+}});
+/* 新加／重新加入嘅名：記低加入時間，要新過刪除紀錄先算重新加入 */
+names.forEach(function(n){ if(state.travelers.indexOf(n)<0) state.travelerAddedAt[n]=ts;});
+state.travelers = names; if(names.indexOf(state.currentUser)<0) state.currentUser = names[0];
+expParticipantsSel = expParticipantsSel.filter(function(n){ return names.indexOf(n)>=0;});
+}
 $("usersModal").classList.remove("on"); renderUsers(); renderExpenses(); renderShopping(); save(true);
 });
 $("currentUserSel").addEventListener("change", function(){ state.currentUser = this.value; save(true); toast("👤 而家以 "+state.currentUser+" 身份編輯");});
@@ -1077,7 +1142,7 @@ $("exportJsonBtn").addEventListener("click", function(){ download("gogogothere-b
 $("importJsonFile").addEventListener("change", function(){
 var f = this.files[0]; if(!f) return;
 var r = new FileReader();
-r.onload = function(){ try{ var data = JSON.parse(r.result); if(data && data.days){ state = data; renderAll(); save(true); toast("✅ 資料已還原");} else toast("⚠️ 檔案格式唔啱");}catch(e){ toast("⚠️ 檔案讀取失敗");}};
+r.onload = function(){ try{ var data = JSON.parse(r.result); if(data && data.days){ state = data; ensureItemIds(state); renderAll(); save(true); toast("✅ 資料已還原");} else toast("⚠️ 檔案格式唔啱");}catch(e){ toast("⚠️ 檔案讀取失敗");}};
 r.readAsText(f); this.value="";
 });
 
