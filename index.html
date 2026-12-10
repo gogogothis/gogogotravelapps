@@ -13,12 +13,21 @@
     --bg:#fff5f8; --bg2:#ffeef4; --card:#ffffff; --ink:#5c2436; --ink2:#8a4a5e;
     --accent:#f78fb3; --accent2:#ffb3c9; --accentSoft:#ffe3ec; --line:#f6cdd9;
     --good:#2e7d5b; --warn:#a3541d; --radius:20px;
-    --shadow:0 6px 18px rgba(214,90,132,.14);
+    --shadow:0 6px 18px rgba(214,90,132,.14); --font-scale:1;
   }
   body[data-theme="peach"]{ --bg:#fff7f2; --bg2:#ffefe6; --accent:#f6a37f; --accent2:#ffc4a3; --accentSoft:#ffe9db; --line:#f3d3bf; }
   body[data-theme="lavender"]{ --bg:#faf5ff; --bg2:#f3eafd; --accent:#b79ced; --accent2:#d3bdf5; --accentSoft:#eee4fd; --line:#ddcdf5; --ink:#3d2a5c; --ink2:#6a539b; }
   body[data-theme="mint"]{ --bg:#f3fbf7; --bg2:#e7f7ee; --accent:#7fcfa5; --accent2:#a9e4c3; --accentSoft:#e0f5e9; --line:#c4e8d2; --ink:#1f4d38; --ink2:#41755c; }
   body[data-theme="sky"]{ --bg:#f2f8ff; --bg2:#e6f1fe; --accent:#84bdf0; --accent2:#aed4f7; --accentSoft:#e1eefc; --line:#c3dcf5; --ink:#274b6b; --ink2:#4d7396; }
+  body[data-theme="lemon"]{ --bg:#fffdf0; --bg2:#fef6d8; --accent:#eec643; --accent2:#f7dc7a; --accentSoft:#fdf0bc; --line:#efe0a0; --ink:#5c4a12; --ink2:#8a742f; }
+  body[data-theme="matcha"]{ --bg:#f7faf0; --bg2:#eef4dc; --accent:#93b45c; --accent2:#bcd48f; --accentSoft:#e6f0cf; --line:#d3e2b3; --ink:#37471f; --ink2:#647a3f; }
+  body[data-theme="ocean"]{ --bg:#f0fafa; --bg2:#e0f2f2; --accent:#4fb3b0; --accent2:#8fd1cf; --accentSoft:#d9f0ef; --line:#bfe3e1; --ink:#1d4545; --ink2:#3f7372; }
+  body[data-theme="berry"]{ --bg:#fdf3f8; --bg2:#fbe4ef; --accent:#d06ba6; --accent2:#e79ac2; --accentSoft:#f9d9ea; --line:#f0c2da; --ink:#5c2340; --ink2:#965077; }
+  body[data-theme="cocoa"]{ --bg:#fbf6f1; --bg2:#f3e8dc; --accent:#b08968; --accent2:#cdb09a; --accentSoft:#eee0d1; --line:#e0cdb8; --ink:#4a3421; --ink2:#7d5f45; }
+  body[data-fontsize="small"]{ --font-scale:.88; }
+  body[data-fontsize="medium"]{ --font-scale:1; }
+  body[data-fontsize="large"]{ --font-scale:1.16; }
+  body[data-fontsize="xlarge"]{ --font-scale:1.32; }
   *{ box-sizing:border-box; }
   html{ -webkit-text-size-adjust:100%; }
   body{ margin:0; font-family:"Hiragino Maru Gothic ProN","PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
@@ -28,72 +37,72 @@
   /* ---------- top bar ---------- */
   header.top{ position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(8px); border-bottom:2px dashed var(--line); }
   .topin{ max-width:1060px; margin:0 auto; padding:10px 14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-  .logo{ font-size:22px; font-weight:900; letter-spacing:.5px; display:flex; align-items:center; gap:8px; }
-  .logo .badge{ background:var(--accentSoft); border:2px solid var(--accent2); border-radius:999px; padding:2px 10px; font-size:12px; font-weight:700; }
-  .pill{ background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:4px 10px; font-size:12.5px; font-weight:700; display:inline-flex; align-items:center; gap:5px; }
+  .logo{ font-size:calc(22px * var(--font-scale)); font-weight:900; letter-spacing:.5px; display:flex; align-items:center; gap:8px; }
+  .logo .badge{ background:var(--accentSoft); border:2px solid var(--accent2); border-radius:999px; padding:2px 10px; font-size:calc(12px * var(--font-scale)); font-weight:700; }
+  .pill{ background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:4px 10px; font-size:calc(12.5px * var(--font-scale)); font-weight:700; display:inline-flex; align-items:center; gap:5px; }
   .pill.sync-ok{ border-color:#9fd8bb; background:#eafaf1; color:var(--good); }
   .pill.sync-off{ border-color:#f2cf9e; background:#fff6e8; color:var(--warn); }
   .topin select{ border:1.5px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink); font-weight:700; padding:4px 10px; }
   .spacer{ flex:1; }
   /* ---------- nav ---------- */
   nav.tabs{ display:none; gap:8px; flex-wrap:wrap; margin:14px 0 4px; }
-  nav.tabs button, .bottomnav button{ border:2px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; font-weight:800; cursor:pointer; padding:8px 14px; font-size:14.5px; }
+  nav.tabs button, .bottomnav button{ border:2px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; font-weight:800; cursor:pointer; padding:8px 14px; font-size:calc(14.5px * var(--font-scale)); }
   nav.tabs button.on, .bottomnav button.on{ background:var(--accent); border-color:var(--accent); color:var(--ink); }
   .bottomnav{ position:fixed; left:0; right:0; bottom:0; z-index:50; display:flex; justify-content:space-around; gap:2px;
     background:var(--card); border-top:2px solid var(--line); padding:8px 4px calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-  .bottomnav button{ border:none; background:transparent; font-size:12px; padding:6px 4px; display:flex; flex-direction:column; align-items:center; gap:1px; min-width:56px; }
-  .bottomnav button .ic{ font-size:20px; }
+  .bottomnav button{ border:none; background:transparent; font-size:11.5px; padding:6px 2px; display:flex; flex-direction:column; align-items:center; gap:1px; flex:1 1 0; min-width:0; white-space:nowrap; }
+  .bottomnav button .ic{ font-size:calc(20px * var(--font-scale)); }
   .bottomnav button.on{ background:var(--accentSoft); }
   @media (min-width:760px){ nav.tabs{ display:flex; } .bottomnav{ display:none; } .wrap{ padding-bottom:40px; } }
   /* ---------- cards & common ---------- */
   .card{ background:var(--card); border:2px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; margin:14px 0; }
-  .card h2{ margin:0 0 8px; font-size:19px; }
-  .card h3{ margin:14px 0 6px; font-size:16px; }
-  .muted{ color:var(--ink2); font-size:13.5px; line-height:1.6; }
-  .btn{ border:2px solid var(--accent); background:var(--accentSoft); color:var(--ink); border-radius:999px; font-weight:800; cursor:pointer; padding:8px 16px; font-size:14.5px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+  .card h2{ margin:0 0 8px; font-size:calc(19px * var(--font-scale)); }
+  .card h3{ margin:14px 0 6px; font-size:calc(16px * var(--font-scale)); }
+  .muted{ color:var(--ink2); font-size:calc(13.5px * var(--font-scale)); line-height:1.6; }
+  .btn{ border:2px solid var(--accent); background:var(--accentSoft); color:var(--ink); border-radius:999px; font-weight:800; cursor:pointer; padding:8px 16px; font-size:calc(14.5px * var(--font-scale)); text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
   .btn.primary{ background:var(--accent); }
   .btn.ghost{ background:var(--card); border-color:var(--line); }
-  .btn.small{ padding:4px 12px; font-size:13px; }
+  .btn.small{ padding:4px 12px; font-size:calc(13px * var(--font-scale)); }
   .btn:active{ transform:scale(.97); }
   .row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-  input[type="text"],input[type="number"],input[type="date"],textarea,select.inp{ border:1.5px solid var(--line); border-radius:12px; padding:8px 10px; font-size:15px; color:var(--ink); background:#fff; width:100%; font-family:inherit; }
-  label.f{ display:block; font-size:13px; font-weight:800; color:var(--ink2); margin:10px 0 4px; }
+  input[type="text"],input[type="number"],input[type="date"],textarea,select.inp{ border:1.5px solid var(--line); border-radius:12px; padding:8px 10px; font-size:calc(15px * var(--font-scale)); color:var(--ink); background:#fff; width:100%; font-family:inherit; }
+  label.f{ display:block; font-size:calc(13px * var(--font-scale)); font-weight:800; color:var(--ink2); margin:10px 0 4px; }
   .page{ display:none; } .page.on{ display:block; }
   .savebar{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px; }
   /* ---------- home ---------- */
   .hero{ text-align:center; padding:26px 16px 20px; }
-  .hero .biglogo{ font-size:44px; font-weight:900; letter-spacing:1px; }
-  .hero .sub{ font-size:16px; color:var(--ink2); font-weight:700; }
-  .countdown{ display:inline-block; background:var(--accentSoft); border:2px dashed var(--accent); border-radius:18px; padding:10px 22px; margin-top:12px; font-size:17px; font-weight:900; }
-  .countdown b{ font-size:30px; }
+  .hero .biglogo{ font-size:calc(44px * var(--font-scale)); font-weight:900; letter-spacing:1px; }
+  .hero .sub{ font-size:calc(16px * var(--font-scale)); color:var(--ink2); font-weight:700; }
+  .countdown{ display:inline-block; background:var(--accentSoft); border:2px dashed var(--accent); border-radius:18px; padding:10px 22px; margin-top:12px; font-size:calc(17px * var(--font-scale)); font-weight:900; }
+  .countdown b{ font-size:calc(30px * var(--font-scale)); }
   .grid{ display:grid; grid-template-columns:1fr; gap:0; }
   @media (min-width:760px){ .grid{ grid-template-columns:1fr 1fr; gap:0 16px; } }
   .daychips{ display:flex; flex-wrap:wrap; gap:8px; }
   .daychips button{ border:2px solid var(--line); background:var(--card); border-radius:16px; padding:8px 12px; font-weight:800; cursor:pointer; color:var(--ink); text-align:left; }
   .daychips button.on{ background:var(--accent); border-color:var(--accent); }
-  .daychips button small{ display:block; font-weight:700; color:var(--ink2); font-size:12px; }
+  .daychips button small{ display:block; font-weight:700; color:var(--ink2); font-size:calc(12px * var(--font-scale)); }
   .daychips button.on small{ color:var(--ink); }
   /* ---------- itinerary ---------- */
-  .wx{ display:flex; gap:10px; align-items:center; background:var(--bg2); border:1.5px dashed var(--accent2); border-radius:14px; padding:8px 12px; font-weight:700; font-size:14px; }
+  .wx{ display:flex; gap:10px; align-items:center; background:var(--bg2); border:1.5px dashed var(--accent2); border-radius:14px; padding:8px 12px; font-weight:700; font-size:calc(14px * var(--font-scale)); }
   .tl{ position:relative; margin-top:8px; }
   .item{ display:flex; gap:10px; padding:12px 0; border-bottom:1.5px dashed var(--line); }
   .item:last-child{ border-bottom:none; }
-  .item .emoji{ font-size:26px; width:44px; height:44px; flex:0 0 44px; background:var(--accentSoft); border-radius:14px; display:flex; align-items:center; justify-content:center; }
+  .item .emoji{ font-size:calc(26px * var(--font-scale)); width:44px; height:44px; flex:0 0 44px; background:var(--accentSoft); border-radius:14px; display:flex; align-items:center; justify-content:center; }
   .item .body{ flex:1; min-width:0; }
-  .item .time{ font-size:12.5px; font-weight:900; color:#b03060; }
+  .item .time{ font-size:calc(12.5px * var(--font-scale)); font-weight:900; color:#b03060; }
   body[data-theme="lavender"] .item .time{ color:#6a3fb5; } body[data-theme="mint"] .item .time{ color:#1e7a4c; } body[data-theme="sky"] .item .time{ color:#20639e; } body[data-theme="peach"] .item .time{ color:#b85c1e; }
-  .item .ttl{ font-size:16px; font-weight:800; }
-  .item .note{ font-size:13.5px; color:var(--ink2); line-height:1.55; }
-  .tag{ display:inline-block; font-size:11.5px; font-weight:800; background:var(--accentSoft); border:1px solid var(--accent2); border-radius:999px; padding:1px 8px; margin-left:6px; vertical-align:2px; }
+  .item .ttl{ font-size:calc(16px * var(--font-scale)); font-weight:800; }
+  .item .note{ font-size:calc(13.5px * var(--font-scale)); color:var(--ink2); line-height:1.55; }
+  .tag{ display:inline-block; font-size:calc(11.5px * var(--font-scale)); font-weight:800; background:var(--accentSoft); border:1px solid var(--accent2); border-radius:999px; padding:1px 8px; margin-left:6px; vertical-align:2px; }
   .tag.ai{ background:#fff3d6; border-color:#f0d48a; }
-  .transport{ margin:2px 0 2px 54px; background:#fdf6ec; border:1.5px dashed #ecc27f; color:#7a4d12; border-radius:12px; padding:7px 11px; font-size:13px; line-height:1.55; }
-  .maplink{ font-size:13px; font-weight:800; text-decoration:none; background:var(--card); border:1.5px solid var(--line); padding:3px 10px; border-radius:999px; display:inline-block; margin-top:4px; }
-  .iconbtn{ border:1.5px solid var(--line); background:var(--card); border-radius:10px; cursor:pointer; padding:2px 9px; font-size:13px; color:var(--ink); font-weight:700; }
+  .transport{ margin:2px 0 2px 54px; background:#fdf6ec; border:1.5px dashed #ecc27f; color:#7a4d12; border-radius:12px; padding:7px 11px; font-size:calc(13px * var(--font-scale)); line-height:1.55; }
+  .maplink{ font-size:calc(13px * var(--font-scale)); font-weight:800; text-decoration:none; background:var(--card); border:1.5px solid var(--line); padding:3px 10px; border-radius:999px; display:inline-block; margin-top:4px; }
+  .iconbtn{ border:1.5px solid var(--line); background:var(--card); border-radius:10px; cursor:pointer; padding:2px 9px; font-size:calc(13px * var(--font-scale)); color:var(--ink); font-weight:700; }
   /* ---------- expenses ---------- */
   .exp{ border:2px solid var(--line); border-radius:16px; padding:12px; margin:10px 0; background:var(--card); }
   .exp.settled{ opacity:.62; } .exp.settled .ttl{ text-decoration:line-through; }
-  .settlebox{ background:var(--accentSoft); border:2px dashed var(--accent); border-radius:16px; padding:14px; font-size:16px; font-weight:800; line-height:1.9; }
-  table.mini{ width:100%; border-collapse:collapse; font-size:14px; }
+  .settlebox{ background:var(--accentSoft); border:2px dashed var(--accent); border-radius:16px; padding:14px; font-size:calc(16px * var(--font-scale)); font-weight:800; line-height:1.9; }
+  table.mini{ width:100%; border-collapse:collapse; font-size:calc(14px * var(--font-scale)); }
   table.mini td, table.mini th{ border-bottom:1px dashed var(--line); padding:6px 4px; text-align:left; }
   /* ---------- shopping ---------- */
   .shop{ display:flex; gap:10px; align-items:center; padding:10px 0; border-bottom:1.5px dashed var(--line); }
@@ -111,14 +120,25 @@
   #qrcode, .qr-box{ display:flex; justify-content:center; align-items:center; padding:12px; background:#fff; border-radius:16px; border:2px solid var(--line); min-height:160px; }
   .qr-box canvas, #qrcode canvas{ image-rendering:pixelated; max-width:100%; height:auto; display:block; }
   .qrwrap{ display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; }
-  .qrtrip{ font-size:16px; font-weight:900; word-break:break-all; }
-  .firebase-note{ background:#fff6e8; border:1.5px dashed #e5b96a; color:#7a4d12; border-radius:14px; padding:10px 12px; font-size:13.5px; line-height:1.6; }
-  code{ background:var(--bg2); padding:1px 6px; border-radius:6px; font-size:12.5px; }
-  .toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:96px; z-index:90; background:var(--ink); color:#ffeef4; padding:10px 18px; border-radius:999px; font-weight:800; font-size:14px; display:none; max-width:92vw; text-align:center; }
+  .qrtrip{ font-size:calc(16px * var(--font-scale)); font-weight:900; word-break:break-all; }
+  .firebase-note{ background:#fff6e8; border:1.5px dashed #e5b96a; color:#7a4d12; border-radius:14px; padding:10px 12px; font-size:calc(13.5px * var(--font-scale)); line-height:1.6; }
+  code{ background:var(--bg2); padding:1px 6px; border-radius:6px; font-size:calc(12.5px * var(--font-scale)); }
+
+  body[data-theme="lemon"] .item .time{ color:#9a7b12; } body[data-theme="matcha"] .item .time{ color:#5a7d27; } body[data-theme="ocean"] .item .time{ color:#17706e; } body[data-theme="berry"] .item .time{ color:#a83a7d; } body[data-theme="cocoa"] .item .time{ color:#8a5f36; }
+  .theme-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(86px,1fr)); gap:10px; }
+  .themeopt{ border:2px solid var(--line); background:var(--card); border-radius:16px; padding:10px 6px 8px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px; font-weight:800; color:var(--ink); font-size:calc(13px * var(--font-scale)); }
+  .themeopt .sw{ width:42px; height:42px; }
+  .themeopt.on{ border-color:var(--ink); background:var(--accentSoft); }
+  .themeopt.on .sw{ border-color:var(--ink); }
+  .fsrow{ display:flex; flex-wrap:wrap; gap:8px; }
+  .fsopt{ border:2px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; font-weight:800; cursor:pointer; padding:8px 16px; }
+  .fsopt.on{ background:var(--accent); border-color:var(--accent); }
+  .fspreview{ margin-top:12px; background:var(--bg2); border:1.5px dashed var(--accent2); border-radius:14px; padding:10px 14px; line-height:1.6; }
+  .toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:96px; z-index:90; background:var(--ink); color:#ffeef4; padding:10px 18px; border-radius:999px; font-weight:800; font-size:calc(14px * var(--font-scale)); display:none; max-width:92vw; text-align:center; }
   @media (min-width:760px){ .toast{ bottom:30px; } }
 </style>
 </head>
-<body data-theme="sakura">
+<body data-theme="sakura" data-fontsize="medium">
 
 <header class="top">
   <div class="topin">
@@ -133,15 +153,6 @@
   </div>
   <div class="topin" style="padding-top:0;">
     <span class="muted" id="lastEdited">最後編輯：—</span>
-    <div class="spacer"></div>
-    <span class="muted">版面顏色：</span>
-    <div class="swatches" id="themeSwatches">
-      <button class="sw on" data-theme="sakura" style="background:#f78fb3" aria-label="櫻花粉" type="button"></button>
-      <button class="sw" data-theme="peach" style="background:#f6a37f" aria-label="蜜桃橙粉" type="button"></button>
-      <button class="sw" data-theme="lavender" style="background:#b79ced" aria-label="薰衣草紫" type="button"></button>
-      <button class="sw" data-theme="mint" style="background:#7fcfa5" aria-label="薄荷綠" type="button"></button>
-      <button class="sw" data-theme="sky" style="background:#84bdf0" aria-label="天空藍" type="button"></button>
-    </div>
   </div>
 </header>
 
@@ -152,7 +163,7 @@
     <button data-page="money" type="button">💰 記帳結算</button>
     <button data-page="fx" type="button">💱 匯率</button>
     <button data-page="shop" type="button">🛍️ 購物清單</button>
-    <button data-page="share" type="button">🔗 分享・同步</button>
+    <button data-page="share" type="button">🔗 分享及設定</button>
   </nav>
 
   <!-- ============ HOME ============ -->
@@ -178,7 +189,7 @@
         <p class="muted" style="margin:0;">用另一部電話掃呢個 QR code，就會讀到呢個 Trip ID；<br/>喺嗰部機開 Gogogothere，入返同一個 Trip ID，就會見到同一個行程同即時更新。</p>
         <div class="row" style="justify-content:center;">
           <button class="btn primary" type="button" data-qr-regen>🔄 重新產生 QR</button>
-          <button class="btn ghost" data-goto="share" type="button">🔗 去分享頁</button>
+          <button class="btn ghost" data-goto="share" type="button">🔗 去分享及設定</button>
         </div>
       </div>
     </div>
@@ -310,8 +321,35 @@
     </div>
   </section>
 
-  <!-- ============ SHARE / SYNC ============ -->
+  <!-- ============ SHARE / SETTINGS ============ -->
   <section class="page" id="page-share">
+    <div class="card">
+      <h2>🎨 版面設定</h2>
+      <h3 style="margin-top:4px;">版面顏色</h3>
+      <p class="muted" style="margin-top:0;">揀一隻顏色，成個版面即刻轉色，仲會儲存同同步去其他裝置。</p>
+      <div class="theme-grid" id="themeSwatches">
+        <button class="themeopt on" data-theme="sakura" type="button"><span class="sw" style="background:#f78fb3"></span>櫻花粉</button>
+        <button class="themeopt" data-theme="peach" type="button"><span class="sw" style="background:#f6a37f"></span>蜜桃橙</button>
+        <button class="themeopt" data-theme="lavender" type="button"><span class="sw" style="background:#b79ced"></span>薰衣草紫</button>
+        <button class="themeopt" data-theme="mint" type="button"><span class="sw" style="background:#7fcfa5"></span>薄荷綠</button>
+        <button class="themeopt" data-theme="sky" type="button"><span class="sw" style="background:#84bdf0"></span>天空藍</button>
+        <button class="themeopt" data-theme="lemon" type="button"><span class="sw" style="background:#eec643"></span>檸檬黃</button>
+        <button class="themeopt" data-theme="matcha" type="button"><span class="sw" style="background:#93b45c"></span>抹茶綠</button>
+        <button class="themeopt" data-theme="ocean" type="button"><span class="sw" style="background:#4fb3b0"></span>海洋青</button>
+        <button class="themeopt" data-theme="berry" type="button"><span class="sw" style="background:#d06ba6"></span>莓果粉</button>
+        <button class="themeopt" data-theme="cocoa" type="button"><span class="sw" style="background:#b08968"></span>可可啡</button>
+      </div>
+      <h3>字體大小</h3>
+      <p class="muted" style="margin-top:0;">揀返啱眼嘅大細，成個 App 嘅文字會一齊放大／縮細，都會儲存同同步。</p>
+      <div class="fsrow" id="fontSizeControls" role="group" aria-label="字體大小">
+        <button class="fsopt" data-fontsize="small" type="button" style="font-size:13px;">細 A</button>
+        <button class="fsopt on" data-fontsize="medium" type="button" style="font-size:15px;">標準 A</button>
+        <button class="fsopt" data-fontsize="large" type="button" style="font-size:17px;">大 A</button>
+        <button class="fsopt" data-fontsize="xlarge" type="button" style="font-size:19px;">特大 A</button>
+      </div>
+      <div class="fspreview" id="fontPreview"><b>預覽：</b>九州生日之旅 🎂 12月17日出發去福岡，記得帶護照同外套呀！</div>
+    </div>
+
     <div class="card">
       <h2>🔗 分享行程（QR Code）</h2>
       <p class="muted">呢個旅行嘅 Trip ID 係：</p>
@@ -358,7 +396,7 @@
   <button data-page="money" type="button"><span class="ic">💰</span>記帳</button>
   <button data-page="fx" type="button"><span class="ic">💱</span>匯率</button>
   <button data-page="shop" type="button"><span class="ic">🛍️</span>購物</button>
-  <button data-page="share" type="button"><span class="ic">🔗</span>分享</button>
+  <button data-page="share" type="button"><span class="ic">⚙️</span>分享及設定</button>
 </nav>
 
 <!-- item editor modal -->
@@ -500,6 +538,7 @@ tripTitle: "202602 生日九州之旅 🎂",
 travelers: ["Li", "同行者"],
 currentUser: "Li",
 theme: "sakura",
+fontSize: "medium",
 rate: 0.051,
 selectedDay: "2026-12-17",
 selectedPage: "home",
@@ -588,6 +627,7 @@ out.tripId = local.tripId || remote.tripId;
 out.tripTitle = newer.tripTitle || local.tripTitle || remote.tripTitle;
 out.rate = (newer.rate!==undefined)? newer.rate: local.rate;
 out.theme = newer.theme || local.theme;
+out.fontSize = newer.fontSize || local.fontSize || "medium";
 /* 同行者：逐個名合併，但要尊重刪除紀錄（deletedTravelers）。
    刪咗嘅名會記低刪除時間；只有刪除之後再重新加入（travelerAddedAt 較新）先會返嚟，
    雲端／另一部裝置嘅舊名單唔可以將刪咗嘅名帶返嚟；新加嘅名就會兩邊一齊保留。 */
@@ -902,15 +942,31 @@ $("usersModal").classList.remove("on"); renderUsers(); renderExpenses(); renderS
 });
 $("currentUserSel").addEventListener("change", function(){ state.currentUser = this.value; save(true); toast("👤 而家以 "+state.currentUser+" 身份編輯");});
 
-/* ---------- theme ---------- */
+/* ---------- theme & font size ---------- */
 $("themeSwatches").addEventListener("click", function(e){
 var b = e.target.closest("[data-theme]"); if(!b) return;
 state.theme = b.getAttribute("data-theme"); applyTheme(); save(false);
+toast("🎨 版面顏色已改");
 });
 function applyTheme(){
+if(!state.theme) state.theme = "sakura";
 document.body.setAttribute("data-theme", state.theme);
-var sws = document.querySelectorAll("#themeSwatches.sw");
+var sws = document.querySelectorAll("#themeSwatches [data-theme]");
 for(var i=0;i<sws.length;i++) sws[i].classList.toggle("on", sws[i].getAttribute("data-theme")===state.theme);
+applyFontSize();
+}
+$("fontSizeControls").addEventListener("click", function(e){
+var b = e.target.closest("[data-fontsize]"); if(!b) return;
+state.fontSize = b.getAttribute("data-fontsize"); applyFontSize(); save(false);
+toast("🔤 字體大小已改");
+});
+function applyFontSize(){
+var fs = state.fontSize || "medium";
+if(["small","medium","large","xlarge"].indexOf(fs)<0) fs = "medium";
+state.fontSize = fs;
+document.body.setAttribute("data-fontsize", fs);
+var btns = document.querySelectorAll("#fontSizeControls [data-fontsize]");
+for(var i=0;i<btns.length;i++) btns[i].classList.toggle("on", btns[i].getAttribute("data-fontsize")===fs);
 }
 
 /* ---------- expenses ---------- */
