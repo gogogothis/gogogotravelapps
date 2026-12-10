@@ -96,6 +96,22 @@
   .tag{ display:inline-block; font-size:calc(11.5px * var(--font-scale)); font-weight:800; background:var(--accentSoft); border:1px solid var(--accent2); border-radius:999px; padding:1px 8px; margin-left:6px; vertical-align:2px; }
   .tag.ai{ background:#fff3d6; border-color:#f0d48a; }
   .transport{ margin:2px 0 2px 54px; background:#fdf6ec; border:1.5px dashed #ecc27f; color:#7a4d12; border-radius:12px; padding:7px 11px; font-size:calc(13px * var(--font-scale)); line-height:1.55; }
+  /* ---------- AI meal restaurant guide ---------- */
+  .foodbox{ margin-top:10px; background:#fffafc; border:2px solid var(--line); border-radius:16px; padding:10px 12px 12px; }
+  .foodbox-head{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between; }
+  .foodbox-title{ font-weight:900; font-size:calc(14.5px * var(--font-scale)); }
+  .foodbox-sub{ font-size:calc(12.5px * var(--font-scale)); color:var(--ink2); line-height:1.5; margin-top:2px; }
+  .food-toggle{ border:2px solid var(--accent); background:var(--accent); color:var(--ink); border-radius:999px; font-weight:900; cursor:pointer; padding:6px 12px; font-size:calc(13px * var(--font-scale)); }
+  .food-cats{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 8px; }
+  .food-cat{ border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; font-weight:800; cursor:pointer; padding:5px 11px; font-size:calc(12.5px * var(--font-scale)); }
+  .food-cat.on{ background:var(--ink); border-color:var(--ink); color:#fff; }
+  .rest-list{ display:grid; grid-template-columns:1fr; gap:8px; }
+  @media (min-width:760px){ .rest-list{ grid-template-columns:1fr 1fr; } }
+  .rest-card{ border:1.5px solid var(--line); background:var(--card); border-radius:14px; padding:9px 11px; }
+  .rest-name{ font-weight:900; font-size:calc(14.5px * var(--font-scale)); line-height:1.35; }
+  .rest-cat{ display:inline-block; font-size:calc(11px * var(--font-scale)); font-weight:900; background:var(--accentSoft); border:1px solid var(--accent2); border-radius:999px; padding:1px 7px; margin-left:4px; vertical-align:2px; }
+  .rest-meta{ font-size:calc(12.5px * var(--font-scale)); color:var(--ink2); line-height:1.55; margin-top:3px; }
+  .rest-meta b{ color:var(--ink); }
   .maplink{ font-size:calc(13px * var(--font-scale)); font-weight:800; text-decoration:none; background:var(--card); border:1.5px solid var(--line); padding:3px 10px; border-radius:999px; display:inline-block; margin-top:4px; }
   .iconbtn{ border:1.5px solid var(--line); background:var(--card); border-radius:10px; cursor:pointer; padding:2px 9px; font-size:calc(13px * var(--font-scale)); color:var(--ink); font-weight:700; }
   /* ---------- expenses ---------- */
@@ -220,6 +236,7 @@
   <section class="page" id="page-itin">
     <div class="card">
       <h2>🗓️ 行程表</h2>
+      <p class="muted" style="margin-top:0;">🍽️ 早／午／晚餐如果原文寫住「AI 建議／由 AI suggest／TBC」，嗰餐下面會自動出現<b>附近人氣餐廳</b>，按食物分類（拉麵、もつ鍋、燒肉、壽司、黑豚等）俾你揀，撳分類或 Google Maps 連結就睇到詳情。</p>
       <div class="daychips" id="dayChips"></div>
       <div id="dayDetail" style="margin-top:12px;"></div>
       <div class="row" style="margin-top:12px;">
@@ -568,6 +585,163 @@ function toHKD(amount, cur){ return cur==="JPY"? amount*state.rate: amount;}
 function toJPY(amount, cur){ return cur==="HKD"? amount/state.rate: amount;}
 function mapUrl(place){ return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(place);}
 
+/* ---------- 附近人氣餐廳（AI 餐飲建議用） ----------
+   只用於早／午／晚餐原文寫「AI 建議／由 AI suggest／TBC」等字眼嘅項目。
+   資料按「地區 → 食物分類」整理，全部係當地人氣／老字號店，
+   價錢為一人大約預算，營業時間／排隊情況出發前以 Google Maps 為準。 */
+var FOOD_GUIDE = {
+hakata:{ label:"博多・祇園（酒店附近）", cats:{
+"拉麵":[
+{name:"博多一雙 博多站東本店", dish:"泡系濃厚豚骨拉麵", price:"¥900–1,200", dist:"博多站筑紫口步行約 5 分鐘", note:"博多人氣豚骨名店，湯底濃郁，餃子都出名"},
+{name:"ShinShin 博多拉麵（博多 Deitos 店）", dish:"煮玉子拉麵・博多純情拉麵", price:"¥850–1,150", dist:"博多站內 Deitos 2F 拉麵一條街", note:"清爽易入口，第一次食博多拉麵好穩陣"},
+{name:"一蘭 本社總本店", dish:"天然豚骨拉麵（味集中座位）", price:"¥980–1,400", dist:"祇園站步行約 8 分鐘／中洲川端一帶", note:"一蘭發源總店，24 小時，夜晚都食到"}
+],
+"もつ鍋・鍋物":[
+{name:"博多もつ鍋 前田屋 博多店", dish:"味噌もつ鍋", price:"¥1,800–3,000／人", dist:"博多站步行約 3 分鐘", note:"味噌湯底最人氣，建議預早訂位"},
+{name:"博多もつ鍋 おおやま 博多 Deitos 店", dish:"味噌もつ鍋・馬刺身", price:"¥1,800–3,200／人", dist:"博多站內 Deitos", note:"唔使行遠，返酒店前食最方便"},
+{name:"水たき 長野", dish:"博多水炊雞鍋", price:"¥3,500–5,500／人", dist:"中洲一帶，祇園站步行約 10 分鐘", note:"百年老店，白湯雞鍋，想食清啲揀呢間"}
+],
+"壽司・海鮮":[
+{name:"博多シーフード うお田", dish:"明太いくら玉子燒丼・海鮮丼", price:"¥1,500–3,000", dist:"博多站步行約 5 分鐘（三井花園酒店 1F）", note:"早餐到午餐都人氣，明太子玉子燒係招牌"},
+{name:"博多 豐一（ベイサイドプレイス博多）", dish:"壽司・海鮮丼", price:"¥1,200–2,500", dist:"博多站坐巴士約 15 分鐘", note:"海邊市場旁，新鮮魚生性價比高"},
+{name:"磯ぎよし 博多櫛田店", dish:"活烏賊刺身・胡麻鯖", price:"¥3,000–5,000／人", dist:"櫛田神社附近，祇園站步行約 6 分鐘", note:"玄界灘海鮮居酒屋，本地人推介"}
+],
+"燒肉":[
+{name:"燒肉 多牛 博多站南店", dish:"黑毛和牛燒肉", price:"¥3,000–5,000／人", dist:"博多站步行約 8 分鐘", note:"和牛性價比高，晚市經常要排隊"},
+{name:"西新 初喜 博多駅前店（すき焼き・しゃぶしゃぶ）", dish:"黑毛和牛壽喜燒／涮涮鍋", price:"¥4,000–6,500／人", dist:"博多站前步行約 4 分鐘", note:"最後一晚想食好啲，和牛壽喜燒好合適"}
+],
+"餃子・居酒屋":[
+{name:"博多祇園 鐵なべ", dish:"鐵鍋煎餃子", price:"¥800–2,000／人", dist:"祇園站步行約 2 分鐘，最近酒店", note:"一口餃子配啤酒，博多名物，細細間好有風味"},
+{name:"博多餃子 旭軒 川端本店", dish:"一口餃子・手羽先唐揚", price:"¥800–1,800／人", dist:"中洲川端步行範圍", note:"老字號餃子店，宵夜都啱"}
+],
+"早餐・咖啡・麵包":[
+{name:"DACOMECCA 博多店", dish:"手工麵包・明太法包", price:"¥400–900", dist:"AMU Plaza 博多（博多站）", note:"福岡最人氣麵包店之一，朝早去選擇最多"},
+{name:"むつか堂 博多本店", dish:"吐司・明太吐司早餐", price:"¥500–1,100", dist:"AMU Plaza 博多 5F", note:"鬆軟食パン出名，坐低慢慢食早餐"},
+{name:"REC COFFEE 博多マルイ店", dish:"精品咖啡・輕食", price:"¥600–1,200", dist:"KITTE 博多（博多站旁）", note:"福岡本地咖啡品牌，手沖出名"}
+]}},
+tenjin:{ label:"天神一帶", cats:{
+"拉麵":[
+{name:"ShinShin 天神本店", dish:"博多 ShinShin 拉麵", price:"¥850–1,200", dist:"天神站步行約 5 分鐘", note:"天神本店經常排長龍，湯底清爽帶甜"},
+{name:"一蘭 天神西通り店", dish:"天然豚骨拉麵", price:"¥980–1,400", dist:"天神西通り", note:"行街中途食最方便"}
+],
+"燒肉":[
+{name:"天神黑毛流 燒肉 參星", dish:"黑毛和牛燒肉・厚切牛舌", price:"¥4,000–7,000／人", dist:"天神站步行約 5 分鐘", note:"天神高質和牛燒肉，適合慶祝生日餐"},
+{name:"燒肉 すどう 春吉本店", dish:"和牛燒肉套餐", price:"¥5,000–8,000／人", dist:"春吉／天神南步行約 8 分鐘", note:"全程有人幫燒，口碑極高，要訂位"}
+],
+"壽司・海鮮":[
+{name:"ひょうたん寿司 天神店", dish:"壽司拼盤・時令魚生", price:"¥1,500–3,500", dist:"天神站步行約 4 分鐘", note:"天神人氣壽司店，新鮮又唔貴，午市最抵"},
+{name:"梅山鐵平食堂", dish:"時令魚定食・胡麻鯖定食", price:"¥1,100–1,800", dist:"天神／渡邊通步行約 6 分鐘", note:"本地人食堂，魚定食每日唔同"}
+],
+"居酒屋・鄉土":[
+{name:"博多爐端 どげん海 天神店", dish:"爐端燒・胡麻鯖・明太玉子燒", price:"¥2,500–4,500／人", dist:"天神站步行約 6 分鐘", note:"一次過試晒博多鄉土菜，氣氛熱鬧"},
+{name:"もつ鍋 一藤 天神西通り店", dish:"味噌もつ鍋", price:"¥1,800–3,000／人", dist:"天神西通り", note:"天神食もつ鍋人氣之選"}
+],
+"咖啡・甜品":[
+{name:"白金茶房", dish:"班戟・咖啡早餐", price:"¥1,000–1,800", dist:"天神南／白金一帶", note:"厚班戟出名，想食西式早午餐揀呢間"},
+{name:"鈴懸 本店（喫茶）", dish:"和菓子・抹茶甜品", price:"¥800–1,500", dist:"中洲川端／天神步行圈", note:"福岡老字號和菓子，食完正餐嚟食甜品"}
+]}},
+lalaport:{ label:"LaLaport 福岡・美食廣場一帶", cats:{
+"拉麵":[
+{name:"LaLaport 福岡 美食廣場 拉麵店", dish:"豚骨拉麵／沾麵", price:"¥900–1,300", dist:"商場美食廣場內", note:"行街中途最快入座，想穩陣揀商場內拉麵檔"},
+{name:"一風堂（博多一帶分店）", dish:"白丸／赤丸拉麵", price:"¥950–1,350", dist:"回博多站方向", note:"如果美食廣場太多人，回博多站食都順路"}
+],
+"定食・丼飯":[
+{name:"牛たん炭燒 利久（LaLaport 店一帶）", dish:"炭燒牛舌定食", price:"¥1,800–2,800", dist:"商場餐廳區", note:"厚切牛舌定食，唔想食拉麵時嘅人氣選擇"},
+{name:"五穀（LaLaport 餐廳區）", dish:"健康五穀飯定食・炸物定食", price:"¥1,200–1,900", dist:"商場餐廳區", note:"定食選擇多，適合一家人分開揀"}
+],
+"烏冬・天婦羅":[
+{name:"博多天ぷら たかお（LaLaport 店）", dish:"即炸天婦羅定食・明太子任食", price:"¥1,100–1,800", dist:"商場餐廳區", note:"天婦羅即叫即炸，明太子同淺漬任食好出名"}
+],
+"咖哩・洋食":[
+{name:"鎌倉パスタ／商場洋食區", dish:"意粉・焗飯・咖哩", price:"¥1,100–1,900", dist:"商場餐廳區", note:"小朋友／唔食生嘢嘅同行者最易揀"}
+]}},
+aso:{ label:"阿蘇・草千里一帶", cats:{
+"赤牛・丼飯":[
+{name:"あか牛丼 いわさき", dish:"阿蘇赤牛丼", price:"¥1,800–2,500", dist:"阿蘇站一帶（Day Tour 午餐可留意）", note:"阿蘇名物赤牛，肉味濃又唔肥膩"},
+{name:"草千里 餐廳（新草千里）", dish:"赤牛丼・赤牛咖哩", price:"¥1,500–2,300", dist:"草千里ヶ浜旁邊", note:"Day Tour 停留點旁邊就有，睇住草原食最方便"}
+],
+"定食・鄉土":[
+{name:"あか牛専門店 ごとう屋", dish:"赤牛丼・高菜飯・團子湯", price:"¥1,300–2,200", dist:"高森／阿蘇一帶", note:"一次試到赤牛同熊本鄉土料理"}
+]}},
+kagoshima:{ label:"鹿兒島・天文館通一帶", cats:{
+"黑豚・豬排":[
+{name:"あぢもり（AJIMORI）", dish:"黑豚涮涮鍋（發源店）", price:"¥3,500–6,000／人", dist:"天文館通步行約 5 分鐘", note:"鹿兒島黑豚しゃぶしゃぶ發源店，生日餐好合適，要訂位"},
+{name:"黑かつ亭 黑豚炸豬排", dish:"黑豚炸豬排定食", price:"¥1,500–2,500", dist:"天文館／鹿兒島中央一帶", note:"黑豚ロースかつ最人氣，肉汁豐富"},
+{name:"いちにぃさん 天文館店", dish:"黑豚涮涮鍋・蒸籠料理", price:"¥2,000–4,000／人", dist:"天文館通", note:"遊客同本地人都推介，午市套餐抵食"}
+],
+"鄉土料理":[
+{name:"熊襲亭（KUMASOTEI）", dish:"薩摩鄉土料理・黑豚・薩摩揚げ", price:"¥3,000–5,500／人", dist:"天文館通步行約 6 分鐘", note:"想一次試晒薩摩料理揀呢間，老字號"},
+{name:"吾愛人（わかな）本店", dish:"薩摩料理・首折れサバ", price:"¥2,500–5,000／人", dist:"天文館一帶", note:"鹿兒島代表老店，鯖魚刺身出名"}
+],
+"拉麵":[
+{name:"鹿兒島拉麵 豚とろ 天文館本店", dish:"炙燒豚トロ拉麵", price:"¥900–1,300", dist:"天文館通", note:"鹿兒島拉麵代表，叉燒入口即溶"},
+{name:"こむらさき 天文館店", dish:"鹿兒島拉麵（蒜香湯底）", price:"¥850–1,200", dist:"天文館通", note:"1950 年創業老店，湯底較清爽"}
+],
+"壽司・海鮮":[
+{name:"めっけもん 天文館店", dish:"迴轉壽司（櫻島／錦江灣魚）", price:"¥1,500–3,000", dist:"天文館通", note:"食到鹿兒島近海魚，性價比高"},
+{name:"市場食堂 城山店一帶海鮮丼", dish:"海鮮丼・白熊かき氷（甜品）", price:"¥1,200–2,200", dist:"鹿兒島市區", note:"午餐食海鮮丼，甜品可去天文館食白熊冰"}
+],
+"居酒屋・燒酎":[
+{name:"薩摩料理 吾愛人／天文館居酒屋街", dish:"地雞刺身・薩摩揚げ・芋燒酎", price:"¥2,500–4,500／人", dist:"天文館通商店街", note:"夜晚氣氛最好一帶，記得趕新幹線尾班車"}
+]}}
+};
+function isAiMealItem(it){
+  if(!it) return false;
+  var txt = ((it.time||"")+" "+(it.title||"")+" "+(it.note||""));
+  var low = txt.toLowerCase();
+  var isMeal = /早餐|午餐|晚餐|朝食|昼食|夕食|breakfast|lunch|dinner/.test(txt);
+  if(!isMeal) return false;
+  var aiLike = !!(it.ai) || /ai\s*suggest|由\s*ai|ai\s*建議|ai建議|tbc/.test(low) || /AI 建議|AI建議|由AI/.test(txt);
+  return aiLike;
+}
+function foodAreaKey(dayKey, it){
+  var txt = ((it.title||"")+" "+(it.note||"")+" "+(it.place||"")+" "+dayKey);
+  if(/鹿兒島|天文館|Kagoshima|Tenmonkan|櫻島/.test(txt) || dayKey==="2026-12-20") return "kagoshima";
+  if(/LaLaport|lalaport/i.test(txt)) return "lalaport";
+  if(/草千里|阿蘇|Aso|Kusasenri|高千穗/.test(txt)) return "aso";
+  if(/天神|Tenjin/.test(txt)) return "tenjin";
+  return "hakata";
+}
+function foodDefaultCat(areaKey, it){
+  var guide = FOOD_GUIDE[areaKey]; if(!guide) return "全部";
+  var txt = ((it.title||"")+" "+(it.note||""));
+  var cats = Object.keys(guide.cats);
+  for(var i=0;i<cats.length;i++){
+    var key = cats[i].replace(/・.*$/,"");
+    if(key && txt.indexOf(key)>=0) return cats[i];
+    if(cats[i]==="早餐・咖啡・麵包" && /咖啡店|麵包|咖啡/.test(txt)) return cats[i];
+    if(cats[i]==="黑豚・豬排" && /黑豚/.test(txt)) return cats[i];
+    if(cats[i]==="赤牛・丼飯" && /赤牛/.test(txt)) return cats[i];
+  }
+  if(/早餐/.test(txt) && guide.cats["早餐・咖啡・麵包"]) return "早餐・咖啡・麵包";
+  return "全部";
+}
+function foodGuideHTML(dayKey, it, idx){
+  var areaKey = foodAreaKey(dayKey, it);
+  var guide = FOOD_GUIDE[areaKey]; if(!guide) return "";
+  var defCat = foodDefaultCat(areaKey, it);
+  var catNames = ["全部"].concat(Object.keys(guide.cats));
+  var chips = catNames.map(function(c){
+    return '<button type="button" class="food-cat'+(c===defCat?" on":"")+'" data-food-cat="'+esc(c)+'" data-food-idx="'+idx+'">'+esc(c)+'</button>';
+  }).join("");
+  var cards = [];
+  Object.keys(guide.cats).forEach(function(cat){
+    guide.cats[cat].forEach(function(r){
+      var show = (defCat==="全部" || defCat===cat);
+      cards.push('<div class="rest-card" data-cat="'+esc(cat)+'" style="'+(show?"":"display:none;")+'">'
+        + '<div class="rest-name">'+esc(r.name)+'<span class="rest-cat">'+esc(cat)+'</span></div>'
+        + '<div class="rest-meta">🍽️ 招牌：<b>'+esc(r.dish)+'</b><br/>💴 預算：'+esc(r.price)+' ・ 📍 '+esc(r.dist)+'<br/>'+esc(r.note)
+        + '<br/><a class="maplink" target="_blank" rel="noopener" href="'+mapUrl(r.name+" "+guide.label)+'">🗺️ Google Maps 睇位置／評價</a></div></div>');
+    });
+  });
+  return '<div class="foodbox" data-foodbox="'+idx+'">'
+    + '<div class="foodbox-head"><span class="foodbox-title">🍽️ 附近人氣餐廳 ・ '+esc(guide.label)+'</span>'
+    + '<button type="button" class="food-toggle" data-food-toggle="'+idx+'">收起</button></div>'
+    + '<div class="foodbox-sub">呢餐原文係 AI 建議／未定，所以按食物分類俾你揀 👇 撳分類只睇嗰類，撳 Maps 即刻睇位置、評分同營業時間（出發前以 Maps 最新資料為準）。</div>'
+    + '<div class="food-cats">'+chips+'</div>'
+    + '<div class="rest-list">'+cards.join("")+'</div></div>';
+}
+
 /* ---------- persistence ---------- */
 function saveLocal(showMsg){
 try{
@@ -842,6 +1016,7 @@ html += '<div class="item"><div class="emoji">'+esc(it.emoji||"📍")+'</div><di
 + '<div class="time">'+esc(it.time||"")+'</div>'
 + '<div class="ttl">'+esc(it.title)+(it.ai?'<span class="tag ai">AI 建議</span>':"")+'</div>'
 + (it.note?'<div class="note">'+esc(it.note)+'</div>':"")
++ (isAiMealItem(it)? foodGuideHTML(d.key, it, idx):"")
 + (it.place?'<a class="maplink" target="_blank" rel="noopener" href="'+mapUrl(it.place)+'">🗺️ Google Maps 導航</a> ':"")
 + '<div class="row" style="margin-top:5px;"><button class="iconbtn" type="button" data-edit-item="'+idx+'">✏️ 編輯</button>'
 + '<button class="iconbtn" type="button" data-del-item="'+idx+'">🗑️ 刪除</button></div>'
@@ -858,6 +1033,23 @@ var b = e.target.closest("[data-day]"); if(!b) return false;
 state.selectedDay = b.getAttribute("data-day"); renderDay(); save(false); return true;
 }
 $("dayDetail").addEventListener("click", function(e){
+var fc = e.target.closest("[data-food-cat]");
+if(fc){
+  var fidx = fc.getAttribute("data-food-idx"), cat = fc.getAttribute("data-food-cat");
+  var box = document.querySelector('[data-foodbox="'+fidx+'"]'); if(!box) return;
+  var chips = box.querySelectorAll("[data-food-cat]"); for(var ci=0;ci<chips.length;ci++) chips[ci].classList.toggle("on", chips[ci]===fc);
+  var cards = box.querySelectorAll(".rest-card"); for(var ri=0;ri<cards.length;ri++){ cards[ri].style.display = (cat==="全部" || cards[ri].getAttribute("data-cat")===cat)? "": "none"; }
+  return;
+}
+var ft = e.target.closest("[data-food-toggle]");
+if(ft){
+  var box2 = ft.closest(".foodbox"); if(!box2) return;
+  var bodyEls = box2.querySelectorAll(".foodbox-sub,.food-cats,.rest-list");
+  var hidden = bodyEls.length && bodyEls[0].style.display==="none";
+  for(var bi=0;bi<bodyEls.length;bi++) bodyEls[bi].style.display = hidden? "": "none";
+  ft.textContent = hidden? "收起": "🍽️ 睇餐廳";
+  return;
+}
 var ed = e.target.closest("[data-edit-item]"), del = e.target.closest("[data-del-item]");
 if(ed) openItemModal(parseInt(ed.getAttribute("data-edit-item"),10));
 if(del){
@@ -883,7 +1075,8 @@ $("itemCancelBtn").addEventListener("click", function(){ $("itemModal").classLis
 $("itemSaveBtn").addEventListener("click", function(){
 var prevIt = editingIdx>=0? state.days[state.selectedDay][editingIdx]: null;
 var it = { id: prevIt && prevIt.id? prevIt.id: genId("d_"), updatedAt: Date.now(), time:$("fTime").value.trim(), title:$("fTitle").value.trim()||"未命名行程", emoji:$("fEmoji").value.trim()||"📍",
-note:$("fNote").value.trim(), place:$("fPlace").value.trim(), transport:$("fTransport").value.trim()};
+note:$("fNote").value.trim(), place:$("fPlace").value.trim(), transport:$("fTransport").value.trim(), ai: !!(prevIt && prevIt.ai)};
+if(/ai\s*suggest|由\s*ai|ai\s*建議|AI 建議/i.test(it.title+" "+it.note+" "+it.time)) it.ai = true;
 if(!state.days[state.selectedDay]) state.days[state.selectedDay]=[];
 if(editingIdx>=0) state.days[state.selectedDay][editingIdx]=it; else state.days[state.selectedDay].push(it);
 $("itemModal").classList.remove("on"); renderDay(); save(true);
