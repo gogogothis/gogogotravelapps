@@ -123,6 +123,22 @@
   /* ---------- shopping ---------- */
   .shop{ display:flex; gap:10px; align-items:center; padding:10px 0; border-bottom:1.5px dashed var(--line); }
   .shop .nm{ flex:1; font-weight:700; } .shop.bought .nm{ text-decoration:line-through; opacity:.6; }
+  /* ---------- packing ---------- */
+  .wxgrid{ display:grid; grid-template-columns:1fr; gap:8px; margin-top:10px; }
+  @media (min-width:760px){ .wxgrid{ grid-template-columns:1fr 1fr; } }
+  .wxday{ border:1.5px solid var(--line); background:var(--bg2); border-radius:14px; padding:9px 11px; font-size:calc(13.5px * var(--font-scale)); line-height:1.55; }
+  .wxday b{ font-size:calc(14.5px * var(--font-scale)); }
+  .wxday .feel{ font-weight:900; color:#b03060; }
+  .pack-progress{ background:var(--accentSoft); border:2px dashed var(--accent); border-radius:16px; padding:12px 14px; font-weight:800; line-height:1.6; }
+  .pack-bar{ height:12px; background:#fff; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; margin-top:8px; }
+  .pack-bar i{ display:block; height:100%; background:var(--accent); border-radius:999px; transition:width .25s ease; }
+  .pack-cat{ margin:16px 0 2px; font-size:calc(16px * var(--font-scale)); font-weight:900; display:flex; align-items:center; gap:8px; }
+  .pack-cat small{ font-weight:700; color:var(--ink2); font-size:calc(12.5px * var(--font-scale)); }
+  .pack{ display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1.5px dashed var(--line); }
+  .pack .nm{ flex:1; font-weight:700; min-width:0; line-height:1.5; }
+  .pack .nt{ display:block; font-weight:600; color:var(--ink2); font-size:calc(13px * var(--font-scale)); line-height:1.55; margin-top:2px; }
+  .pack.packed .nm{ opacity:.62; } .pack.packed .nm .ttl{ text-decoration:line-through; }
+  .pack .must{ display:inline-block; font-size:calc(11px * var(--font-scale)); font-weight:900; background:#ffe3ec; border:1px solid var(--accent2); border-radius:999px; padding:1px 7px; margin-left:5px; vertical-align:2px; }
   /* ---------- modal ---------- */
   .modal{ position:fixed; inset:0; background:rgba(92,36,54,.45); display:none; z-index:80; align-items:flex-end; justify-content:center; }
   .modal.on{ display:flex; }
@@ -179,6 +195,7 @@
     <button data-page="money" type="button">💰 記帳結算</button>
     <button data-page="fx" type="button">💱 匯率</button>
     <button data-page="shop" type="button">🛍️ 購物清單</button>
+    <button data-page="pack" type="button">🧳 行李清單</button>
     <button data-page="share" type="button">🔗 分享及設定</button>
   </nav>
 
@@ -192,6 +209,7 @@
       <div class="countdown" id="countdown">⏳ 計算中…</div>
       <div class="row" style="justify-content:center; margin-top:14px;">
         <button class="btn primary" data-goto="itin" type="button">🗓️ 睇行程</button>
+        <button class="btn" data-goto="pack" type="button">🧳 行李清單</button>
         <button class="btn" data-goto="money" type="button">💰 記帳</button>
         <button class="btn" data-goto="share" type="button">📱 QR 分享</button>
       </div>
@@ -207,6 +225,15 @@
           <button class="btn primary" type="button" data-qr-regen>🔄 重新產生 QR</button>
           <button class="btn ghost" data-goto="share" type="button">🔗 去分享及設定</button>
         </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧳 行李清單 — 照福岡天氣執好</h2>
+      <p class="muted" style="margin-top:0;">17–21 號成個星期<b>凍＋有雨</b>：17 號微雨 14°/10°C、19 號阿蘇落雨體感 8°C、20 號鹿兒島落雨、21 號最凍體感得 6°C。<b>防水外套、暖衫同雨具係必帶三寶</b>，清單已按呢個天氣預先列好，執一件撳一件「✔ 已入袋」。</p>
+      <div id="homePackSummary"></div>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn primary" data-goto="pack" type="button">🧳 去執行李</button>
       </div>
     </div>
 
@@ -249,7 +276,7 @@
         <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1-03rV6jjPDY9zqKMpQvmiT2nCmoBYYbvoE6O4eOu1ag/edit?usp=drivesdk" target="_blank" rel="noopener">📊 儲存至 Google 試算表</a>
         <button class="btn ghost" data-csv type="button">⬇️ 下載 CSV</button>
       </div>
-      <p class="muted">☀️ 天氣係 12 月九州季節參考，出發前記得再查一次日本氣象廳／天文台預報呀。</p>
+      <p class="muted">🌦️ 上面天氣已按最新預報更新（17 號微雨、19／20 號落雨、21 號最凍體感 6°C）；執李照「🧳 行李清單」頁就得，出發前記得再查一次日本氣象廳預報呀。</p>
     </div>
   </section>
 
@@ -338,6 +365,47 @@
     </div>
   </section>
 
+  <!-- ============ PACKING ============ -->
+  <section class="page" id="page-pack">
+    <div class="card">
+      <h2>🧳 行李清單</h2>
+      <p class="muted" style="margin-top:0;">呢份清單係<b>照 12 月 17–21 號福岡／阿蘇／鹿兒島天氣執</b>：成個星期凍加有雨，體感低至 6°C。執好一件就撳「✔ 已入袋」，會自動儲存同同步去其他裝置；自己想加嘅嘢可以喺下面新增。</p>
+      <h3 style="margin-top:10px;">🌦️ 出發週天氣（執李依據）</h3>
+      <div class="wxgrid">
+        <div class="wxday"><b>12月17日（四）・ 福岡到埗</b> 🌦️ 微雨<br/>最高 14°C ・ 最低 10°C<br/><span class="feel">到埗日：防水外套＋遮要隨身，唔好入晒寄艙</span></div>
+        <div class="wxday"><b>12月18日（五）・ 福岡</b> ☁️ 多雲<br/>最高 13°C ・ <span class="feel">體感 9°C</span><br/>全日行街，保暖打底＋防風外套</div>
+        <div class="wxday"><b>12月19日（六）・ 阿蘇一日遊</b> 🌧️ 落雨<br/>最高 13°C ・ <span class="feel">體感 8°C</span><br/>戶外＋草千里＋高千穗遊船：雨衣、防水鞋、暖包最重要，山區會再凍啲</div>
+        <div class="wxday"><b>12月20日（日）・ 鹿兒島</b> 🌧️ 落雨<br/>最高 13°C ・ <span class="feel">體感 9°C</span><br/>新幹線來回＋戶外行程，雨具同備用襪要跟身</div>
+        <div class="wxday"><b>12月21日（一）・ 福岡</b> ☁️ 多雲 ・ <span class="feel">全週最凍</span><br/>最高 11°C ・ 最低 7°C ・ <span class="feel">體感 6°C</span><br/>羽絨／厚褸、冷帽頸巾手套嗰日全套出動</div>
+        <div class="wxday"><b>必帶三寶</b> 🧥🌂<br/><b>① 防水外套</b>（連帽、防風）<br/><b>② 暖衫</b>（發熱內衣＋抓毛／羽絨）<br/><b>③ 雨具</b>（摺傘＋雨衣＋防水袋）</div>
+      </div>
+      <div class="pack-progress" id="packProgress" style="margin-top:14px;">計算中…</div>
+      <div id="packList" style="margin-top:4px;"></div>
+      <h3>➕ 自己加行李</h3>
+      <div class="grid">
+        <div><label class="f" for="packName">想帶咩？</label><input type="text" id="packName" placeholder="例如：相機、生日蠟燭、藥物" /></div>
+        <div><label class="f" for="packCat">分類</label>
+          <select class="inp" id="packCat">
+            <option value="防水防雨">🌧️ 防水防雨</option>
+            <option value="保暖衣物">🧥 保暖衣物</option>
+            <option value="衣物">👕 衣物</option>
+            <option value="鞋襪配件">👟 鞋襪配件</option>
+            <option value="隨身用品">🎒 隨身用品</option>
+            <option value="文件證件">🛂 文件證件</option>
+          </select></div>
+      </div>
+      <label class="f" for="packNote">備註（點解要帶／幾多件）</label>
+      <input type="text" id="packNote" placeholder="例如：2 件，19 號阿蘇用" />
+      <div style="margin-top:12px;"><button class="btn primary" id="addPackBtn" type="button">➕ 加入行李清單</button></div>
+      <div class="savebar">
+        <button class="btn primary" data-save type="button">💾 儲存本頁修改</button>
+        <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1-03rV6jjPDY9zqKMpQvmiT2nCmoBYYbvoE6O4eOu1ag/edit?usp=drivesdk" target="_blank" rel="noopener">📊 儲存至 Google 試算表</a>
+        <button class="btn ghost" data-csv type="button">⬇️ 下載 CSV</button>
+      </div>
+      <p class="muted">💡 小貼士：22 號回程日都要預留空間裝手信；濕衫、濕遮用膠袋分開裝，唔好同乾衫撈埋。</p>
+    </div>
+  </section>
+
   <!-- ============ SHARE / SETTINGS ============ -->
   <section class="page" id="page-share">
     <div class="card">
@@ -413,6 +481,7 @@
   <button data-page="money" type="button"><span class="ic">💰</span>記帳</button>
   <button data-page="fx" type="button"><span class="ic">💱</span>匯率</button>
   <button data-page="shop" type="button"><span class="ic">🛍️</span>購物</button>
+  <button data-page="pack" type="button"><span class="ic">🧳</span>行李</button>
   <button data-page="share" type="button"><span class="ic">⚙️</span>分享及設定</button>
 </nav>
 
@@ -483,11 +552,11 @@ var DEFAULT_TRIP_ID = "gogogothere-kyushu-2026";
 var HOTEL = "HOTEL TORIFITO HAKATA GION";
 
 var DAYS = [
-{ key:"2026-12-17", label:"12月17日", dow:"星期四", city:"福岡", wx:"☀️ 晴天 11°C", start:"✈️ 香港國際機場出發", end:"🏨 回酒店休息"},
-{ key:"2026-12-18", label:"12月18日", dow:"星期五", city:"福岡", wx:"🌤️ 多雲 12°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
-{ key:"2026-12-19", label:"12月19日", dow:"星期六", city:"阿蘇・高千穗 Day Tour", wx:"⛅ 山區多雲 6°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
-{ key:"2026-12-20", label:"12月20日", dow:"星期日", city:"鹿兒島", wx:"☀️ 晴天 13°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
-{ key:"2026-12-21", label:"12月21日", dow:"星期一", city:"福岡", wx:"🌥️ 陰天 10°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
+{ key:"2026-12-17", label:"12月17日", dow:"星期四", city:"福岡", wx:"🌦️ 微雨 14°C／最低 10°C", start:"✈️ 香港國際機場出發", end:"🏨 回酒店休息"},
+{ key:"2026-12-18", label:"12月18日", dow:"星期五", city:"福岡", wx:"☁️ 多雲 13°C・體感 9°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
+{ key:"2026-12-19", label:"12月19日", dow:"星期六", city:"阿蘇・高千穗 Day Tour", wx:"🌧️ 落雨 13°C・體感 8°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
+{ key:"2026-12-20", label:"12月20日", dow:"星期日", city:"鹿兒島", wx:"🌧️ 落雨 13°C・體感 9°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
+{ key:"2026-12-21", label:"12月21日", dow:"星期一", city:"福岡", wx:"☁️ 多雲・最凍 11°C・體感 6°C／最低 7°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
 { key:"2026-12-22", label:"12月22日", dow:"星期二", city:"福岡 → 回港", wx:"☀️ 晴天 11°C", start:"🏨 酒店出發", end:"✈️ 福岡機場回港"}
 ];
 
@@ -547,6 +616,37 @@ return {
 ]};
 }
 
+function seedPacking(){
+return [
+{id:"pk_waterproof_jacket", cat:"防水防雨", name:"防水連帽外套", note:"必帶：17號到埗微雨、19號阿蘇、20號鹿兒島都落雨；揀防風款，入面疊抓毛／羽絨", must:true, packed:false, updatedAt:0},
+{id:"pk_umbrella", cat:"防水防雨", name:"輕便摺疊傘", note:"每日跟身放手袋／背囊側袋，唔好入寄艙行李", must:true, packed:false, updatedAt:0},
+{id:"pk_raincoat", cat:"防水防雨", name:"輕便雨衣／一次性雨褸 × 2", note:"19號阿蘇戶外＋高千穗遊船用，落雨著雨衣比擔遮方便", must:true, packed:false, updatedAt:0},
+{id:"pk_waterproof_bag", cat:"防水防雨", name:"防水袋／密實袋（一大一細）", note:"裝電話、護照、充電線；大嗰個裝濕衫濕遮，同乾衫分開", must:true, packed:false, updatedAt:0},
+{id:"pk_spare_socks_bag", cat:"防水防雨", name:"膠袋 × 3＋備用襪 1 對（隨身）", note:"落雨日襪濕咗即換，19／20號放背囊", must:false, packed:false, updatedAt:0},
+{id:"pk_heattech", cat:"保暖衣物", name:"發熱內衣／保暖底衫 × 3", note:"必帶：18–21號體感得 6–9°C，打底最保暖；長袖款", must:true, packed:false, updatedAt:0},
+{id:"pk_fleece", cat:"保暖衣物", name:"抓毛外套／Fleece 中層", note:"阿蘇山區同夜晚市區疊穿，防水外套入面加呢層", must:true, packed:false, updatedAt:0},
+{id:"pk_down", cat:"保暖衣物", name:"羽絨／厚褸（可收納）", note:"必帶：21號最凍，最高 11°C、體感 6°C、最低 7°C，早晚靠佢", must:true, packed:false, updatedAt:0},
+{id:"pk_warm_trousers", cat:"保暖衣物", name:"保暖長褲＋打底 Leggings", note:"戶外企耐（草千里、仙巖園）腳唔怕凍親", must:false, packed:false, updatedAt:0},
+{id:"pk_hat_scarf_gloves", cat:"保暖衣物", name:"冷帽＋頸巾＋手套", note:"阿蘇草千里大風、21號最凍嗰日全套用；細件唔阻位", must:true, packed:false, updatedAt:0},
+{id:"pk_tops", cat:"衣物", name:"替換上衣 × 4–5 件", note:"6日5夜份量，預 1 件後備俾雨整濕時即換", must:false, packed:false, updatedAt:0},
+{id:"pk_underwear_pyjama", cat:"衣物", name:"內衣褲＋睡衣", note:"用分裝袋入好，乾濕分開", must:false, packed:false, updatedAt:0},
+{id:"pk_shoes", cat:"鞋襪配件", name:"防水防滑步行鞋（著住去）", note:"必帶：阿蘇石燈籠參道、高千穗步道濕滑；唔好著全新鞋／白鞋", must:true, packed:false, updatedAt:0},
+{id:"pk_thick_socks", cat:"鞋襪配件", name:"厚襪 × 5 對", note:"保暖＋落雨日預多一對替換", must:false, packed:false, updatedAt:0},
+{id:"pk_warmers", cat:"隨身用品", name:"暖包（貼身＋手握）× 6–8 個", note:"19號阿蘇、21號最凍嗰日放袋／貼身；唔好入寄艙要跟手提規則放好", must:true, packed:false, updatedAt:0},
+{id:"pk_skincare", cat:"隨身用品", name:"潤唇膏＋保濕霜＋Hand Cream", note:"凍天＋戶外大風易乾燥爆拆，每日出門前搽", must:false, packed:false, updatedAt:0},
+{id:"pk_towel_tissue", cat:"隨身用品", name:"細毛巾＋紙巾／濕紙巾", note:"抹雨水、抹鞋、食嘢都用得著", must:false, packed:false, updatedAt:0},
+{id:"pk_powerbank", cat:"隨身用品", name:"行動電源＋充電線", note:"凍天電話跌電快，Day Tour 成日要用 Maps；行動電源要放手提行李", must:false, packed:false, updatedAt:0},
+{id:"pk_passport_docs", cat:"文件證件", name:"護照＋航班／酒店資料", note:"CX512／CX589 同 HOTEL TORIFITO HAKATA GION 訂單截圖離線存好，放防水袋", must:true, packed:false, updatedAt:0}
+];
+}
+var PACK_CATS = [
+{key:"防水防雨", icon:"🌧️", hint:"成週有雨，最重要"},
+{key:"保暖衣物", icon:"🧥", hint:"體感 6–9°C"},
+{key:"衣物", icon:"👕", hint:""},
+{key:"鞋襪配件", icon:"👟", hint:""},
+{key:"隨身用品", icon:"🎒", hint:""},
+{key:"文件證件", icon:"🛂", hint:""}
+];
 function defaultState(){
 return {
 version: DATA_VERSION,
@@ -562,6 +662,7 @@ selectedPage: "home",
 days: seedDays(),
 expenses: [],
 shopping: [],
+packing: seedPacking(),
 settledHistory: [],
 tombstones: [],
 deletedTravelers: [],
@@ -780,6 +881,7 @@ if(!it.updatedAt) it.updatedAt = 0;
 });}}
 (st.expenses||[]).forEach(function(ex){ if(!ex.updatedAt) ex.updatedAt = 0;});
 (st.shopping||[]).forEach(function(sh){ if(!sh.updatedAt) sh.updatedAt = 0;});
+(st.packing||[]).forEach(function(pk){ if(!pk.id) pk.id = genId("pk_"); if(!pk.updatedAt) pk.updatedAt = 0; if(pk.packed===undefined) pk.packed=false; if(!pk.cat) pk.cat="隨身用品";});
 }
 function editedTs(st){ if(!st||!st.lastEdited) return 0; if(st.lastEdited.ts) return st.lastEdited.ts; var t=Date.parse(String(st.lastEdited.time||"").replace(" ","T")); return isNaN(t)?0:t;}
 function mergeArrayById(localArr, remoteArr, tomb){
@@ -828,6 +930,9 @@ for(dk in (remote.days||{})) dayKeys[dk]=1;
 for(dk in dayKeys){ out.days[dk] = mergeArrayById((local.days||{})[dk]||[], (remote.days||{})[dk]||[], tomb);}
 out.expenses = mergeArrayById(local.expenses||[], remote.expenses||[], tomb);
 out.shopping = mergeArrayById(local.shopping||[], remote.shopping||[], tomb);
+out.packing = mergeArrayById(local.packing||[], remote.packing||[], tomb);
+/* 行李清單係預設清單：如果兩邊都未有（舊版資料升級），補返天氣清單 */
+if(!out.packing.length) out.packing = seedPacking();
 /* 結清紀錄：以 項目+時間+處理人 去重聯集，按時間排序 */
 var histMap = {}, hist = [];
 (local.settledHistory||[]).concat(remote.settledHistory||[]).forEach(function(x){ var k=(x.name||"")+"|"+(x.time||"")+"|"+(x.by||""); if(!histMap[k]){ histMap[k]=1; hist.push(x);}});
@@ -1321,6 +1426,68 @@ if(b){ var id=b.getAttribute("data-bought"); state.shopping.forEach(function(s){
 if(d){ var id2=d.getAttribute("data-del-shop"); addTombstone(id2); state.shopping = state.shopping.filter(function(s){ return String(s.id)!==String(id2);}); renderShopping(); save(true);}
 });
 
+/* ---------- packing ---------- */
+function packCounts(){
+var total = (state.packing||[]).length;
+var done = (state.packing||[]).filter(function(p){ return p.packed;}).length;
+return {total:total, done:done, pct: total? Math.round(done/total*100): 0};
+}
+function renderPacking(){
+if(!state.packing) state.packing = seedPacking();
+var c = packCounts();
+var prog = $("packProgress");
+if(prog){
+prog.innerHTML = (c.total? ("🧳 已入袋 <b>"+c.done+" / "+c.total+"</b> 件（"+c.pct+"%）"+(c.done===c.total && c.total? " 🎉 執齊晒，可以出發！": " — 未執齊嗰啲會留喺清單俾你跟")) : "清單係空嘅，喺下面加返想帶嘅嘢啦。")
++ '<div class="pack-bar"><i style="width:'+c.pct+'%"></i></div>';
+}
+var home = $("homePackSummary");
+if(home){
+home.innerHTML = '<div class="pack-progress">🧳 已入袋 <b>'+c.done+' / '+c.total+'</b> 件（'+c.pct+'%）<div class="pack-bar"><i style="width:'+c.pct+'%"></i></div></div>';
+}
+var box = $("packList");
+if(!box) return;
+if(!state.packing.length){ box.innerHTML = '<p class="muted">清單仲係空嘅。</p>'; return;}
+var html = "";
+PACK_CATS.forEach(function(catDef){
+var items = state.packing.filter(function(p){ return (p.cat||"隨身用品")===catDef.key;});
+/* 自訂分類（唔喺預設入面）都會顯示 */
+if(!items.length) return;
+html += '<div class="pack-cat">'+catDef.icon+' '+esc(catDef.key)+(catDef.hint?' <small>'+esc(catDef.hint)+'</small>':"")+'</div>';
+items.forEach(function(p){
+html += '<div class="pack'+(p.packed?" packed":"")+'"><span style="font-size:22px;">'+(p.packed?"✅":"🧳")+'</span>'
++ '<span class="nm"><span class="ttl">'+esc(p.name)+'</span>'+(p.must?'<span class="must">必帶</span>':"")+(p.note?'<span class="nt">'+esc(p.note)+'</span>':"")+'</span>'
++ '<button class="iconbtn" type="button" data-packed="'+esc(p.id)+'">'+(p.packed?"↩️ 未入袋":"✔ 已入袋")+'</button>'
++ '<button class="iconbtn" type="button" data-del-pack="'+esc(p.id)+'">🗑️</button></div>';
+});
+});
+/* 處理唔屬於預設分類嘅項目 */
+var known = PACK_CATS.map(function(x){ return x.key;});
+var others = state.packing.filter(function(p){ return known.indexOf(p.cat||"")<0;});
+if(others.length){
+html += '<div class="pack-cat">📌 其他</div>';
+others.forEach(function(p){
+html += '<div class="pack'+(p.packed?" packed":"")+'"><span style="font-size:22px;">'+(p.packed?"✅":"🧳")+'</span>'
++ '<span class="nm"><span class="ttl">'+esc(p.name)+'</span>'+(p.note?'<span class="nt">'+esc(p.note)+'</span>':"")+'</span>'
++ '<button class="iconbtn" type="button" data-packed="'+esc(p.id)+'">'+(p.packed?"↩️ 未入袋":"✔ 已入袋")+'</button>'
++ '<button class="iconbtn" type="button" data-del-pack="'+esc(p.id)+'">🗑️</button></div>';
+});
+}
+box.innerHTML = html;
+}
+var addPackBtnEl = $("addPackBtn");
+if(addPackBtnEl) addPackBtnEl.addEventListener("click", function(){
+var nm = $("packName").value.trim(); if(!nm){ toast("請入想帶嘅嘢"); return;}
+if(!state.packing) state.packing = [];
+state.packing.push({ id: genId("pk_"), updatedAt: Date.now(), name: nm, cat: $("packCat").value, note: $("packNote").value.trim(), must:false, packed:false});
+$("packName").value=""; $("packNote").value=""; renderPacking(); save(true);
+});
+var packListEl = $("packList");
+if(packListEl) packListEl.addEventListener("click", function(e){
+var b = e.target.closest("[data-packed]"), d = e.target.closest("[data-del-pack]");
+if(b){ var id=b.getAttribute("data-packed"); state.packing.forEach(function(p){ if(String(p.id)===String(id)){ p.packed=!p.packed; p.updatedAt=Date.now();}}); renderPacking(); save(false);}
+if(d){ var id2=d.getAttribute("data-del-pack"); addTombstone(id2); state.packing = state.packing.filter(function(p){ return String(p.id)!==String(id2);}); renderPacking(); save(true);}
+});
+
 /* ---------- export itinerary / CSV ---------- */
 function itinText(){
 var out = ["Gogogothere — "+state.tripTitle, ""];
@@ -1349,6 +1516,7 @@ var rows = [["類型","日期/項目","內容","金額/備註"]];
 DAYS.forEach(function(d){ (state.days[d.key]||[]).forEach(function(it){ rows.push(["行程", d.label, (it.time||"")+" "+it.title, it.note||""]);});});
 state.expenses.forEach(function(ex){ rows.push(["記帳", ex.createdAt, ex.name+"（"+ex.payer+"付）", ex.amount+" "+ex.currency+(ex.settled?" 已結清":"")]);});
 state.shopping.forEach(function(s){ rows.push(["購物", s.owner, s.name, s.note||""]);});
+(state.packing||[]).forEach(function(p){ rows.push(["行李", p.cat||"", p.name+(p.packed?"（已入袋）":"（未入袋）"), p.note||""]);});
 var csv = rows.map(function(r){ return r.map(function(c){ return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
 download("gogogothere.csv", "\uFEFF"+csv, "text/csv;charset=utf-8");
 toast("⬇️ CSV 已下載，打開 Google 試算表貼上就得");
@@ -1450,7 +1618,7 @@ toast("🚀 已切換去 Trip："+v);
 
 /* ---------- init ---------- */
 function renderAll(){
-applyTheme(); renderLastEdited(); renderUsers(); renderCountdown(); renderDay(); renderExpenses(); renderRate(); renderShopping(); fillImportDays(); makeQR();
+applyTheme(); renderLastEdited(); renderUsers(); renderCountdown(); renderDay(); renderExpenses(); renderRate(); renderShopping(); renderPacking(); fillImportDays(); makeQR();
 expParticipantsSel = state.travelers.slice();
 renderParticipants();
 }
