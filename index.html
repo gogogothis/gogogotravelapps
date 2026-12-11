@@ -263,7 +263,7 @@
   <section class="page" id="page-itin">
     <div class="card">
       <h2>🗓️ 行程表</h2>
-      <p class="muted" style="margin-top:0;">🍽️ 早／午／晚餐如果原文寫住「AI 建議／由 AI suggest／TBC」，嗰餐下面會自動出現<b>附近人氣餐廳</b>，按食物分類（拉麵、もつ鍋、燒肉、壽司、黑豚等）俾你揀，撳分類或 Google Maps 連結就睇到詳情。</p>
+      <p class="muted" style="margin-top:0;">🆕 行程已按最新行程表成份更新：<b>18 號</b>改為食堂おわん早餐、博多站買嘢（Hands／Daiso／3Coins／Pokemon Centre／HMV）、15:00 福岡美術館、19:00 福岡城 TeamLab、20:30 大濠公園聖誕燈飾；<b>21 號</b>改為 LaLaport＋天神＋天神聖誕市集。<br/>🍽️ 早／午／晚餐如果原文寫住「Suggestion by AI／AI Suggest／TBC」，嗰餐下面會自動出現<b>附近人氣餐廳</b>，按食物分類（拉麵、もつ鍋、燒肉、壽司、黑豚等）俾你揀，撳分類或 Google Maps 連結就睇到詳情。</p>
       <div class="daychips" id="dayChips"></div>
       <div id="dayDetail" style="margin-top:12px;"></div>
       <div class="row" style="margin-top:12px;">
@@ -553,66 +553,70 @@ var HOTEL = "HOTEL TORIFITO HAKATA GION";
 
 var DAYS = [
 { key:"2026-12-17", label:"12月17日", dow:"星期四", city:"福岡", wx:"🌦️ 微雨 14°C／最低 10°C", start:"✈️ 香港國際機場出發", end:"🏨 回酒店休息"},
-{ key:"2026-12-18", label:"12月18日", dow:"星期五", city:"福岡", wx:"☁️ 多雲 13°C・體感 9°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
+{ key:"2026-12-18", label:"12月18日", dow:"星期五", city:"福岡・大濠公園", wx:"☁️ 多雲 13°C・體感 9°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
 { key:"2026-12-19", label:"12月19日", dow:"星期六", city:"阿蘇・高千穗 Day Tour", wx:"🌧️ 落雨 13°C・體感 8°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
 { key:"2026-12-20", label:"12月20日", dow:"星期日", city:"鹿兒島", wx:"🌧️ 落雨 13°C・體感 9°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
-{ key:"2026-12-21", label:"12月21日", dow:"星期一", city:"福岡", wx:"☁️ 多雲・最凍 11°C・體感 6°C／最低 7°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
+{ key:"2026-12-21", label:"12月21日", dow:"星期一", city:"福岡・LaLaport・天神", wx:"☁️ 多雲・最凍 11°C・體感 6°C／最低 7°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
 { key:"2026-12-22", label:"12月22日", dow:"星期二", city:"福岡 → 回港", wx:"☀️ 晴天 11°C", start:"🏨 酒店出發", end:"✈️ 福岡機場回港"}
 ];
 
 function seedDays(){
+/* 行程版本 2：按 2026-12-11 附件《202602生日九洲之旅》成份更新。
+   每項有固定 v2 id，舊版項目會入 tombstones，雲端舊資料唔會將舊行程帶返嚟。 */
 return {
 "2026-12-17":[
-{time:"08:45–13:00", emoji:"✈️", title:"去程航班 CX512 香港 → 福岡", place:"Fukuoka Airport International Terminal", note:"國泰航空 CX512，08:45 起飛、13:00 抵達福岡機場國際線。", transport:"起點：香港國際機場一號客運大樓。落機後跟「到着」指示入境，拎行李後去地鐵站。"},
-{time:"14:00–15:30", emoji:"🚇", title:"福岡機場 → 酒店", place:HOTEL+" Fukuoka", note:"入住 HOTEL TORIFITO HAKATA GION。", transport:"福岡機場國際線坐免費接駁巴士去國內線航廈，轉地下鐵空港線（往姪浜方向）到「祇園站」，由 5 號出口上地面，步行約 3 分鐘到酒店。"},
-{time:"15:30–17:00", emoji:"🧳", title:"Settle in hotel 安頓行李", place:HOTEL+" Fukuoka", note:"休息、換衫，準備夜晚行程。", transport:"酒店內活動，無需交通。"},
-{time:"18:00–19:00", emoji:"🍽️", title:"晚餐 @ 食堂光", place:"食堂光 博多", note:"第一晚晚餐。", transport:"由酒店步行前往；如坐地鐵，祇園站上車一站到博多站，由博多口（西側）出口出，步行約 5 分鐘。"},
-{time:"19:30", emoji:"🎮", title:"Pokemon Centre Fukuoka", place:"Pokemon Center Fukuoka Hakata", note:"AMU Plaza 博多 8 樓。", transport:"博多站內上 AMU Plaza，乘電梯到 8 樓。"},
-{time:"20:30", emoji:"🎄", title:"博多站聖誕市集", place:"JR Hakata Station Christmas Market", note:"博多站前廣場，光之街・博多。", transport:"由 AMU Plaza 落返地面，博多口出口直達站前廣場。"}
+{id:"itin2_1217_01", updatedAt:0, time:"08:45–13:00", emoji:"✈️", title:"去程航班 CX512 香港 → 福岡", place:"Fukuoka Airport International Terminal", note:"國泰航空 CX512，08:45 起飛、13:00 抵達福岡機場國際線。", transport:"起點：香港國際機場一號客運大樓。落機後跟「到着」指示入境，拎行李後去地鐵站。"},
+{id:"itin2_1217_02", updatedAt:0, time:"14:00–15:30", emoji:"🚇", title:"福岡機場 → 酒店", place:HOTEL+" Fukuoka", note:"入住 HOTEL TORIFITO HAKATA GION。", transport:"福岡機場國際線坐免費接駁巴士去國內線航廈，轉地下鐵空港線（往姪浜方向）到「祇園站」，由 5 號出口上地面，步行約 3 分鐘到酒店。"},
+{id:"itin2_1217_03", updatedAt:0, time:"15:30–17:00", emoji:"🧳", title:"Settle in hotel 安頓行李", place:HOTEL+" Fukuoka", note:"休息、換衫，準備夜晚行程。", transport:"酒店內活動，無需交通。"},
+{id:"itin2_1217_04", updatedAt:0, time:"18:00–19:00", emoji:"🍽️", title:"晚餐 @ 食堂光", place:"食堂光 博多", note:"第一晚晚餐。", transport:"由酒店步行前往；如坐地鐵，祇園站上車一站到博多站，由博多口（西側）出口出，步行約 5 分鐘。"},
+{id:"itin2_1217_05", updatedAt:0, time:"19:30", emoji:"🎮", title:"Pokemon Centre", place:"Pokemon Center Fukuoka Hakata", note:"AMU Plaza 博多 8 樓。", transport:"博多站內上 AMU Plaza，乘電梯到 8 樓。"},
+{id:"itin2_1217_06", updatedAt:0, time:"20:30", emoji:"🎄", title:"博多站聖誕市集", place:"JR Hakata Station Christmas Market", note:"博多站前廣場，光之街・博多。", transport:"由 AMU Plaza 落返地面，博多口出口直達站前廣場。"}
 ],
 "2026-12-18":[
-{time:"早餐", emoji:"🥐", title:"早餐：AI 建議", place:"", note:"AI 建議（種類：咖啡店／麵包）— 酒店附近人氣之選：祇園站附近咖啡店食早餐，或去博多站買人氣麵包返酒店食。距離酒店約 5–8 分鐘步程。", ai:true, transport:"步行範圍內，無需坐車。"},
-{time:"AM", emoji:"🛍️", title:"LaLaport 福岡", place:"LaLaport Fukuoka", note:"有 1:1 高達立像，商場好大，預留慢慢行。", transport:"博多站筑紫口出嚟，坐西鐵巴士 40／44 號（往 LaLaport 方向）約 15 分鐘，喺「LaLaport 福岡前」落車。"},
-{time:"午餐", emoji:"🍜", title:"午餐：LaLaport 美食廣場／AI 建議", place:"LaLaport Fukuoka Food Court", note:"AI 建議（種類：拉麵／定食）— 美食廣場選擇多，人氣店排隊較短；想食拉麵可揀商場內拉麵店。", ai:true, transport:"商場內，無需交通。"},
-{time:"PM", emoji:"🏙️", title:"天神行街", place:"Tenjin Fukuoka", note:"天神地下街、百貨公司一帶。", transport:"LaLaport 坐巴士返博多站，轉地下鐵空港線（往姪浜方向）到「天神站」，由天神地下街出口（西側）出。"},
-{time:"晚餐", emoji:"🥩", title:"晚餐：天神燒肉／AI 建議", place:"Tenjin Yakiniku Fukuoka", note:"AI 建議（種類：燒肉）— 天神一帶燒肉店人氣高，建議預早訂位；預算約 ¥4,000–6,000／人。", ai:true, transport:"天神站步行範圍；食完可直接行去市集。"},
-{time:"Night", emoji:"🎄", title:"天神聖誕市集", place:"Fukuoka Christmas Market Tenjin", note:"福岡市役所前廣場。", transport:"天神站由「市役所方面」出口出，步行約 3 分鐘到市役所前廣場。"}
+{id:"itin2_1218_01", updatedAt:0, time:"早餐", emoji:"🍚", title:"早餐：食堂 おわん", place:"食堂おわん 博多", note:"日式定食早餐，食完去博多站買嘢。", transport:"酒店步行前往博多站一帶。"},
+{id:"itin2_1218_02", updatedAt:0, time:"10:00", emoji:"🛍️", title:"Hands、Daiso、3Coins、Pokemon Centre、HMV", place:"Hands Hakata AMU Plaza", note:"博多站 AMU Plaza／KITTE 博多一帶一次過行晒：Hands、Daiso、3Coins、Pokemon Centre（AMU Plaza 8 樓）同 HMV。", transport:"祇園站坐地下鐵空港線一站到博多站，博多口出口上 AMU Plaza；KITTE 博多喺博多站旁邊，步行即達。"},
+{id:"itin2_1218_03", updatedAt:0, time:"午餐", emoji:"🍜", title:"午餐：TBC", place:"", note:"TBC（未定）— 博多站附近人氣餐廳，按下面食物分類慢慢揀，食完去福岡美術館。", ai:true, transport:"博多站步行範圍；食完由博多站坐地鐵去大濠公園站。"},
+{id:"itin2_1218_04", updatedAt:0, time:"15:00", emoji:"🎨", title:"福岡美術館", place:"Fukuoka Art Museum Ohori Park", note:"大濠公園入面嘅美術館，睇展覽之餘可以順便行公園。", transport:"博多站坐地下鐵空港線（往姪浜方向）到「大濠公園站」，由 3 號或 6 號出口出，經大濠公園步行約 10 分鐘到美術館。"},
+{id:"itin2_1218_05", updatedAt:0, time:"晚餐", emoji:"🍽️", title:"晚餐：TBC", place:"", note:"TBC（未定）— 大濠公園／赤坂／天神一帶人氣餐廳，按下面食物分類慢慢揀，食完去福岡城睇 TeamLab。", ai:true, transport:"美術館一帶步行去赤坂／天神方向餐廳；或者大濠公園站坐地鐵一站到赤坂站、兩站到天神站。"},
+{id:"itin2_1218_06", updatedAt:0, time:"19:00", emoji:"✨", title:"福岡城 TeamLab", place:"福岡城跡 teamLab 福岡", note:"福岡城跡夜晚活動，出發前記得查活動日期、入場時間同門票安排。", transport:"由大濠公園經公園步道步行去福岡城跡約 10–15 分鐘；如由天神出發，坐地鐵到大濠公園站再步行前往。"},
+{id:"itin2_1218_07", updatedAt:0, time:"20:30", emoji:"🎄", title:"大濠公園－聖誕燈飾", place:"Ohori Park Fukuoka Christmas Illumination", note:"夜晚睇大濠公園聖誕燈飾，湖邊散步影相。", transport:"福岡城跡步行落返大濠公園；回酒店由大濠公園站坐地下鐵空港線（往福岡機場方向）到祇園站，5 號出口步行約 3 分鐘。"}
 ],
 "2026-12-19":[
-{time:"早餐", emoji:"🍔", title:"早餐：McDonald's", place:"McDonald's Hakata Fukuoka", note:"出發前食飽，Day Tour 車程長。", transport:"酒店步行去博多站附近分店。"},
-{time:"07:50", emoji:"🚌", title:"上車去程（福岡東方酒店集合）", place:"Hotel Oriental Fukuoka Hakata Station", note:"阿蘇 Day Tour 集合點，唔好遲到呀！", transport:"酒店步行去博多站，集合點喺博多站筑紫口一邊嘅福岡東方酒店門前。"},
-{time:"AM 1", emoji:"🌋", title:"阿蘇山", place:"Mount Aso Nakadake Crater", note:"睇火山口（視乎當日火山活動管制）。", transport:"旅遊巴直達。"},
-{time:"AM 2", emoji:"⛩️", title:"上色見熊野座神社", place:"Kamishikimi Kumanoimasu Shrine", note:"石燈籠參道好靚，記得著舒服鞋。", transport:"旅遊巴直達。"},
-{time:"AM 3", emoji:"🌿", title:"草千里ヶ浜", place:"Kusasenri Aso", note:"大草原＋火山景。", transport:"旅遊巴直達。"},
-{time:"午餐", emoji:"🍱", title:"午餐：草千里餐廳", place:"Kusasenri Restaurant Aso", note:"可試阿蘇赤牛丼。", transport:"景點旁，無需交通。"},
-{time:"PM 1", emoji:"🏞️", title:"高千穗峽谷", place:"Takachiho Gorge", note:"峽谷步道影相位。", transport:"旅遊巴直達。"},
-{time:"PM 2", emoji:"🚣", title:"高千穗遊船", place:"Takachiho Gorge Boat Rental", note:"划船睇真名井瀑布（視乎當日水位／天氣）。", transport:"峽谷內步行前往碼頭。"},
-{time:"18:00", emoji:"🚌", title:"上車回程（博多站筑紫口落車）", place:"Hakata Station Chikushi Exit", note:"回程落車點：博多站筑紫口。", transport:"旅遊巴直達博多站筑紫口，之後步行或一站地鐵返酒店。"},
-{time:"晚餐", emoji:"🍲", title:"晚餐：AI 建議", place:"", note:"AI 建議（種類：居酒屋／もつ鍋）— 返到博多可以食博多名物牛腸鍋暖吓身，博多站附近人氣店多，距離酒店約 10 分鐘。", ai:true, transport:"筑紫口步行返酒店方向沿途就有餐廳。"}
+{id:"itin2_1219_01", updatedAt:0, time:"早餐", emoji:"🍔", title:"早餐：McDonald's", place:"McDonald's Hakata Fukuoka", note:"出發前食飽，Day Tour 車程長。", transport:"酒店步行去博多站附近分店。"},
+{id:"itin2_1219_02", updatedAt:0, time:"07:50", emoji:"🚌", title:"上車去程（福岡東方酒店集合）", place:"Hotel Oriental Fukuoka Hakata Station", note:"阿蘇 Day Tour 集合點，唔好遲到呀！", transport:"酒店步行去博多站，集合點喺博多站筑紫口一邊嘅福岡東方酒店門前。"},
+{id:"itin2_1219_03", updatedAt:0, time:"AM 1", emoji:"🌋", title:"阿蘇山", place:"Mount Aso Nakadake Crater", note:"睇火山口（視乎當日火山活動管制）。", transport:"旅遊巴直達。"},
+{id:"itin2_1219_04", updatedAt:0, time:"AM 2", emoji:"⛩️", title:"上色見熊野座神社", place:"Kamishikimi Kumanoimasu Shrine", note:"石燈籠參道好靚，記得著舒服鞋。", transport:"旅遊巴直達。"},
+{id:"itin2_1219_05", updatedAt:0, time:"AM 3", emoji:"🌿", title:"草千里海濱（草千里ヶ浜）", place:"Kusasenri Aso", note:"大草原＋火山景。", transport:"旅遊巴直達。"},
+{id:"itin2_1219_06", updatedAt:0, time:"午餐", emoji:"🍱", title:"午餐：草千里餐廳", place:"Kusasenri Restaurant Aso", note:"可試阿蘇赤牛丼。", transport:"景點旁，無需交通。"},
+{id:"itin2_1219_07", updatedAt:0, time:"PM 1", emoji:"🏞️", title:"高千穗峽谷", place:"Takachiho Gorge", note:"峽谷步道影相位。", transport:"旅遊巴直達。"},
+{id:"itin2_1219_08", updatedAt:0, time:"PM 2", emoji:"🚣", title:"高千穗遊船", place:"Takachiho Gorge Boat Rental", note:"划船睇真名井瀑布（視乎當日水位／天氣）。", transport:"峽谷內步行前往碼頭。"},
+{id:"itin2_1219_09", updatedAt:0, time:"18:00", emoji:"🚌", title:"上車回程（博多站筑紫口落車）", place:"Hakata Station Chikushi Exit", note:"回程落車點：博多站筑紫口。", transport:"旅遊巴直達博多站筑紫口，之後步行或一站地鐵返酒店。"},
+{id:"itin2_1219_10", updatedAt:0, time:"晚餐", emoji:"🍲", title:"晚餐：Suggestion by AI", place:"", note:"Suggestion by AI（種類：居酒屋／もつ鍋）— 返到博多可以食博多名物牛腸鍋暖吓身，博多站附近人氣店多，距離酒店約 10 分鐘。", ai:true, transport:"筑紫口步行返酒店方向沿途就有餐廳。"}
 ],
 "2026-12-20":[
-{time:"早餐", emoji:"☕", title:"早餐：Doutor Cafe", place:"Doutor Coffee Hakata", note:"博多站附近分店，食完出發去鹿兒島。", transport:"酒店步行去博多站。"},
-{time:"去程", emoji:"🚄", title:"交通：福岡 → 鹿兒島（AI 建議）", place:"Hakata Station", note:"AI 建議：九州新幹線「櫻花號／燕號」博多 → 鹿兒島中央，約 1 小時 20 分，最快最舒服；用 JR Pass 或即場買飛。", ai:true, transport:"博多站新幹線中央改札口入閘，坐往鹿兒島中央方向列車。"},
-{time:"AM 1", emoji:"🏯", title:"仙巖園", place:"Sengan-en Kagoshima", note:"睇櫻島景嘅大名庭園。", transport:"鹿兒島中央站東口出，坐市電／巴士（往仙巖園方向）約 25 分鐘，喺「仙巖園前」落車。"},
-{time:"AM 2", emoji:"🌋", title:"櫻島港", place:"Sakurajima Ferry Terminal Kagoshima", note:"可坐渡輪去櫻島近距離睇火山。", transport:"仙巖園坐巴士返市區到「水族館口」落車，步行約 5 分鐘到櫻島渡輪碼頭。"},
-{time:"午餐", emoji:"🐷", title:"午餐：AI 建議", place:"", note:"AI 建議（種類：鹿兒島黑豚）— 天文館通一帶有黑豚涮涮鍋同炸豬扒人氣店，距離水族館約 10 分鐘車程。", ai:true, transport:"由水族館口坐市電（往鹿兒島中央方向）到「天文館通」落車。"},
-{time:"PM", emoji:"🐬", title:"鹿兒島水族館", place:"Kagoshima City Aquarium", note:"Io World，有海豚表演時間表，入場先睇。", transport:"天文館通坐市電（往鹿兒島站方向）到「水族館口」落車，步行約 3 分鐘。"},
-{time:"晚餐", emoji:"🍽️", title:"晚餐：天文館通餐廳／AI 建議", place:"Tenmonkan Kagoshima", note:"AI 建議（種類：鄉土料理）— 天文館通商店街餐廳集中，可揀薩摩鄉土料理或黑豚料理。", ai:true, transport:"水族館口坐市電到「天文館通」落車即達。"},
-{time:"Night", emoji:"🎄", title:"鹿兒島聖誕市集／山形屋 2026 聖誕市集", place:"Yamagataya Kagoshima Christmas", note:"山形屋百貨一帶。", transport:"天文館通步行約 3 分鐘到山形屋。"},
-{time:"回程", emoji:"🚄", title:"交通：鹿兒島 → 福岡（AI 建議）", place:"Kagoshima-Chuo Station", note:"AI 建議：新幹線返博多，尾班車時間要預早查，唔好玩到太夜呀。", ai:true, transport:"天文館通坐市電（往鹿兒島中央方向）到總站「鹿兒島中央」落車，轉新幹線返博多。"}
+{id:"itin2_1220_01", updatedAt:0, time:"早餐", emoji:"☕", title:"早餐：Doutor Cafe", place:"Doutor Coffee Hakata", note:"博多站附近分店，食完出發去鹿兒島。", transport:"酒店步行去博多站。"},
+{id:"itin2_1220_02", updatedAt:0, time:"去程", emoji:"🚄", title:"去程交通：AI Suggest", place:"Hakata Station", note:"AI Suggest：九州新幹線「櫻花號／燕號」博多 → 鹿兒島中央，約 1 小時 20 分，最快最舒服；用 JR Pass 或即場買飛。", ai:true, transport:"博多站新幹線中央改札口入閘，坐往鹿兒島中央方向列車。"},
+{id:"itin2_1220_03", updatedAt:0, time:"AM 1", emoji:"🏯", title:"仙巖園", place:"Sengan-en Kagoshima", note:"睇櫻島景嘅大名庭園。", transport:"鹿兒島中央站東口出，坐市電／巴士（往仙巖園方向）約 25 分鐘，喺「仙巖園前」落車。"},
+{id:"itin2_1220_04", updatedAt:0, time:"AM 2", emoji:"🌋", title:"櫻島港", place:"Sakurajima Ferry Terminal Kagoshima", note:"可坐渡輪去櫻島近距離睇火山。", transport:"仙巖園坐巴士返市區到「水族館口」落車，步行約 5 分鐘到櫻島渡輪碼頭。"},
+{id:"itin2_1220_05", updatedAt:0, time:"午餐", emoji:"🐷", title:"午餐：AI Suggest", place:"", note:"AI Suggest（種類：鹿兒島黑豚）— 天文館通一帶有黑豚涮涮鍋同炸豬扒人氣店，距離水族館約 10 分鐘車程。", ai:true, transport:"由水族館口坐市電（往鹿兒島中央方向）到「天文館通」落車。"},
+{id:"itin2_1220_06", updatedAt:0, time:"PM", emoji:"🐬", title:"鹿兒島水族館", place:"Kagoshima City Aquarium", note:"Io World，有海豚表演時間表，入場先睇。", transport:"天文館通坐市電（往鹿兒島站方向）到「水族館口」落車，步行約 3 分鐘。"},
+{id:"itin2_1220_07", updatedAt:0, time:"晚餐", emoji:"🍽️", title:"晚餐：鹿兒島天文館餐廳／AI Suggest", place:"Tenmonkan Kagoshima", note:"AI Suggest（種類：鄉土料理）— 天文館通商店街餐廳集中，可揀薩摩鄉土料理或黑豚料理。", ai:true, transport:"水族館口坐市電到「天文館通」落車即達。"},
+{id:"itin2_1220_08", updatedAt:0, time:"Night", emoji:"🎄", title:"鹿兒島聖誕市集／山形屋 2026 聖誕市集", place:"Yamagataya Kagoshima Christmas", note:"山形屋百貨一帶。", transport:"天文館通步行約 3 分鐘到山形屋。"},
+{id:"itin2_1220_09", updatedAt:0, time:"回程", emoji:"🚄", title:"回程交通：AI Suggest", place:"Kagoshima-Chuo Station", note:"AI Suggest：新幹線返博多，尾班車時間要預早查，唔好玩到太夜呀。", ai:true, transport:"天文館通坐市電（往鹿兒島中央方向）到總站「鹿兒島中央」落車，轉新幹線返博多。"}
 ],
 "2026-12-21":[
-{time:"早餐", emoji:"🍚", title:"早餐：食堂 おわん", place:"食堂おわん 博多", note:"日式定食早餐。", transport:"酒店步行前往博多站一帶。"},
-{time:"AM", emoji:"✏️", title:"Hands、Daiso、3Coins 買嘢", place:"Hands Hakata", note:"博多站 AMU Plaza／站內商場一次過行晒。", transport:"祇園站坐地鐵一站到博多站，博多口出口上 AMU Plaza。"},
-{time:"午餐", emoji:"🍜", title:"午餐：TBC（AI 建議）", place:"", note:"AI 建議（種類：拉麵）— 博多站拉麵一條街人氣最高，一風堂、ShinShin 都喺附近；想清淡啲可揀站內烏冬。", ai:true, transport:"博多站 2 樓「博多拉麵一條街」。"},
-{time:"PM", emoji:"🎮", title:"Pokemon Centre（再訪）", place:"Pokemon Center Fukuoka Hakata", note:"補買手信同公仔。", transport:"AMU Plaza 博多 8 樓。"},
-{time:"晚餐", emoji:"🍽️", title:"晚餐：TBC（AI 建議）", place:"", note:"AI 建議（種類：壽司／海鮮）— 最後一晚正餐，可去博多站附近壽司店食九州新鮮魚生作結。", ai:true, transport:"博多站步行範圍。"}
+{id:"itin2_1221_01", updatedAt:0, time:"早餐", emoji:"🥐", title:"早餐：Suggestion by AI", place:"", note:"Suggestion by AI（種類：咖啡店／麵包）— 酒店附近人氣之選：祇園站附近咖啡店食早餐，或去博多站買人氣麵包返酒店食。距離酒店約 5–8 分鐘步程。", ai:true, transport:"步行範圍內，無需坐車。"},
+{id:"itin2_1221_02", updatedAt:0, time:"AM", emoji:"🛍️", title:"LaLaport 福岡", place:"LaLaport Fukuoka", note:"有 1:1 高達立像，商場好大，預留慢慢行。", transport:"博多站筑紫口出嚟，坐西鐵巴士 40／44 號（往 LaLaport 方向）約 15 分鐘，喺「LaLaport 福岡前」落車。"},
+{id:"itin2_1221_03", updatedAt:0, time:"午餐", emoji:"🍜", title:"午餐：LaLaport／Suggestion by AI", place:"LaLaport Fukuoka Food Court", note:"Suggestion by AI（種類：拉麵／定食）— LaLaport 美食廣場選擇多，人氣店排隊較短；想食拉麵可揀商場內拉麵店。", ai:true, transport:"商場內，無需交通。"},
+{id:"itin2_1221_04", updatedAt:0, time:"PM", emoji:"🏙️", title:"天神", place:"Tenjin Fukuoka", note:"天神地下街、百貨公司一帶行街。", transport:"LaLaport 坐巴士返博多站，轉地下鐵空港線（往姪浜方向）到「天神站」，由天神地下街出口（西側）出。"},
+{id:"itin2_1221_05", updatedAt:0, time:"晚餐", emoji:"🥩", title:"晚餐：天神／燒肉／Suggestion by AI", place:"Tenjin Yakiniku Fukuoka", note:"Suggestion by AI（種類：燒肉）— 天神一帶燒肉店人氣高，建議預早訂位；預算約 ¥4,000–6,000／人。", ai:true, transport:"天神站步行範圍；食完可直接行去市集。"},
+{id:"itin2_1221_06", updatedAt:0, time:"Night", emoji:"🎄", title:"天神聖誕市集", place:"Fukuoka Christmas Market Tenjin", note:"福岡市役所前廣場。", transport:"天神站由「市役所方面」出口出，步行約 3 分鐘到市役所前廣場。"}
 ],
 "2026-12-22":[
-{time:"早餐", emoji:"🥐", title:"早餐：AI 建議", place:"", note:"AI 建議（種類：便利店／麵包）— 退房日簡單食：酒店附近便利店買飯糰，或者博多站買麵包上機前食。", ai:true, transport:"步行範圍內。"},
-{time:"AM", emoji:"🧳", title:"AM：TBC — 收拾行李、最後補購", place:"Hakata Station", note:"Check-out 後行李可寄博多站置物櫃。", transport:"祇園站一站到博多站，置物櫃喺中央改札口附近。"},
-{time:"12:00", emoji:"🚇", title:"前往福岡機場", place:"Fukuoka Airport International Terminal", note:"預留時間辦登機同退稅。", transport:"博多站坐地下鐵空港線（往福岡機場方向）到總站「福岡機場站」，轉免費接駁巴士去國際線航廈。"},
-{time:"16:35–19:40", emoji:"✈️", title:"回程航班 CX589 福岡 → 香港", place:"Fukuoka Airport International Terminal", note:"國泰航空 CX589，16:35 起飛、19:40 抵達香港。辛苦晒，旅程完滿結束 🎉", transport:"終點：香港國際機場。"}
+{id:"itin2_1222_01", updatedAt:0, time:"早餐", emoji:"🥐", title:"早餐（未定）", place:"", note:"退房日簡單食：酒店附近便利店買飯糰，或者博多站買麵包上機前食。", transport:"步行範圍內。"},
+{id:"itin2_1222_02", updatedAt:0, time:"AM", emoji:"🧳", title:"AM：TBC", place:"Hakata Station", note:"收拾行李、最後補購；Check-out 後行李可寄博多站置物櫃。", transport:"祇園站一站到博多站，置物櫃喺中央改札口附近。"},
+{id:"itin2_1222_03", updatedAt:0, time:"12:00", emoji:"🚇", title:"前往福岡機場", place:"Fukuoka Airport International Terminal", note:"預留時間辦登機同退稅。", transport:"博多站坐地下鐵空港線（往福岡機場方向）到總站「福岡機場站」，轉免費接駁巴士去國際線航廈。"},
+{id:"itin2_1222_04", updatedAt:0, time:"16:35–19:40", emoji:"✈️", title:"回程航班 CX589 福岡 → 香港", place:"Fukuoka Airport International Terminal", note:"國泰航空 CX589，16:35 起飛、19:40 抵達香港。辛苦晒，旅程完滿結束 🎉", transport:"終點：香港國際機場。"}
 ]};
 }
 
@@ -659,6 +663,7 @@ fontSize: "medium",
 rate: 0.051,
 selectedDay: "2026-12-17",
 selectedPage: "home",
+itinVersion: 2,
 days: seedDays(),
 expenses: [],
 shopping: [],
@@ -883,6 +888,25 @@ if(!it.updatedAt) it.updatedAt = 0;
 (st.shopping||[]).forEach(function(sh){ if(!sh.updatedAt) sh.updatedAt = 0;});
 (st.packing||[]).forEach(function(pk){ if(!pk.id) pk.id = genId("pk_"); if(!pk.updatedAt) pk.updatedAt = 0; if(pk.packed===undefined) pk.packed=false; if(!pk.cat) pk.cat="隨身用品";});
 }
+/* 行程成份更新（版本 2，2026-12-11 附件）：舊裝置／雲端仲係舊行程時，
+   成份換做新 seed，舊項目 id 入 tombstones 等同步合併唔會將舊行程帶返嚟；
+   記帳、購物、行李、同行者、主題等其他資料完全保留。只套用喺呢個九州 Trip。 */
+var ITIN_VERSION = 2;
+function applyItineraryUpdate(st){
+if(!st) return false;
+if(st.tripId && st.tripId!==DEFAULT_TRIP_ID) return false;
+if((st.itinVersion||1) >= ITIN_VERSION) return false;
+ensureItemIds(st);
+var fresh = seedDays(), freshIds = {};
+for(var dk in fresh){ fresh[dk].forEach(function(it){ freshIds[String(it.id)]=1;});}
+if(st.days){ for(var ok in st.days){ (st.days[ok]||[]).forEach(function(it){
+if(it && it.id && !freshIds[String(it.id)]){ var k=String(it.id); if(st.tombstones.map(String).indexOf(k)<0) st.tombstones.push(k);}
+});}}
+st.days = fresh;
+st.itinVersion = ITIN_VERSION;
+ensureItemIds(st);
+return true;
+}
 function editedTs(st){ if(!st||!st.lastEdited) return 0; if(st.lastEdited.ts) return st.lastEdited.ts; var t=Date.parse(String(st.lastEdited.time||"").replace(" ","T")); return isNaN(t)?0:t;}
 function mergeArrayById(localArr, remoteArr, tomb){
 var map = {}, order = [];
@@ -904,6 +928,8 @@ out.tripTitle = newer.tripTitle || local.tripTitle || remote.tripTitle;
 out.rate = (newer.rate!==undefined)? newer.rate: local.rate;
 out.theme = newer.theme || local.theme;
 out.fontSize = newer.fontSize || local.fontSize || "medium";
+var localItinVer = local.itinVersion||1, remoteItinVer = remote.itinVersion||1;
+out.itinVersion = Math.max(localItinVer, remoteItinVer);
 /* 同行者：逐個名合併，但要尊重刪除紀錄（deletedTravelers）。
    刪咗嘅名會記低刪除時間；只有刪除之後再重新加入（travelerAddedAt 較新）先會返嚟，
    雲端／另一部裝置嘅舊名單唔可以將刪咗嘅名帶返嚟；新加嘅名就會兩邊一齊保留。 */
@@ -924,10 +950,16 @@ out.currentUser = local.currentUser;
 out.selectedDay = local.selectedDay;
 out.selectedPage = local.selectedPage;
 out.days = {};
+if(localItinVer!==remoteItinVer){
+/* 一邊已換新行程、一邊仲係舊行程：以新版本嗰邊成份為準，唔好逐件合併出舊+新撈埋 */
+var winDays = (localItinVer>remoteItinVer? local.days: remote.days) || {};
+for(var wk in winDays){ out.days[wk] = mergeArrayById([], winDays[wk]||[], tomb);}
+} else {
 var dayKeys = {}, dk;
 for(dk in (local.days||{})) dayKeys[dk]=1;
 for(dk in (remote.days||{})) dayKeys[dk]=1;
 for(dk in dayKeys){ out.days[dk] = mergeArrayById((local.days||{})[dk]||[], (remote.days||{})[dk]||[], tomb);}
+}
 out.expenses = mergeArrayById(local.expenses||[], remote.expenses||[], tomb);
 out.shopping = mergeArrayById(local.shopping||[], remote.shopping||[], tomb);
 out.packing = mergeArrayById(local.packing||[], remote.packing||[], tomb);
@@ -980,6 +1012,7 @@ var base = defaultState();
 for(var k in base){ if(data[k]===undefined) data[k]=base[k];}
 state = data;
 ensureItemIds(state);
+if(applyItineraryUpdate(state)){ saveLocal(false); toast("🗓️ 行程已按最新行程表更新（18 號大濠公園、21 號 LaLaport＋天神）");}
 return true;
 }catch(e){ return false;}
 }
@@ -1030,12 +1063,14 @@ var keepPageJ = currentPage, keepUser = state.currentUser, keepDay = state.selec
 state = data;
 state.currentUser = keepUser; state.selectedDay = keepDay;
 ensureItemIds(state);
+var joinedUpdated = applyItineraryUpdate(state);
 saveLocal(false);
 renderAll();
 showPage(keepPageJ, true);
 applyingRemote = false;
 fbReady = true; setSync("ok");
 toast("🚀 已加入 Trip：" + state.tripId);
+if(joinedUpdated){ clearTimeout(pushTimer); pushTimer = setTimeout(pushMerged, 400);}
 return;
 }
 var merged = mergeStates(state, data);
@@ -1559,7 +1594,7 @@ $("exportJsonBtn").addEventListener("click", function(){ download("gogogothere-b
 $("importJsonFile").addEventListener("change", function(){
 var f = this.files[0]; if(!f) return;
 var r = new FileReader();
-r.onload = function(){ try{ var data = JSON.parse(r.result); if(data && data.days){ state = data; ensureItemIds(state); renderAll(); save(true); toast("✅ 資料已還原");} else toast("⚠️ 檔案格式唔啱");}catch(e){ toast("⚠️ 檔案讀取失敗");}};
+r.onload = function(){ try{ var data = JSON.parse(r.result); if(data && data.days){ state = data; ensureItemIds(state); applyItineraryUpdate(state); renderAll(); save(true); toast("✅ 資料已還原");} else toast("⚠️ 檔案格式唔啱");}catch(e){ toast("⚠️ 檔案讀取失敗");}};
 r.readAsText(f); this.value="";
 });
 
