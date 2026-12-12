@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Gogogothere ✈️ 九州生日之旅</title>
 <style>
@@ -185,6 +185,36 @@
   .fspreview{ margin-top:12px; background:var(--bg2); border:1.5px dashed var(--accent2); border-radius:14px; padding:10px 14px; line-height:1.6; }
   .toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:96px; z-index:90; background:var(--ink); color:#ffeef4; padding:10px 18px; border-radius:999px; font-weight:800; font-size:calc(14px * var(--font-scale)); display:none; max-width:92vw; text-align:center; }
   @media (min-width:760px){ .toast{ bottom:30px; } }
+
+  /* ---------- 餐飲短名單（18 午／晚、21 早） ---------- */
+  .mealbox{ margin-top:10px; background:var(--bg2); border:2px solid var(--accent2); border-radius:16px; padding:10px 12px 12px; }
+  .mealbox-title{ font-weight:900; font-size:calc(14.5px * var(--font-scale)); }
+  .mealbox-sub{ font-size:calc(12.5px * var(--font-scale)); color:var(--ink2); line-height:1.55; margin:3px 0 10px; }
+  .meal-hours{ font-weight:900; color:var(--ink); }
+  .meal-links{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .meal-links .maplink{ margin-top:0; }
+  /* ---------- 深色模式：跟系統設定，保留主題色但底色轉深、字轉淺 ---------- */
+  @media (prefers-color-scheme: dark){
+    body[data-theme]{ --bg:#1e151a; --bg2:#2a1c23; --card:#2d2129; --ink:#f8e9ef; --ink2:#dcbcc9;
+      --accentSoft:#472a38; --line:#5d3d4c; --shadow:0 6px 18px rgba(0,0,0,.45); }
+    a{ color:#ffb9cf; }
+    .item .time, body[data-theme] .item .time{ color:#ffb9cf; }
+    .wxday .feel{ color:#ffb9cf; }
+    .transport{ background:#3b2d1a; border-color:#96733a; color:#f5e0ba; }
+    .foodbox{ background:var(--bg2); }
+    .tag.ai{ background:#4d3d17; border-color:#967a35; color:#ffe9ae; }
+    input[type="text"],input[type="number"],input[type="date"],textarea,select.inp{ background:var(--card); color:var(--ink); }
+    .pill.sync-ok{ background:#173b2a; border-color:#2e7d5b; color:#abe9c7; }
+    .pill.sync-off{ background:#403114; border-color:#967a35; color:#ffd98d; }
+    .firebase-note{ background:#403114; border-color:#967a35; color:#ffd98d; }
+    .pack-bar{ background:var(--bg); }
+    .pack .must{ background:var(--accentSoft); }
+    .btn.primary, nav.tabs button.on, .bottomnav button.on, .daychips button.on,
+    .daychips button.on small, .food-toggle, .fsopt.on{ color:#381222; }
+    .food-cat.on{ background:var(--accent); border-color:var(--accent); color:#381222; }
+    .toast{ background:#f8e9ef; color:#381222; }
+    .modal{ background:rgba(0,0,0,.6); }
+  }
 </style>
 </head>
 <body data-theme="sakura" data-fontsize="medium">
@@ -278,7 +308,7 @@
   <section class="page" id="page-itin">
     <div class="card">
       <h2>🗓️ 行程表</h2>
-      <p class="muted" style="margin-top:0;">🆕 行程已按最新行程表成份更新：<b>18 號</b>改為食堂おわん早餐、博多站買嘢（Hands／Daiso／3Coins／Pokemon Centre／HMV）、15:00 福岡美術館、19:00 福岡城 TeamLab、20:30 大濠公園聖誕燈飾；<b>21 號</b>改為 LaLaport＋天神＋天神聖誕市集。<br/>🎫 <b>18 號門票備註已加好</b>：福岡美術館同福岡城 teamLab 嗰兩項下面有開館／入場時間、票價同官方購票連結，teamLab 預先買平 ¥200，記得提早買呀。<br/>🍽️ 早／午／晚餐如果原文寫住「Suggestion by AI／AI Suggest／TBC」，嗰餐下面會自動出現<b>附近人氣餐廳</b>，按食物分類（拉麵、もつ鍋、燒肉、壽司、黑豚等）俾你揀，撳分類或 Google Maps 連結就睇到詳情。</p>
+      <p class="muted" style="margin-top:0;">🆕 行程已按最新行程表成份更新：<b>18 號</b>改為食堂おわん早餐、博多站買嘢（Hands／Daiso／3Coins／Pokemon Centre／HMV）、15:00 福岡美術館、19:00 福岡城 TeamLab、20:30 大濠公園聖誕燈飾；<b>21 號</b>改為 LaLaport＋天神＋天神聖誕市集。<br/>🎫 <b>18 號門票備註已加好</b>：福岡美術館同福岡城 teamLab 嗰兩項下面有開館／入場時間、票價同官方購票連結，teamLab 預先買平 ¥200，記得提早買呀。<br/>🍽️ <b>18 號午餐、18 號晚餐同 21 號早餐</b>已各加一份配合當日路線同時間嘅<b>餐廳短名單</b>（每餐 4 間唔同類型，附已核實營業時間同 Google Maps 連結），去到嗰餐自己揀就得。其他寫住「Suggestion by AI／AI Suggest」嘅餐，下面照舊有附近人氣餐廳分類俾你揀。</p>
       <div class="daychips" id="dayChips"></div>
       <div id="dayDetail" style="margin-top:12px;"></div>
       <div class="row" style="margin-top:12px;">
@@ -606,6 +636,42 @@ label:"🎫 官方門票／購票（teamLab 福岡城）"
 }
 };
 
+/* 18 號午餐、18 號晚餐、21 號早餐短名單（2026-12-13 按官方／商場資料核實營業時間）。
+   只補呢三餐，唔揀定邊間、唔代訂位；唔列價錢，唔假設口味／飲食限制／預算，
+   每餐俾唔同類型自己揀。出發前以 Google Maps／來源連結最新公佈為準。 */
+var MEAL_SHORTLISTS = {
+"itin2_1218_03": {
+intro:"上午喺博多站 AMU Plaza／KITTE 博多買嘢，午餐揀晒博多站商場入面，唔使再行遠。建議約 12:00–13:30 食，14:15 前離開博多站坐地鐵去大濠公園，趕 15:00 福岡美術館啱啱好；邊間排長龍就轉同一商場另一間。",
+picks:[
+{name:"博多らーめんShinShin KITTE博多店", type:"拉麵", hours:"11:00–23:00（L.O. 22:30）", where:"KITTE 博多（博多站旁）", fit:"買完嘢落去食就得，食完直接去博多站坐地鐵。", map:"博多らーめんShinShin KITTE博多店 福岡", source:"https://hakata.jp-kitte.jp/shop/pdfimage.jsp?id=5", sourceLabel:"KITTE 博多官方營業時間表"},
+{name:"めんたい料理 博多 椒房庵", type:"明太子和食", hours:"午市 11:00–16:00（L.O. 15:30）", where:"JR 博多シティ「くうてん」9 樓（AMU Plaza 同一棟）", fit:"同上午購物同一棟，唔使出商場；午市開到 16:00，時間最鬆動。", map:"めんたい料理 博多 椒房庵 JR博多シティ くうてん", source:"https://www.kubara.jp/shoplist/shobouan/", sourceLabel:"椒房庵官方店舖頁"},
+{name:"鮨やハレの日 KITTE博多店", type:"壽司", hours:"11:00–23:00（L.O. 22:00）", where:"KITTE 博多（博多站旁）", fit:"全日通開，買嘢買晏咗都唔怕過咗午市。", map:"鮨やハレの日 KITTE博多店 福岡", source:"https://hakata.jp-kitte.jp/shop/pdfimage.jsp?id=5", sourceLabel:"KITTE 博多官方營業時間表"},
+{name:"とんかつ新宿さぼてん KITTE博多店", type:"炸豬扒定食", hours:"11:00–23:00（L.O. 22:00）", where:"KITTE 博多（博多站旁）", fit:"同 ShinShin、鮨やハレの日同一商場，三間可以即場睇邊間少人啲。", map:"とんかつ新宿さぼてん KITTE博多店 福岡", source:"https://hakata.jp-kitte.jp/shop/pdfimage.jsp?id=5", sourceLabel:"KITTE 博多官方營業時間表"}
+]},
+"itin2_1218_05": {
+intro:"15:00 福岡美術館之後食早晚餐，19:00 要到福岡城 teamLab。建議約 17:00–18:15 食，最遲 18:15–18:30 離開餐廳去福岡城跡；大濠公園入面嗰間最近，天神嗰兩間要預埋坐地鐵返大濠公園再步行入城。",
+picks:[
+{name:"ロイヤルガーデンカフェ大濠公園", type:"Cafe・西式", hours:"星期一至五 11:00–20:30 L.O.（9–2 月 L.O. 20:00）", where:"大濠公園內（ボートハウス大濠パーク 1 樓）", fit:"四間入面最近：美術館沿湖邊行過去，食完步行去福岡城跡，唔使坐車，18:30 前走就得。", map:"ロイヤルガーデンカフェ大濠公園 福岡", source:"http://royal-gardencafe.com/ohoripark/", sourceLabel:"餐廳官方頁"},
+{name:"博多ふる里割烹 魚村", type:"博多和食・割烹", hours:"17:00–24:00（星期日休息）", where:"赤坂 1-1-18（赤坂站一帶）", fit:"美術館去赤坂站方向，食完赤坂站坐一站地鐵返大濠公園站再步行入城；18:20 前離開。", map:"博多ふる里割烹 魚村 赤坂 福岡", source:"http://www.gyoson.jp/", sourceLabel:"餐廳官方頁"},
+{name:"梅山鉄平食堂 本店", type:"定食（魚／肉／野菜菜單）", hours:"11:30–21:00（L.O. 20:30，星期三休息）", where:"渡邊通 3-6-1（天神南一帶）", fit:"全日通開，唔使等晚市開門；食完去天神站坐地鐵返大濠公園，18:15 前離開。", map:"梅山鉄平食堂 本店 渡辺通 福岡", source:"http://umeyamateppei.com/", sourceLabel:"餐廳官方頁"},
+{name:"もつ鍋一藤 天神西通り店", type:"もつ鍋", hours:"星期五 17:00–23:30", where:"大名 2-6-4（天神西通り）", fit:"17:00 開門即入座先趕得切，鍋物需時，18:15 前一定要離開去天神站坐地鐵返大濠公園。", map:"もつ鍋一藤 天神西通り店 福岡", source:"https://www.ichifuji-f.jp/nishidori/", sourceLabel:"餐廳官方頁"}
+]},
+"itin2_1221_01": {
+intro:"酒店喺祇園，之後去博多站筑紫口坐巴士去 LaLaport，再去天神。早餐揀晒博多站／博多站前，食完順路去搭巴士；建議約 8:00–9:30 食，唔使太早起身都趕到上午 LaLaport。",
+picks:[
+{name:"どんぶり居酒屋 喜水丸 KITTE博多店", type:"和定食・丼飯", hours:"朝市 7:30–10:30／11:00–23:00", where:"KITTE 博多 B1（博多站旁）", fit:"喺博多站食完直接去筑紫口搭去 LaLaport 嘅巴士，路線最順。", map:"どんぶり居酒屋 喜水丸 KITTE博多店 福岡", source:"https://hakata.jp-kitte.jp/shop/pdfimage.jsp?id=5", sourceLabel:"KITTE 博多官方營業時間表"},
+{name:"粥餐庁 KITTE博多店", type:"粥", hours:"7:30–22:00（L.O. 21:30）", where:"KITTE 博多（博多站旁）", fit:"同喜水丸同一商場，朝早開門，食完去筑紫口搭巴士一樣順路。", map:"粥餐庁 KITTE博多店 福岡", source:"https://hakata.jp-kitte.jp/shop/pdfimage.jsp?id=5", sourceLabel:"KITTE 博多官方營業時間表"},
+{name:"DACOMECCA", type:"麵包・Cafe", hours:"7:00–19:00（Cafe 7:00–18:00，不定休、售完即止）", where:"博多駅前 4-14-1（博多站步行範圍）", fit:"可以坐低食亦可以外賣拎住走；人多排隊嗰陣外賣最穩陣，之後步行返博多站搭巴士。出發前確認當日有冇休息。", map:"DACOMECCA 博多駅前4-14-1 福岡", source:"https://en.fukuoka-leapup.jp/gourmet/202402.25566", sourceLabel:"營業時間資料來源"},
+{name:"WHITE GLASS COFFEE 福岡店", type:"Cafe 早餐", hours:"8:00–20:00（早餐供應至 10:00）", where:"博多駅前 3-16-3（博多站步行範圍）", fit:"8:00 開門，食完步行返博多站筑紫口搭巴士去 LaLaport，時間啱啱好。", map:"WHITE GLASS COFFEE 福岡 博多駅前3-16-3", source:"https://whiteglasscoffee.com/", sourceLabel:"餐廳官方頁"}
+]}
+};
+/* 舊 seed 標題／備註 → 新寫法：只喺原文一字不改嗰陣先換，用戶自己改過就唔郁 */
+var MEAL_NOTE_UPDATES = {
+"itin2_1218_03":{day:"2026-12-18", fromTitle:"午餐：TBC", toTitle:"午餐：短名單自己揀", fromNote:"TBC（未定）— 博多站附近人氣餐廳，按下面食物分類慢慢揀，食完去福岡美術館。", toNote:"博多站商場入面 4 間短名單（拉麵／明太子和食／壽司／炸豬扒），附營業時間同 Maps，食完去 15:00 福岡美術館。"},
+"itin2_1218_05":{day:"2026-12-18", fromTitle:"晚餐：TBC", toTitle:"晚餐：短名單自己揀", fromNote:"TBC（未定）— 大濠公園／赤坂／天神一帶人氣餐廳，按下面食物分類慢慢揀，食完去福岡城睇 TeamLab。", toNote:"大濠公園／赤坂／天神 4 間短名單，附營業時間同離開時間，食完趕 19:00 福岡城 teamLab。"},
+"itin2_1221_01":{day:"2026-12-21", fromTitle:"早餐：Suggestion by AI", toTitle:"早餐：短名單自己揀", fromNote:"Suggestion by AI（種類：咖啡店／麵包）— 酒店附近人氣之選：祇園站附近咖啡店食早餐，或去博多站買人氣麵包返酒店食。距離酒店約 5–8 分鐘步程。", toNote:"博多站／博多站前 4 間早餐短名單（和定食／粥／麵包／Cafe），附營業時間同 Maps，食完去筑紫口搭巴士去 LaLaport。"}
+};
+
 function seedDays(){
 /* 行程版本 2：按 2026-12-11 附件《202602生日九洲之旅》成份更新。
    每項有固定 v2 id，舊版項目會入 tombstones，雲端舊資料唔會將舊行程帶返嚟。 */
@@ -621,9 +687,9 @@ return {
 "2026-12-18":[
 {id:"itin2_1218_01", updatedAt:0, time:"早餐", emoji:"🍚", title:"早餐：食堂 おわん", place:"食堂おわん 博多", note:"日式定食早餐，食完去博多站買嘢。", transport:"酒店步行前往博多站一帶。"},
 {id:"itin2_1218_02", updatedAt:0, time:"10:00", emoji:"🛍️", title:"Hands、Daiso、3Coins、Pokemon Centre、HMV", place:"Hands Hakata AMU Plaza", note:"博多站 AMU Plaza／KITTE 博多一帶一次過行晒：Hands、Daiso、3Coins、Pokemon Centre（AMU Plaza 8 樓）同 HMV。", transport:"祇園站坐地下鐵空港線一站到博多站，博多口出口上 AMU Plaza；KITTE 博多喺博多站旁邊，步行即達。"},
-{id:"itin2_1218_03", updatedAt:0, time:"午餐", emoji:"🍜", title:"午餐：TBC", place:"", note:"TBC（未定）— 博多站附近人氣餐廳，按下面食物分類慢慢揀，食完去福岡美術館。", ai:true, transport:"博多站步行範圍；食完由博多站坐地鐵去大濠公園站。"},
+{id:"itin2_1218_03", updatedAt:0, time:"午餐", emoji:"🍜", title:"午餐：短名單自己揀", place:"", note:"博多站商場入面 4 間短名單（拉麵／明太子和食／壽司／炸豬扒），附營業時間同 Maps，食完去 15:00 福岡美術館。", ai:true, mealShortlist:MEAL_SHORTLISTS["itin2_1218_03"], transport:"博多站步行範圍；食完由博多站坐地鐵去大濠公園站。"},
 {id:"itin2_1218_04", updatedAt:0, time:"15:00", emoji:"🎨", title:"福岡美術館", place:"Fukuoka Art Museum Ohori Park", note:"大濠公園入面嘅美術館，睇展覽之餘可以順便行公園。", ticketNote:TICKET_NOTES["itin2_1218_04"].note, ticketUrl:TICKET_NOTES["itin2_1218_04"].url, ticketLabel:TICKET_NOTES["itin2_1218_04"].label, transport:"博多站坐地下鐵空港線（往姪浜方向）到「大濠公園站」，由 3 號或 6 號出口出，經大濠公園步行約 10 分鐘到美術館。"},
-{id:"itin2_1218_05", updatedAt:0, time:"晚餐", emoji:"🍽️", title:"晚餐：TBC", place:"", note:"TBC（未定）— 大濠公園／赤坂／天神一帶人氣餐廳，按下面食物分類慢慢揀，食完去福岡城睇 TeamLab。", ai:true, transport:"美術館一帶步行去赤坂／天神方向餐廳；或者大濠公園站坐地鐵一站到赤坂站、兩站到天神站。"},
+{id:"itin2_1218_05", updatedAt:0, time:"晚餐", emoji:"🍽️", title:"晚餐：短名單自己揀", place:"", note:"大濠公園／赤坂／天神 4 間短名單，附營業時間同離開時間，食完趕 19:00 福岡城 teamLab。", ai:true, mealShortlist:MEAL_SHORTLISTS["itin2_1218_05"], transport:"美術館一帶步行去赤坂／天神方向餐廳；或者大濠公園站坐地鐵一站到赤坂站、兩站到天神站。"},
 {id:"itin2_1218_06", updatedAt:0, time:"19:00", emoji:"✨", title:"福岡城 TeamLab", place:"福岡城跡 teamLab 福岡", note:"福岡城跡夜晚活動，夜晚嘅福岡城石垣光影展。", ticketNote:TICKET_NOTES["itin2_1218_06"].note, ticketUrl:TICKET_NOTES["itin2_1218_06"].url, ticketLabel:TICKET_NOTES["itin2_1218_06"].label, transport:"由大濠公園經公園步道步行去福岡城跡約 10–15 分鐘；如由天神出發，坐地鐵到大濠公園站再步行前往。"},
 {id:"itin2_1218_07", updatedAt:0, time:"20:30", emoji:"🎄", title:"大濠公園－聖誕燈飾", place:"Ohori Park Fukuoka Christmas Illumination", note:"夜晚睇大濠公園聖誕燈飾，湖邊散步影相。", transport:"福岡城跡步行落返大濠公園；回酒店由大濠公園站坐地下鐵空港線（往福岡機場方向）到祇園站，5 號出口步行約 3 分鐘。"}
 ],
@@ -651,7 +717,7 @@ return {
 {id:"itin2_1220_09", updatedAt:0, time:"回程", emoji:"🚄", title:"回程交通：AI Suggest", place:"Kagoshima-Chuo Station", note:"AI Suggest：新幹線返博多，尾班車時間要預早查，唔好玩到太夜呀。", ai:true, transport:"天文館通坐市電（往鹿兒島中央方向）到總站「鹿兒島中央」落車，轉新幹線返博多。"}
 ],
 "2026-12-21":[
-{id:"itin2_1221_01", updatedAt:0, time:"早餐", emoji:"🥐", title:"早餐：Suggestion by AI", place:"", note:"Suggestion by AI（種類：咖啡店／麵包）— 酒店附近人氣之選：祇園站附近咖啡店食早餐，或去博多站買人氣麵包返酒店食。距離酒店約 5–8 分鐘步程。", ai:true, transport:"步行範圍內，無需坐車。"},
+{id:"itin2_1221_01", updatedAt:0, time:"早餐", emoji:"🥐", title:"早餐：短名單自己揀", place:"", note:"博多站／博多站前 4 間早餐短名單（和定食／粥／麵包／Cafe），附營業時間同 Maps，食完去筑紫口搭巴士去 LaLaport。", ai:true, mealShortlist:MEAL_SHORTLISTS["itin2_1221_01"], transport:"步行範圍內，無需坐車。"},
 {id:"itin2_1221_02", updatedAt:0, time:"AM", emoji:"🛍️", title:"LaLaport 福岡", place:"LaLaport Fukuoka", note:"有 1:1 高達立像，商場好大，預留慢慢行。", transport:"博多站筑紫口出嚟，坐西鐵巴士 40／44 號（往 LaLaport 方向）約 15 分鐘，喺「LaLaport 福岡前」落車。"},
 {id:"itin2_1221_03", updatedAt:0, time:"午餐", emoji:"🍜", title:"午餐：LaLaport／Suggestion by AI", place:"LaLaport Fukuoka Food Court", note:"Suggestion by AI（種類：拉麵／定食）— LaLaport 美食廣場選擇多，人氣店排隊較短；想食拉麵可揀商場內拉麵店。", ai:true, transport:"商場內，無需交通。"},
 {id:"itin2_1221_04", updatedAt:0, time:"PM", emoji:"🏙️", title:"天神", place:"Tenjin Fukuoka", note:"天神地下街、百貨公司一帶行街。", transport:"LaLaport 坐巴士返博多站，轉地下鐵空港線（往姪浜方向）到「天神站」，由天神地下街出口（西側）出。"},
@@ -896,6 +962,23 @@ function foodGuideHTML(dayKey, it, idx){
     + '<div class="rest-list">'+cards.join("")+'</div></div>';
 }
 
+
+function mealShortlistHTML(it){
+var ms = it && it.mealShortlist;
+if(!ms || !ms.picks || !ms.picks.length) return "";
+var cards = ms.picks.map(function(r){
+return '<div class="rest-card">'
++ '<div class="rest-name">'+esc(r.name)+'<span class="rest-cat">'+esc(r.type)+'</span></div>'
++ '<div class="rest-meta">🕐 營業時間：<span class="meal-hours">'+esc(r.hours)+'</span><br/>📍 '+esc(r.where)+'<br/>🧭 '+esc(r.fit)+'</div>'
++ '<div class="meal-links"><a class="maplink" target="_blank" rel="noopener" href="'+mapUrl(r.map||r.name)+'">🗺️ Google Maps</a>'
++ (/^https?:\/\//.test(r.source||"")? '<a class="maplink" target="_blank" rel="noopener" href="'+esc(r.source)+'">🔎 '+esc(r.sourceLabel||"資料來源")+'</a>':"")
++ '</div></div>';
+}).join("");
+return '<div class="mealbox"><div class="mealbox-title">🍽️ 餐廳短名單 ・ 自己揀</div>'
++ '<div class="mealbox-sub">'+esc(ms.intro||"")+'<br/>營業時間已於 2026 年 12 月核實，出發前再撳 Google Maps／來源連結確認最新公佈。</div>'
++ '<div class="rest-list">'+cards+'</div></div>';
+}
+
 /* ---------- persistence ---------- */
 function saveLocal(showMsg){
 try{
@@ -977,6 +1060,35 @@ it.updatedAt = Math.max(Date.now(), (it.updatedAt||0)+1);
 changed = true;
 }
 });
+return changed;
+}
+
+/* 餐飲短名單補入（18 午／晚、21 早）：同門票備註一樣逐件補入既有項目，
+   更新 updatedAt 等逐件合併同步以新版為準，唔成份覆寫、唔會抹走其他裝置資料；
+   標題／備註只喺仲係舊 seed 原文嗰陣先換，用戶改過就保留；項目刪咗就唔翻生。 */
+function stableMealStr(v){
+if(v===null || typeof v!=="object") return JSON.stringify(v);
+if(Array.isArray(v)) return "["+v.map(stableMealStr).join(",")+"]";
+return "{"+Object.keys(v).sort().map(function(k){ return JSON.stringify(k)+":"+stableMealStr(v[k]);}).join(",")+"}";
+}
+function applyMealShortlists(st){
+if(!st || !st.days) return false;
+var changed = false;
+for(var id in MEAL_SHORTLISTS){
+var upd = MEAL_NOTE_UPDATES[id];
+var items = (upd && st.days[upd.day]) || [];
+items.forEach(function(it){
+if(!it || String(it.id)!==id) return;
+var itemChanged = false;
+if(stableMealStr(it.mealShortlist||null)!==stableMealStr(MEAL_SHORTLISTS[id])){
+it.mealShortlist = JSON.parse(JSON.stringify(MEAL_SHORTLISTS[id]));
+itemChanged = true;
+}
+if(upd && it.title===upd.fromTitle){ it.title = upd.toTitle; itemChanged = true;}
+if(upd && it.note===upd.fromNote){ it.note = upd.toNote; itemChanged = true;}
+if(itemChanged){ it.updatedAt = Math.max(Date.now(), (it.updatedAt||0)+1); changed = true;}
+});
+}
 return changed;
 }
 function editedTs(st){ if(!st||!st.lastEdited) return 0; if(st.lastEdited.ts) return st.lastEdited.ts; var t=Date.parse(String(st.lastEdited.time||"").replace(" ","T")); return isNaN(t)?0:t;}
@@ -1072,6 +1184,7 @@ out.settledHistory = hist;
 out.tombstones = Object.keys(tomb);
 out.lastEdited = newer.lastEdited || local.lastEdited || remote.lastEdited || null;
 applyTicketNotes(out); /* 雲端／舊裝置未有門票備註時，合併後補返並推返上雲端 */
+applyMealShortlists(out); /* 餐飲短名單同樣逐件補入，唔覆寫其他裝置資料 */
 return out;
 }
 function pushMerged(){
@@ -1115,7 +1228,8 @@ state.tripId = "";
 ensureItemIds(state);
 var itinUpdated = applyItineraryUpdate(state);
 var ticketUpdated = applyTicketNotes(state);
-if(itinUpdated || ticketUpdated){ saveLocal(false); toast(ticketUpdated && !itinUpdated? "🎫 18 號門票備註已加入行程（福岡美術館＋teamLab）": "🗓️ 行程已按最新行程表更新（18 號大濠公園、21 號 LaLaport＋天神）");}
+var mealUpdated = applyMealShortlists(state);
+if(itinUpdated || ticketUpdated || mealUpdated){ saveLocal(false); toast(mealUpdated && !itinUpdated? "🍽️ 18 號午／晚餐同 21 號早餐短名單已加入行程": (ticketUpdated && !itinUpdated? "🎫 18 號門票備註已加入行程（福岡美術館＋teamLab）": "🗓️ 行程已按最新行程表更新（18 號大濠公園、21 號 LaLaport＋天神）"));}
 return true;
 }catch(e){ return false;}
 }
@@ -1252,7 +1366,7 @@ html += '<div class="item"><div class="emoji">'+esc(it.emoji||"📍")+'</div><di
 + (it.ticketNote?'<div class="ticketbox"><b>🎫 門票備註</b><br/>'+esc(it.ticketNote)
   + (/^https?:\/\//.test(it.ticketUrl||"")? '<br/><a class="maplink" target="_blank" rel="noopener" href="'+esc(it.ticketUrl)+'">'+esc(it.ticketLabel||"🎫 官方購票連結")+'</a>':"")
   + '</div>':"")
-+ (isAiMealItem(it)? foodGuideHTML(d.key, it, idx):"")
++ (it.mealShortlist && it.mealShortlist.picks? mealShortlistHTML(it): (isAiMealItem(it)? foodGuideHTML(d.key, it, idx):""))
 + (it.place?'<a class="maplink" target="_blank" rel="noopener" href="'+mapUrl(it.place)+'">🗺️ Google Maps 導航</a> ':"")
 + '<div class="row" style="margin-top:5px;"><button class="iconbtn" type="button" data-edit-item="'+idx+'">✏️ 編輯</button>'
 + '<button class="iconbtn" type="button" data-del-item="'+idx+'">🗑️ 刪除</button></div>'
@@ -1312,7 +1426,8 @@ $("itemSaveBtn").addEventListener("click", function(){
 var prevIt = editingIdx>=0? state.days[state.selectedDay][editingIdx]: null;
 var it = { id: prevIt && prevIt.id? prevIt.id: genId("d_"), updatedAt: Date.now(), time:$("fTime").value.trim(), title:$("fTitle").value.trim()||"未命名行程", emoji:$("fEmoji").value.trim()||"📍",
 note:$("fNote").value.trim(), place:$("fPlace").value.trim(), transport:$("fTransport").value.trim(), ai: !!(prevIt && prevIt.ai),
-ticketNote: prevIt && prevIt.ticketNote? prevIt.ticketNote: "", ticketUrl: prevIt && prevIt.ticketUrl? prevIt.ticketUrl: "", ticketLabel: prevIt && prevIt.ticketLabel? prevIt.ticketLabel: ""};
+ticketNote: prevIt && prevIt.ticketNote? prevIt.ticketNote: "", ticketUrl: prevIt && prevIt.ticketUrl? prevIt.ticketUrl: "", ticketLabel: prevIt && prevIt.ticketLabel? prevIt.ticketLabel: "",
+mealShortlist: prevIt && prevIt.mealShortlist? prevIt.mealShortlist: null};
 if(/ai\s*suggest|由\s*ai|ai\s*建議|AI 建議/i.test(it.title+" "+it.note+" "+it.time)) it.ai = true;
 if(!state.days[state.selectedDay]) state.days[state.selectedDay]=[];
 if(editingIdx>=0) state.days[state.selectedDay][editingIdx]=it; else state.days[state.selectedDay].push(it);
@@ -1897,7 +2012,9 @@ function itinText(){
 var out = ["Gogogothere — "+state.tripTitle, ""];
 DAYS.forEach(function(d){
 out.push("天氣："+d.wx);
-(state.days[d.key]||[]).forEach(function(it){ out.push("・"+(it.time||"")+" "+it.title+(it.note?" — "+it.note:"")); if(it.ticketNote) out.push(" 門票備註："+it.ticketNote+(it.ticketUrl?"（"+it.ticketUrl+"）":"")); if(it.transport) out.push(" 交通："+it.transport);});
+(state.days[d.key]||[]).forEach(function(it){ out.push("・"+(it.time||"")+" "+it.title+(it.note?" — "+it.note:"")); if(it.ticketNote) out.push(" 門票備註："+it.ticketNote+(it.ticketUrl?"（"+it.ticketUrl+"）":""));
+if(it.mealShortlist && it.mealShortlist.picks) it.mealShortlist.picks.forEach(function(r){ out.push(" 短名單："+r.name+"（"+r.type+"）"+r.hours+"｜"+r.where+"｜Maps："+mapUrl(r.map||r.name));});
+if(it.transport) out.push(" 交通："+it.transport);});
 out.push("");
 });
 return out.join("\n");
@@ -1917,7 +2034,7 @@ doc.save("gogogothere-itinerary.pdf"); toast("⬇️ 已匯出 PDF 行程");
 });
 function downloadCSV(){
 var rows = [["類型","日期/項目","內容","金額/備註"]];
-DAYS.forEach(function(d){ (state.days[d.key]||[]).forEach(function(it){ rows.push(["行程", d.label, (it.time||"")+" "+it.title, (it.note||"")+(it.ticketNote?"｜門票備註："+it.ticketNote+(it.ticketUrl?" "+it.ticketUrl:""):"")]);});});
+DAYS.forEach(function(d){ (state.days[d.key]||[]).forEach(function(it){ rows.push(["行程", d.label, (it.time||"")+" "+it.title, (it.note||"")+(it.ticketNote?"｜門票備註："+it.ticketNote+(it.ticketUrl?" "+it.ticketUrl:""):"")+((it.mealShortlist && it.mealShortlist.picks)?"｜短名單："+it.mealShortlist.picks.map(function(r){ return r.name+"（"+r.hours+"）";}).join("；"):"")]);});});
 state.expenses.forEach(function(ex){ rows.push(["記帳", ex.createdAt, ex.name+"（"+ex.payer+"付）", ex.amount+" "+ex.currency+(ex.settled?" 已結清":"")]);});
 state.shopping.forEach(function(s){ rows.push(["購物", s.owner, s.name, s.note||""]);});
 (state.packing||[]).forEach(function(p){ rows.push(["行李", p.cat||"", p.name+(p.packed?"（已入袋）":"（未入袋）"), p.note||""]);});
