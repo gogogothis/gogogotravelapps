@@ -96,6 +96,23 @@
   .tag{ display:inline-block; font-size:calc(11.5px * var(--font-scale)); font-weight:800; background:var(--accentSoft); border:1px solid var(--accent2); border-radius:999px; padding:1px 8px; margin-left:6px; vertical-align:2px; }
   .tag.ai{ background:#fff3d6; border-color:#f0d48a; }
   .transport{ margin:2px 0 2px 54px; background:#fdf6ec; border:1.5px dashed #ecc27f; color:#7a4d12; border-radius:12px; padding:7px 11px; font-size:calc(13px * var(--font-scale)); line-height:1.55; }
+  .ticketbox{ margin-top:8px; background:var(--accentSoft); border:1.5px dashed var(--accent); border-radius:14px; padding:9px 12px; font-size:calc(13.5px * var(--font-scale)); line-height:1.65; }
+  .ticketbox b{ font-size:calc(14px * var(--font-scale)); }
+  .ticketbox .maplink{ background:var(--card); }
+  /* ---------- entry QR ---------- */
+  .entry-grid{ display:grid; grid-template-columns:1fr; gap:14px; margin-top:12px; }
+  @media (min-width:760px){ .entry-grid{ grid-template-columns:1fr 1fr; } }
+  .entry-card{ border:2px solid var(--line); border-radius:18px; padding:14px; background:var(--card); }
+  .entry-card.me{ border-color:var(--accent); background:var(--bg2); }
+  .entry-head{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
+  .entry-name{ font-size:calc(18px * var(--font-scale)); font-weight:900; }
+  .entry-imgwrap{ margin-top:10px; background:#fff; border:2px solid var(--line); border-radius:16px; padding:14px; text-align:center; cursor:zoom-in; }
+  .entry-imgwrap img{ width:min(100%,420px); height:auto; display:block; margin:0 auto; }
+  .entry-empty{ margin-top:10px; border:2px dashed var(--accent2); border-radius:16px; padding:34px 14px; text-align:center; color:var(--ink2); font-weight:800; line-height:1.7; background:var(--bg2); }
+  .entry-overlay{ position:fixed; inset:0; z-index:95; background:#fff; display:none; align-items:center; justify-content:center; padding:18px 18px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); cursor:zoom-out; }
+  .entry-overlay.on{ display:flex; }
+  .entry-overlay img{ max-width:min(94vw,760px); max-height:88vh; width:auto; height:auto; }
+  .entry-overlay .cap{ position:absolute; left:0; right:0; bottom:calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); text-align:center; font-weight:900; color:#333; }
   /* ---------- AI meal restaurant guide ---------- */
   .foodbox{ margin-top:10px; background:#fffafc; border:2px solid var(--line); border-radius:16px; padding:10px 12px 12px; }
   .foodbox-head{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between; }
@@ -196,6 +213,7 @@
     <button data-page="fx" type="button">💱 匯率</button>
     <button data-page="shop" type="button">🛍️ 購物清單</button>
     <button data-page="pack" type="button">🧳 行李清單</button>
+    <button data-page="entryqr" type="button">🛂 入境 QR code</button>
     <button data-page="share" type="button">🔗 分享及設定</button>
   </nav>
 
@@ -211,20 +229,17 @@
         <button class="btn primary" data-goto="itin" type="button">🗓️ 睇行程</button>
         <button class="btn" data-goto="pack" type="button">🧳 行李清單</button>
         <button class="btn" data-goto="money" type="button">💰 記帳</button>
-        <button class="btn" data-goto="share" type="button">📱 QR 分享</button>
+        <button class="btn" data-goto="entryqr" type="button">🛂 入境 QR code</button>
+        <button class="btn" data-goto="entryqr" type="button">🔑 同步密鑰</button>
       </div>
     </div>
 
     <div class="card">
-      <h2>📱 QR Code 分享行程</h2>
-      <div class="qrwrap">
-        <div class="qr-box" id="qrcodeHome" role="img" aria-label="分享行程 QR code"></div>
-        <div class="qrtrip">Trip ID：<code id="tripIdHome">gogogothere-kyushu-2026</code></div>
-        <p class="muted" style="margin:0;">用另一部電話掃呢個 QR code，就會讀到呢個 Trip ID；<br/>喺嗰部機開 Gogogothere，入返同一個 Trip ID，就會見到同一個行程同即時更新。</p>
-        <div class="row" style="justify-content:center;">
-          <button class="btn primary" type="button" data-qr-regen>🔄 重新產生 QR</button>
-          <button class="btn ghost" data-goto="share" type="button">🔗 去分享及設定</button>
-        </div>
+      <h2>🔑 同步密鑰（幾部電話同步）</h2>
+      <p class="muted" style="margin-top:0;">行程、記帳、清單同入境 QR code 全部用一條<b>同步密鑰</b>經雲端同步，唔再用公開 Trip ID。第一次用先產生一條密鑰並抄低，其他電話喺「入境 QR code」頁入返同一條，就會見到同一個行程同即時更新。<b>之前已加入嘅電話，每部都要入一次同一條密鑰</b>，本機原有資料會逐件合併，唔會唔見。未設定密鑰嗰陣，資料只會存喺呢部電話，唔會上雲端。</p>
+      <div class="row">
+        <button class="btn primary" data-goto="entryqr" type="button">🔑 去設定／輸入同步密鑰</button>
+        <button class="btn ghost" data-goto="share" type="button">🔗 去分享及設定</button>
       </div>
     </div>
 
@@ -263,7 +278,7 @@
   <section class="page" id="page-itin">
     <div class="card">
       <h2>🗓️ 行程表</h2>
-      <p class="muted" style="margin-top:0;">🆕 行程已按最新行程表成份更新：<b>18 號</b>改為食堂おわん早餐、博多站買嘢（Hands／Daiso／3Coins／Pokemon Centre／HMV）、15:00 福岡美術館、19:00 福岡城 TeamLab、20:30 大濠公園聖誕燈飾；<b>21 號</b>改為 LaLaport＋天神＋天神聖誕市集。<br/>🍽️ 早／午／晚餐如果原文寫住「Suggestion by AI／AI Suggest／TBC」，嗰餐下面會自動出現<b>附近人氣餐廳</b>，按食物分類（拉麵、もつ鍋、燒肉、壽司、黑豚等）俾你揀，撳分類或 Google Maps 連結就睇到詳情。</p>
+      <p class="muted" style="margin-top:0;">🆕 行程已按最新行程表成份更新：<b>18 號</b>改為食堂おわん早餐、博多站買嘢（Hands／Daiso／3Coins／Pokemon Centre／HMV）、15:00 福岡美術館、19:00 福岡城 TeamLab、20:30 大濠公園聖誕燈飾；<b>21 號</b>改為 LaLaport＋天神＋天神聖誕市集。<br/>🎫 <b>18 號門票備註已加好</b>：福岡美術館同福岡城 teamLab 嗰兩項下面有開館／入場時間、票價同官方購票連結，teamLab 預先買平 ¥200，記得提早買呀。<br/>🍽️ 早／午／晚餐如果原文寫住「Suggestion by AI／AI Suggest／TBC」，嗰餐下面會自動出現<b>附近人氣餐廳</b>，按食物分類（拉麵、もつ鍋、燒肉、壽司、黑豚等）俾你揀，撳分類或 Google Maps 連結就睇到詳情。</p>
       <div class="daychips" id="dayChips"></div>
       <div id="dayDetail" style="margin-top:12px;"></div>
       <div class="row" style="margin-top:12px;">
@@ -406,6 +421,23 @@
     </div>
   </section>
 
+  <!-- ============ ENTRY QR ============ -->
+  <section class="page" id="page-entryqr">
+    <div class="card">
+      <h2>🛂 入境 QR code</h2>
+      <p class="muted" style="margin-top:0;">每位同行者上載自己嘅入境 QR code（例如 Visit Japan Web 截圖），上載或者更新之後會<b>同步去雲端</b>，幾部電話入返同一條同步密鑰都睇到，入境嗰陣開呢頁俾職員掃就得。撳張圖可以放大顯示。</p>
+      <div class="firebase-note">🔒 入境 QR code 係個人資料：要先設定一條同步密鑰，入境 QR 同行程資料先會上載去雲端；其他電話入返同一條密鑰先睇到。密鑰唔好俾唔同行嘅人。圖片會自動縮細先同步，唔好上載太細或者矇嘅截圖。</div>
+      <div id="entryQrKeyBox" style="margin-top:12px;"></div>
+      <input type="file" id="entryQrFile" accept="image/*" style="display:none;" />
+      <div class="entry-grid" id="entryQrList"></div>
+      <div class="savebar">
+        <button class="btn primary" data-save type="button">💾 儲存並同步</button>
+        <button class="btn ghost" data-goto="share" type="button">🔗 分享及設定</button>
+      </div>
+      <p class="muted">☁️ 同步狀態睇頁頂：顯示「已連線・同步中」即係其他電話好快會收到更新；離線時會先存喺呢部電話，連返線再撳「儲存並同步」。入境 QR 只會同步去密鑰對應嘅雲端位置，唔會寫入行程嗰份資料。</p>
+    </div>
+  </section>
+
   <!-- ============ SHARE / SETTINGS ============ -->
   <section class="page" id="page-share">
     <div class="card">
@@ -436,18 +468,11 @@
     </div>
 
     <div class="card">
-      <h2>🔗 分享行程（QR Code）</h2>
-      <p class="muted">呢個旅行嘅 Trip ID 係：</p>
-      <p style="font-size:19px; font-weight:900;"><code id="tripIdText" style="font-size:17px;"></code>
-        <button class="btn small" id="copyTripBtn" type="button">📋 複製 Trip ID</button></p>
-      <div id="qrcode"></div>
-      <div class="row" style="justify-content:center; margin-top:10px;">
-        <button class="btn primary" type="button" data-qr-regen>🔄 重新產生 QR code</button>
+      <h2>🔑 分享行程（同步密鑰）</h2>
+      <p class="muted" style="margin-top:0;">同行者要加入同步，唔使用 Trip ID：將你嘅<b>同步密鑰</b>俾佢，佢喺自己電話嘅「入境 QR code」頁輸入同一條密鑰，就會開到同一個行程、記帳、清單同入境 QR code，一齊收到即時更新。密鑰等於入門密碼，唔好俾唔同行嘅人；懷疑外洩就喺入境 QR 頁更換密鑰，舊密鑰即時失效。</p>
+      <div class="row">
+        <button class="btn primary" data-goto="entryqr" type="button">🔑 設定／複製同步密鑰</button>
       </div>
-      <p class="muted" style="text-align:center;">QR code 入面載住呢個 Trip 嘅 ID。<br/>同行者掃一掃讀到 Trip ID，再喺 Gogogothere 入返同一個 Trip ID，就會開到同一個旅行，一齊睇到即時更新。</p>
-      <label class="f" for="joinTripInput">加入另一個 Trip（輸入 Trip ID）</label>
-      <div class="row"><input type="text" id="joinTripInput" style="flex:1; min-width:200px;" placeholder="例如 gogogothere-kyushu-2026" />
-      <button class="btn primary" id="joinTripBtn" type="button">🚀 加入</button></div>
     </div>
 
     <div class="card">
@@ -456,8 +481,8 @@
       <div class="firebase-note" style="background:#eafaf1; border-color:#9fd8bb; color:#1f4d38;">
         <b>✅ Firebase 已設定 — 即時同步已啟用</b><br/>
         專案：<b>gogogothere-18bcb</b> ・ Realtime Database（asia-southeast1）<br/>
-        Trip ID：<code>gogogothere-kyushu-2026</code> — 同行者用同一個 Trip ID／掃 QR code 加入，就會開到同一個行程。<br/>
-        有人改行程、記帳、購物清單或匯率，其他裝置會即時自動更新 🎉 同步已改用<b>逐件合併</b>：兩部裝置同時新加嘅項目會一齊保留，唔會再俾舊資料成份覆寫抹走；刪咗嘅項目同<b>同行者</b>都有刪除紀錄，唔會俾雲端舊資料帶返嚟。資料同時會喺呢部裝置嘅 localStorage 留備份，斷線都唔會唔見。
+        同步用<b>同步密鑰</b>（喺「入境 QR code」頁設定，唔寫入程式碼）：同行者入同一條密鑰就會開到同一個行程；未設定密鑰嗰陣資料只存本機，唔會上雲端。<br/>
+        有人改行程、記帳、購物清單、匯率或入境 QR code，其他裝置會即時自動更新 🎉 同步已改用<b>逐件合併</b>：兩部裝置同時新加嘅項目會一齊保留，唔會再俾舊資料成份覆寫抹走；刪咗嘅項目同<b>同行者</b>都有刪除紀錄，唔會俾雲端舊資料帶返嚟。資料同時會喺呢部裝置嘅 localStorage 留備份，斷線都唔會唔見。
       </div>
       <div class="savebar">
         <button class="btn primary" data-save type="button">💾 儲存並同步</button>
@@ -465,6 +490,7 @@
         <button class="btn ghost" data-csv type="button">⬇️ 下載 CSV 貼上試算表</button>
       </div>
       <h3>💾 備份／還原（JSON）</h3>
+      <p class="muted">⚠️ 備份檔會包含入境 QR code 圖片，唔好隨便傳俾唔同行嘅人。</p>
       <div class="row">
         <button class="btn" id="exportJsonBtn" type="button">⬇️ 匯出全部資料</button>
         <label class="btn ghost" for="importJsonFile" style="cursor:pointer;">⬆️ 匯入資料檔</label>
@@ -482,7 +508,8 @@
   <button data-page="fx" type="button"><span class="ic">💱</span>匯率</button>
   <button data-page="shop" type="button"><span class="ic">🛍️</span>購物</button>
   <button data-page="pack" type="button"><span class="ic">🧳</span>行李</button>
-  <button data-page="share" type="button"><span class="ic">⚙️</span>分享及設定</button>
+  <button data-page="entryqr" type="button"><span class="ic">🛂</span>入境QR</button>
+  <button data-page="share" type="button"><span class="ic">⚙️</span>設定</button>
 </nav>
 
 <!-- item editor modal -->
@@ -506,7 +533,7 @@
 <div class="modal" id="usersModal">
   <div class="sheet">
     <h3 style="margin-top:0;">👥 同行者資料</h3>
-    <p class="muted">記帳同購物清單都會用到呢啲名。<b>撳「🗑️ 刪除」會即刻刪除嗰位同行者並同步</b>，刪咗嘅名唔會再俾其他裝置／雲端帶返嚟。</p>
+    <p class="muted">記帳、購物清單同入境 QR code 都會用到呢啲名。<b>撳「🗑️ 刪除」會即刻刪除嗰位同行者並同步，佢嘅入境 QR code 都會一齊刪除</b>，刪咗嘅名唔會再俾其他裝置／雲端帶返嚟。</p>
     <div id="usersList"></div>
     <label class="f" for="usersText">新增／改名（每行一個名）</label>
     <textarea id="usersText" rows="5"></textarea>
@@ -516,6 +543,11 @@
       <button class="btn ghost" id="usersCancelBtn" type="button">取消</button>
     </div>
   </div>
+</div>
+
+<div class="entry-overlay" id="entryQrOverlay" role="dialog" aria-label="放大顯示入境 QR code">
+  <img id="entryQrOverlayImg" alt="入境 QR code 放大圖" />
+  <div class="cap" id="entryQrOverlayCap"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -533,7 +565,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 /* =====================================================================
 🔥 Firebase 設定 —— 已填入 Gogogothere 專案真實設定 (gogogothere-18bcb)
-Trip ID: gogogothere-kyushu-2026 ・ Realtime Database (asia-southeast1)
+同步路徑由用戶同步密鑰雜湊產生（唔寫入程式碼）・ Realtime Database (asia-southeast1)
 ===================================================================== */
 var firebaseConfig = {
   apiKey: "AIzaSyDLKv4VbybDzBw1S3x9KG0N-9qJH3B_zUg",
@@ -548,7 +580,6 @@ var firebaseConfig = {
 
 var LS_KEY = "gogogothere_data";
 var DATA_VERSION = 1;
-var DEFAULT_TRIP_ID = "gogogothere-kyushu-2026";
 var HOTEL = "HOTEL TORIFITO HAKATA GION";
 
 var DAYS = [
@@ -559,6 +590,21 @@ var DAYS = [
 { key:"2026-12-21", label:"12月21日", dow:"星期一", city:"福岡・LaLaport・天神", wx:"☁️ 多雲・最凍 11°C・體感 6°C／最低 7°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
 { key:"2026-12-22", label:"12月22日", dow:"星期二", city:"福岡 → 回港", wx:"☀️ 晴天 11°C", start:"🏨 酒店出發", end:"✈️ 福岡機場回港"}
 ];
+
+/* 18 號門票備註（2026-12-12 按官方資料加入）：福岡美術館＋福岡城 teamLab。
+   價錢／時間出發前以官方頁面最新公佈為準。 */
+var TICKET_NOTES = {
+"itin2_1218_04": {
+note:"開館 9:30–17:30，最後入場 17:00，15:00 到時間啱啱好。常設／收藏展成人 ¥200（高中・大學生 ¥150，中學生或以下免費）；特別展要另外買飛、價錢按展覽而定。可以預先喺官方網上買，亦可以去到現場買。",
+url:"https://www.e-tix.jp/fukuoka-art-museum/en/",
+label:"🎫 官方網上購票（福岡美術館）"
+},
+"itin2_1218_06": {
+note:"12 月開 18:15–22:00，最後入場 21:30，19:00 入場啱。18 號係星期五（平日），唔使預約時段；成人預先網上買 ¥2,300（中高生 ¥1,300、小學生 ¥700、未就學兒童免費），現場買成人 ¥2,500 而且只收信用卡，預售賣晒就冇現場飛 — 建議預先買，平 ¥200 一個人又穩陣。12 月 9 號起新加石垣花動物作品《石垣に住まう花と共に生きる動物たち》，嗰晚會睇到。",
+url:"https://www.teamlab.art/e/fukuoka-castle/",
+label:"🎫 官方門票／購票（teamLab 福岡城）"
+}
+};
 
 function seedDays(){
 /* 行程版本 2：按 2026-12-11 附件《202602生日九洲之旅》成份更新。
@@ -576,9 +622,9 @@ return {
 {id:"itin2_1218_01", updatedAt:0, time:"早餐", emoji:"🍚", title:"早餐：食堂 おわん", place:"食堂おわん 博多", note:"日式定食早餐，食完去博多站買嘢。", transport:"酒店步行前往博多站一帶。"},
 {id:"itin2_1218_02", updatedAt:0, time:"10:00", emoji:"🛍️", title:"Hands、Daiso、3Coins、Pokemon Centre、HMV", place:"Hands Hakata AMU Plaza", note:"博多站 AMU Plaza／KITTE 博多一帶一次過行晒：Hands、Daiso、3Coins、Pokemon Centre（AMU Plaza 8 樓）同 HMV。", transport:"祇園站坐地下鐵空港線一站到博多站，博多口出口上 AMU Plaza；KITTE 博多喺博多站旁邊，步行即達。"},
 {id:"itin2_1218_03", updatedAt:0, time:"午餐", emoji:"🍜", title:"午餐：TBC", place:"", note:"TBC（未定）— 博多站附近人氣餐廳，按下面食物分類慢慢揀，食完去福岡美術館。", ai:true, transport:"博多站步行範圍；食完由博多站坐地鐵去大濠公園站。"},
-{id:"itin2_1218_04", updatedAt:0, time:"15:00", emoji:"🎨", title:"福岡美術館", place:"Fukuoka Art Museum Ohori Park", note:"大濠公園入面嘅美術館，睇展覽之餘可以順便行公園。", transport:"博多站坐地下鐵空港線（往姪浜方向）到「大濠公園站」，由 3 號或 6 號出口出，經大濠公園步行約 10 分鐘到美術館。"},
+{id:"itin2_1218_04", updatedAt:0, time:"15:00", emoji:"🎨", title:"福岡美術館", place:"Fukuoka Art Museum Ohori Park", note:"大濠公園入面嘅美術館，睇展覽之餘可以順便行公園。", ticketNote:TICKET_NOTES["itin2_1218_04"].note, ticketUrl:TICKET_NOTES["itin2_1218_04"].url, ticketLabel:TICKET_NOTES["itin2_1218_04"].label, transport:"博多站坐地下鐵空港線（往姪浜方向）到「大濠公園站」，由 3 號或 6 號出口出，經大濠公園步行約 10 分鐘到美術館。"},
 {id:"itin2_1218_05", updatedAt:0, time:"晚餐", emoji:"🍽️", title:"晚餐：TBC", place:"", note:"TBC（未定）— 大濠公園／赤坂／天神一帶人氣餐廳，按下面食物分類慢慢揀，食完去福岡城睇 TeamLab。", ai:true, transport:"美術館一帶步行去赤坂／天神方向餐廳；或者大濠公園站坐地鐵一站到赤坂站、兩站到天神站。"},
-{id:"itin2_1218_06", updatedAt:0, time:"19:00", emoji:"✨", title:"福岡城 TeamLab", place:"福岡城跡 teamLab 福岡", note:"福岡城跡夜晚活動，出發前記得查活動日期、入場時間同門票安排。", transport:"由大濠公園經公園步道步行去福岡城跡約 10–15 分鐘；如由天神出發，坐地鐵到大濠公園站再步行前往。"},
+{id:"itin2_1218_06", updatedAt:0, time:"19:00", emoji:"✨", title:"福岡城 TeamLab", place:"福岡城跡 teamLab 福岡", note:"福岡城跡夜晚活動，夜晚嘅福岡城石垣光影展。", ticketNote:TICKET_NOTES["itin2_1218_06"].note, ticketUrl:TICKET_NOTES["itin2_1218_06"].url, ticketLabel:TICKET_NOTES["itin2_1218_06"].label, transport:"由大濠公園經公園步道步行去福岡城跡約 10–15 分鐘；如由天神出發，坐地鐵到大濠公園站再步行前往。"},
 {id:"itin2_1218_07", updatedAt:0, time:"20:30", emoji:"🎄", title:"大濠公園－聖誕燈飾", place:"Ohori Park Fukuoka Christmas Illumination", note:"夜晚睇大濠公園聖誕燈飾，湖邊散步影相。", transport:"福岡城跡步行落返大濠公園；回酒店由大濠公園站坐地下鐵空港線（往福岡機場方向）到祇園站，5 號出口步行約 3 分鐘。"}
 ],
 "2026-12-19":[
@@ -654,7 +700,7 @@ var PACK_CATS = [
 function defaultState(){
 return {
 version: DATA_VERSION,
-tripId: DEFAULT_TRIP_ID,
+tripId: "",
 tripTitle: "202602 生日九州之旅 🎂",
 travelers: ["Li", "同行者"],
 currentUser: "Li",
@@ -669,6 +715,8 @@ expenses: [],
 shopping: [],
 packing: seedPacking(),
 settledHistory: [],
+entryQrs: {},
+entryQrDeleted: {},
 tombstones: [],
 deletedTravelers: [],
 travelerAddedAt: {},
@@ -677,7 +725,7 @@ lastEdited: null
 }
 
 var state = defaultState();
-var fbDb = null, fbRef = null, fbReady = false, applyingRemote = false, explicitJoinTrip = false;
+var fbDb = null, fbRef = null, fbReady = false, applyingRemote = false;
 var expParticipantsSel = [];
 
 /* ---------- helpers ---------- */
@@ -880,6 +928,14 @@ if(!st.tombstones) st.tombstones=[];
 if(!st.deletedTravelers) st.deletedTravelers=[];
 st.deletedTravelers = st.deletedTravelers.map(function(x){ return (typeof x==="string")? {name:x, ts:0}: x;}).filter(function(x){ return x && x.name;});
 if(!st.travelerAddedAt || typeof st.travelerAddedAt!=="object") st.travelerAddedAt={};
+if(!st.entryQrs || typeof st.entryQrs!=="object" || Array.isArray(st.entryQrs)) st.entryQrs={};
+if(!st.entryQrDeleted || typeof st.entryQrDeleted!=="object" || Array.isArray(st.entryQrDeleted)) st.entryQrDeleted={};
+for(var eqOwner in st.entryQrs){ var eq = st.entryQrs[eqOwner];
+if(!eq || typeof eq!=="object"){ delete st.entryQrs[eqOwner]; continue;}
+if(typeof eq.image!=="string" || (eq.image && eq.image.indexOf("data:image/")!==0)) eq.image="";
+if(typeof eq.note!=="string") eq.note="";
+if(typeof eq.updatedAt!=="number") eq.updatedAt=0;
+}
 if(st.days){ for(var dk in st.days){ (st.days[dk]||[]).forEach(function(it, idx){
 if(!it.id) it.id = "d_" + dk + "_" + hashStr((it.time||"")+"|"+(it.title||"")) + "_" + idx;
 if(!it.updatedAt) it.updatedAt = 0;
@@ -894,7 +950,6 @@ if(!it.updatedAt) it.updatedAt = 0;
 var ITIN_VERSION = 2;
 function applyItineraryUpdate(st){
 if(!st) return false;
-if(st.tripId && st.tripId!==DEFAULT_TRIP_ID) return false;
 if((st.itinVersion||1) >= ITIN_VERSION) return false;
 ensureItemIds(st);
 var fresh = seedDays(), freshIds = {};
@@ -907,6 +962,23 @@ st.itinVersion = ITIN_VERSION;
 ensureItemIds(st);
 return true;
 }
+/* 18 號門票備註補入：舊裝置／雲端舊資料嗰兩項未有 ticketNote 時補返，
+   唔郁用戶自己改過嘅備註；補入時更新 updatedAt，等逐件合併同步會以新版為準。
+   項目俾用戶刪咗就唔會翻生（只補仲存在嘅項目）。只套用喺呢個九州 Trip。 */
+function applyTicketNotes(st){
+if(!st || !st.days) return false;
+var changed = false;
+(st.days["2026-12-18"]||[]).forEach(function(it){
+var t = it && TICKET_NOTES[String(it.id)];
+if(!t) return;
+if(it.ticketNote!==t.note || it.ticketUrl!==t.url || it.ticketLabel!==t.label){
+it.ticketNote = t.note; it.ticketUrl = t.url; it.ticketLabel = t.label;
+it.updatedAt = Math.max(Date.now(), (it.updatedAt||0)+1);
+changed = true;
+}
+});
+return changed;
+}
 function editedTs(st){ if(!st||!st.lastEdited) return 0; if(st.lastEdited.ts) return st.lastEdited.ts; var t=Date.parse(String(st.lastEdited.time||"").replace(" ","T")); return isNaN(t)?0:t;}
 function mergeArrayById(localArr, remoteArr, tomb){
 var map = {}, order = [];
@@ -917,13 +989,35 @@ var ex = map[k]; if(!ex){ map[k]=it; order.push(k);} else if((it.updatedAt||0) >
 add(remoteArr); add(localArr);
 return order.map(function(k){ return map[k];});
 }
+/* 入境 QR 合併：逐位同行者以 updatedAt 較新為準，刪除紀錄防止舊圖翻生 */
+function mergeEntryQrData(localQrs, localDeleted, remoteQrs, remoteDeleted){
+var deleted = {};
+[localDeleted||{}, remoteDeleted||{}].forEach(function(m){ for(var nm in m){ if(typeof m[nm]==="number" && (deleted[nm]===undefined || m[nm]>deleted[nm])) deleted[nm]=m[nm];}});
+var owners = {}, qrs = {};
+for(var lo in (localQrs||{})) owners[lo]=1;
+for(var ro in (remoteQrs||{})) owners[ro]=1;
+for(var owner in owners){
+var lq = (localQrs||{})[owner], rq = (remoteQrs||{})[owner];
+var win = !rq? lq: (!lq? rq: ((lq.updatedAt||0) >= (rq.updatedAt||0)? lq: rq));
+if(win && (deleted[owner]===undefined || (win.updatedAt||0) > deleted[owner])) qrs[owner] = win;
+}
+return {entryQrs:qrs, entryQrDeleted:deleted};
+}
+/* 入境 QR 唔可以寫入行程 Trip ID 嗰個雲端節點（Trip ID 可預測）：
+   主同步寫入前剝走，入境 QR 只經同步密鑰對應嘅獨立位置同步。 */
+function stripEntryQrs(obj){
+if(!obj) return obj;
+var clone = JSON.parse(JSON.stringify(obj));
+delete clone.entryQrs; delete clone.entryQrDeleted;
+return clone;
+}
 function mergeStates(local, remote){
 ensureItemIds(local); ensureItemIds(remote);
 var tomb = {}; ((local.tombstones||[]).concat(remote.tombstones||[])).forEach(function(id){ tomb[String(id)]=true;});
 var newer = editedTs(remote) > editedTs(local)? remote: local;
 var out = {};
 out.version = DATA_VERSION;
-out.tripId = local.tripId || remote.tripId;
+out.tripId = "";
 out.tripTitle = newer.tripTitle || local.tripTitle || remote.tripTitle;
 out.rate = (newer.rate!==undefined)? newer.rate: local.rate;
 out.theme = newer.theme || local.theme;
@@ -965,6 +1059,11 @@ out.shopping = mergeArrayById(local.shopping||[], remote.shopping||[], tomb);
 out.packing = mergeArrayById(local.packing||[], remote.packing||[], tomb);
 /* 行李清單係預設清單：如果兩邊都未有（舊版資料升級），補返天氣清單 */
 if(!out.packing.length) out.packing = seedPacking();
+/* 入境 QR：本機保留；雲端行程節點唔再載有入境 QR（stripEntryQrs），
+   所以合併時 remote 通常係空，唔會抹走本機圖。真正跨裝置同步經密鑰位置處理。 */
+var eqMerged = mergeEntryQrData(local.entryQrs, local.entryQrDeleted, remote.entryQrs, remote.entryQrDeleted);
+out.entryQrs = eqMerged.entryQrs;
+out.entryQrDeleted = eqMerged.entryQrDeleted;
 /* 結清紀錄：以 項目+時間+處理人 去重聯集，按時間排序 */
 var histMap = {}, hist = [];
 (local.settledHistory||[]).concat(remote.settledHistory||[]).forEach(function(x){ var k=(x.name||"")+"|"+(x.time||"")+"|"+(x.by||""); if(!histMap[k]){ histMap[k]=1; hist.push(x);}});
@@ -972,6 +1071,7 @@ hist.sort(function(a,b){ return String(a.time||"") < String(b.time||"")? -1: 1;}
 out.settledHistory = hist;
 out.tombstones = Object.keys(tomb);
 out.lastEdited = newer.lastEdited || local.lastEdited || remote.lastEdited || null;
+applyTicketNotes(out); /* 雲端／舊裝置未有門票備註時，合併後補返並推返上雲端 */
 return out;
 }
 function pushMerged(){
@@ -989,7 +1089,7 @@ renderAll();
 showPage(keepPage, true);
 applyingRemote = false;
 }
-return fbRef.set(toWrite);
+return fbRef.set(stripEntryQrs(toWrite)); /* 入境 QR 唔寫入 Trip ID 節點，只經密鑰位置同步 */
 }).then(function(){ setSync("ok");}).catch(function(){ setSync("err");});
 }
 function save(showMsg){
@@ -1011,8 +1111,11 @@ if(!data || typeof data!=="object") return false;
 var base = defaultState();
 for(var k in base){ if(data[k]===undefined) data[k]=base[k];}
 state = data;
+state.tripId = "";
 ensureItemIds(state);
-if(applyItineraryUpdate(state)){ saveLocal(false); toast("🗓️ 行程已按最新行程表更新（18 號大濠公園、21 號 LaLaport＋天神）");}
+var itinUpdated = applyItineraryUpdate(state);
+var ticketUpdated = applyTicketNotes(state);
+if(itinUpdated || ticketUpdated){ saveLocal(false); toast(ticketUpdated && !itinUpdated? "🎫 18 號門票備註已加入行程（福岡美術館＋teamLab）": "🗓️ 行程已按最新行程表更新（18 號大濠公園、21 號 LaLaport＋天神）");}
 return true;
 }catch(e){ return false;}
 }
@@ -1020,8 +1123,9 @@ return true;
 /* ---------- sync status ---------- */
 function setSync(mode, extra){
 var el = $("syncStatus"), det = $("syncDetail");
-if(mode==="ok"){ el.className="pill sync-ok"; el.textContent="☁️ 已連線・同步中"; if(det) det.textContent="已連線 Firebase Realtime Database（專案 gogogothere-18bcb）・ Trip ID："+state.tripId+" — 同 Trip ID 嘅裝置會即時同步 ✅ 資料同時備份喺本機。";}
-else if(mode==="syncing"){ el.className="pill sync-ok"; el.textContent="☁️ 同步中…"; if(det) det.textContent="正在連線 Firebase Realtime Database（gogogothere-18bcb）・ Trip ID："+state.tripId+" …";}
+if(mode==="ok"){ el.className="pill sync-ok"; el.textContent="☁️ 已連線・同步中"; if(det) det.textContent="已連線 Firebase Realtime Database（專案 gogogothere-18bcb）・ 用同步密鑰同步 — 入同一條密鑰嘅裝置會即時同步 ✅ 資料同時備份喺本機。";}
+else if(mode==="syncing"){ el.className="pill sync-ok"; el.textContent="☁️ 同步中…"; if(det) det.textContent="正在連線 Firebase Realtime Database（gogogothere-18bcb）…";}
+else if(mode==="nokey"){ el.className="pill sync-off"; el.textContent="🔑 未設定同步密鑰（只存本機）"; if(det) det.textContent="未設定同步密鑰：資料只存喺呢部電話，唔會上雲端。去「入境 QR code」頁產生／輸入密鑰先會開始同步。";}
 else if(mode==="err"){ el.className="pill sync-off"; el.textContent="⚠️ 同步失敗（已存本機）"; if(det) det.textContent="Firebase 同步暫時失敗，但資料已存喺本機 localStorage，連線恢復後會再同步。";}
 else { el.className="pill sync-off"; el.textContent="☁️ 離線模式（localStorage）"; if(det) det.textContent="未連接 Firebase，而家用緊呢部裝置嘅 localStorage 儲存。";}
 }
@@ -1029,25 +1133,31 @@ else { el.className="pill sync-off"; el.textContent="☁️ 離線模式（local
 /* ---------- Firebase ---------- */
 function initFirebase(){
 var cfgOk = firebaseConfig && firebaseConfig.apiKey && firebaseConfig.databaseURL;
-if(!cfgOk || typeof firebase==="undefined"){ setSync("off"); return;}
-setSync("syncing");
+if(!cfgOk || typeof firebase==="undefined"){ setSync(entryQrKey? "off": "nokey"); return;}
 try{
 if(!firebase.apps || !firebase.apps.length) firebase.initializeApp(firebaseConfig);
 fbDb = firebase.database();
-/* 監聽連線狀態，頂部即時顯示已連線／同步中 */
 try{
 fbDb.ref(".info/connected").on("value", function(snap){
 if(snap.val()===true){ if(fbReady) setSync("ok"); }
 });
 }catch(e){}
 attachTripListener();
+attachEntryQrListener();
 }catch(e){ setSync("err");}
 }
+/* 行程同步路徑 = 同步密鑰雜湊，密鑰唔寫入程式碼；未設定密鑰就唔連雲端、只存本機。
+   第一部電話設定密鑰後會將本機行程上載；其他電話入同一條密鑰會逐件合併，唔會抹走各自嘅修改。 */
 function attachTripListener(){
-if(!fbDb) return;
-if(fbRef) fbRef.off();
+if(fbRef){ fbRef.off(); fbRef = null;}
+fbReady = false;
+if(!entryQrKey){ setSync("nokey"); return;}
+if(!fbDb){ setSync("off"); return;}
 setSync("syncing");
-fbRef = fbDb.ref("trips/"+state.tripId);
+var keyAtAttach = entryQrKey;
+syncKeyHash("gogogothere-trip:", keyAtAttach).then(function(hash){
+if(!fbDb || entryQrKey!==keyAtAttach) return;
+fbRef = fbDb.ref("trips/"+hash);
 fbRef.on("value", function(snap){
 var data = snap.val();
 if(!data){
@@ -1056,23 +1166,6 @@ if(!applyingRemote){ clearTimeout(pushTimer); pushTimer = setTimeout(pushMerged,
 return;
 }
 ensureItemIds(data);
-if(explicitJoinTrip){
-explicitJoinTrip = false;
-applyingRemote = true;
-var keepPageJ = currentPage, keepUser = state.currentUser, keepDay = state.selectedDay;
-state = data;
-state.currentUser = keepUser; state.selectedDay = keepDay;
-ensureItemIds(state);
-var joinedUpdated = applyItineraryUpdate(state);
-saveLocal(false);
-renderAll();
-showPage(keepPageJ, true);
-applyingRemote = false;
-fbReady = true; setSync("ok");
-toast("🚀 已加入 Trip：" + state.tripId);
-if(joinedUpdated){ clearTimeout(pushTimer); pushTimer = setTimeout(pushMerged, 400);}
-return;
-}
 var merged = mergeStates(state, data);
 if(JSON.stringify(merged)!==JSON.stringify(state)){
 applyingRemote = true;
@@ -1084,13 +1177,13 @@ showPage(keepPage, true);
 applyingRemote = false;
 toast("☁️ 已收到其他裝置嘅更新（已合併，唔會抹走你嘅新項目）");
 }
-/* 如果合併結果仲有遠端未有嘅本機新項目，推返上去等對方都收到 */
-if(JSON.stringify(merged)!==JSON.stringify(data) &&!applyingRemote){
+if(JSON.stringify(stripEntryQrs(merged))!==JSON.stringify(data) &&!applyingRemote){
 clearTimeout(pushTimer); pushTimer = setTimeout(pushMerged, 400);
 }
 fbReady = true; setSync("ok");
 }, function(){ setSync("err");});
 fbReady = true;
+}).catch(function(){ setSync("err");});
 }
 
 /* ---------- navigation ---------- */
@@ -1110,7 +1203,7 @@ document.addEventListener("click", function(e){
 var b = e.target.closest("[data-page]"); if(b){ showPage(b.getAttribute("data-page")); return;}
 var g = e.target.closest("[data-goto]"); if(g){ showPage(g.getAttribute("data-goto")); return;}
 if(e.target.closest("[data-qr-regen]")){ makeQR(); toast("🔄 QR code 已重新產生"); return;}
-if(e.target.closest("[data-save]")){ save(true); return;}
+if(e.target.closest("[data-save]")){ save(true); if(currentPage==="entryqr") pushEntryQrs(); return;}
 if(e.target.closest("[data-csv]")){ downloadCSV(); return;}
 var q = e.target.closest("[data-quick]"); if(q){ $("jpyInput").value = q.getAttribute("data-quick"); convertFX("jpy");}
 });
@@ -1156,6 +1249,9 @@ html += '<div class="item"><div class="emoji">'+esc(it.emoji||"📍")+'</div><di
 + '<div class="time">'+esc(it.time||"")+'</div>'
 + '<div class="ttl">'+esc(it.title)+(it.ai?'<span class="tag ai">AI 建議</span>':"")+'</div>'
 + (it.note?'<div class="note">'+esc(it.note)+'</div>':"")
++ (it.ticketNote?'<div class="ticketbox"><b>🎫 門票備註</b><br/>'+esc(it.ticketNote)
+  + (/^https?:\/\//.test(it.ticketUrl||"")? '<br/><a class="maplink" target="_blank" rel="noopener" href="'+esc(it.ticketUrl)+'">'+esc(it.ticketLabel||"🎫 官方購票連結")+'</a>':"")
+  + '</div>':"")
 + (isAiMealItem(it)? foodGuideHTML(d.key, it, idx):"")
 + (it.place?'<a class="maplink" target="_blank" rel="noopener" href="'+mapUrl(it.place)+'">🗺️ Google Maps 導航</a> ':"")
 + '<div class="row" style="margin-top:5px;"><button class="iconbtn" type="button" data-edit-item="'+idx+'">✏️ 編輯</button>'
@@ -1215,7 +1311,8 @@ $("itemCancelBtn").addEventListener("click", function(){ $("itemModal").classLis
 $("itemSaveBtn").addEventListener("click", function(){
 var prevIt = editingIdx>=0? state.days[state.selectedDay][editingIdx]: null;
 var it = { id: prevIt && prevIt.id? prevIt.id: genId("d_"), updatedAt: Date.now(), time:$("fTime").value.trim(), title:$("fTitle").value.trim()||"未命名行程", emoji:$("fEmoji").value.trim()||"📍",
-note:$("fNote").value.trim(), place:$("fPlace").value.trim(), transport:$("fTransport").value.trim(), ai: !!(prevIt && prevIt.ai)};
+note:$("fNote").value.trim(), place:$("fPlace").value.trim(), transport:$("fTransport").value.trim(), ai: !!(prevIt && prevIt.ai),
+ticketNote: prevIt && prevIt.ticketNote? prevIt.ticketNote: "", ticketUrl: prevIt && prevIt.ticketUrl? prevIt.ticketUrl: "", ticketLabel: prevIt && prevIt.ticketLabel? prevIt.ticketLabel: ""};
 if(/ai\s*suggest|由\s*ai|ai\s*建議|AI 建議/i.test(it.title+" "+it.note+" "+it.time)) it.ai = true;
 if(!state.days[state.selectedDay]) state.days[state.selectedDay]=[];
 if(editingIdx>=0) state.days[state.selectedDay][editingIdx]=it; else state.days[state.selectedDay].push(it);
@@ -1238,6 +1335,7 @@ var ts = Date.now();
 state.deletedTravelers = state.deletedTravelers.filter(function(x){ return x.name!==name;});
 state.deletedTravelers.push({name:name, ts:ts});
 delete state.travelerAddedAt[name];
+state.entryQrDeleted[name] = ts; delete state.entryQrs[name]; /* 刪同行者同時刪佢嘅入境 QR，唔留個人資料 */
 state.travelers = state.travelers.filter(function(n){ return n!==name;});
 if(state.currentUser===name) state.currentUser = state.travelers[0]||"";
 expParticipantsSel = expParticipantsSel.filter(function(n){ return n!==name;});
@@ -1248,8 +1346,8 @@ var name = b.getAttribute("data-del-user");
 if(state.travelers.length<=1){ toast("⚠️ 至少要留返一位同行者"); return;}
 deleteTraveler(name);
 $("usersText").value = state.travelers.join("\n");
-renderUsersList(); renderUsers(); renderExpenses(); renderShopping();
-save(false);
+renderUsersList(); renderUsers(); renderExpenses(); renderShopping(); renderEntryQrs();
+save(false); pushEntryQrs();
 toast("🗑️ 已刪除同行者「"+name+"」，唔會再俾同步帶返嚟");
 });
 $("editUsersBtn").addEventListener("click", function(){ $("usersText").value = state.travelers.join("\n"); renderUsersList(); $("usersModal").classList.add("on");});
@@ -1265,15 +1363,286 @@ state.travelers.forEach(function(old){ if(names.indexOf(old)<0){
 state.deletedTravelers = state.deletedTravelers.filter(function(x){ return x.name!==old;});
 state.deletedTravelers.push({name:old, ts:ts});
 delete state.travelerAddedAt[old];
+state.entryQrDeleted[old] = ts; delete state.entryQrs[old];
 }});
 /* 新加／重新加入嘅名：記低加入時間，要新過刪除紀錄先算重新加入 */
 names.forEach(function(n){ if(state.travelers.indexOf(n)<0) state.travelerAddedAt[n]=ts;});
 state.travelers = names; if(names.indexOf(state.currentUser)<0) state.currentUser = names[0];
 expParticipantsSel = expParticipantsSel.filter(function(n){ return names.indexOf(n)>=0;});
 }
-$("usersModal").classList.remove("on"); renderUsers(); renderExpenses(); renderShopping(); save(true);
+$("usersModal").classList.remove("on"); renderUsers(); renderExpenses(); renderShopping(); renderEntryQrs(); save(true); pushEntryQrs();
 });
-$("currentUserSel").addEventListener("change", function(){ state.currentUser = this.value; save(true); toast("👤 而家以 "+state.currentUser+" 身份編輯");});
+$("currentUserSel").addEventListener("change", function(){ state.currentUser = this.value; renderEntryQrs(); save(true); toast("👤 而家以 "+state.currentUser+" 身份編輯");});
+
+/* ---------- 入境 QR code ---------- */
+var pendingEntryQrOwner = "";
+/* 同步密鑰：只存喺呢部裝置（localStorage 獨立 key），唔寫入程式碼、唔跟行程資料同步。
+   雲端位置用密鑰嘅 SHA-256 雜湊，知道 Trip ID 嘅人估唔到、入唔到。 */
+var ENTRY_QR_KEY_LS = "gogogothere_entryqr_key";
+var entryQrKey = "";
+try{ entryQrKey = localStorage.getItem(ENTRY_QR_KEY_LS) || "";}catch(e){}
+var entryQrRef = null, entryQrPushTimer = null, entryQrKeyRevealed = false;
+function normalizeEntryQrKey(k){ return String(k||"").toUpperCase().replace(/[^A-Z0-9]/g,"");}
+function formatEntryQrKey(k){ return normalizeEntryQrKey(k).replace(/(.{4})/g,"$1-").replace(/-$/,"");}
+function genEntryQrKey(){
+var alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; /* 避開易混淆字元 */
+var bytes = new Uint8Array(20); /* 160-bit */
+crypto.getRandomValues(bytes);
+var out = "";
+for(var i=0;i<bytes.length;i++) out += alphabet[bytes[i] % alphabet.length];
+return out;
+}
+function syncKeyHash(prefix, key){
+if(!window.crypto || !crypto.subtle) return Promise.reject(new Error("no subtle crypto"));
+var data = new TextEncoder().encode(prefix+normalizeEntryQrKey(key));
+return crypto.subtle.digest("SHA-256", data).then(function(buf){
+return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0"+b.toString(16)).slice(-2);}).join("");
+});
+}
+function renderEntryQrKeyBox(){
+var box = $("entryQrKeyBox"); if(!box) return;
+if(entryQrKey){
+var shown = entryQrKeyRevealed? formatEntryQrKey(entryQrKey): "••••-••••-••••-••••-"+normalizeEntryQrKey(entryQrKey).slice(-4);
+box.innerHTML = '<div class="firebase-note" style="background:#eafaf1; border-color:#9fd8bb; color:#1f4d38;">'
++ '<b>✅ 同步密鑰已設定</b> — 行程、記帳、清單同入境 QR 會同步去雲端，其他電話喺呢頁入返同一條密鑰就睇到。<br/>'
++ '密鑰：<code id="entryQrKeyShown">'+esc(shown)+'</code> '
++ '<button class="btn small ghost" type="button" data-entry-key-reveal>'+(entryQrKeyRevealed?"🙈 隱藏":"👁️ 顯示")+'</button> '
++ '<button class="btn small ghost" type="button" data-entry-key-copy>📋 複製密鑰</button><br/>'
++ '<span class="muted">請將密鑰抄低／存喺密碼管理器；唔見咗就冇辦法俾新電話加入（已加入嘅電話不受影響）。</span>'
++ '<div class="row" style="margin-top:8px;"><button class="btn small ghost" type="button" data-entry-key-rotate>🔄 更換密鑰（舊密鑰即時失效）</button>'
++ '<button class="btn small ghost" type="button" data-entry-key-remove>🗑️ 移除呢部電話嘅密鑰</button></div></div>';
+} else {
+box.innerHTML = '<div class="firebase-note">'
++ '<b>🔑 未設定同步密鑰</b> — 設定咗先可以上載入境 QR 同同步行程資料；未設定嗰陣資料只存呢部電話。<br/>'
++ '第一次用：撳「產生新密鑰」，抄低佢，再喺其他電話入返同一條。<br/>'
++ '<div class="row" style="margin-top:8px;"><button class="btn primary" type="button" data-entry-key-gen>🔑 產生新密鑰</button></div>'
++ '<label class="f" for="entryQrKeyInput">已有密鑰？喺度輸入加入</label>'
++ '<div class="row"><input type="text" id="entryQrKeyInput" style="flex:1; min-width:200px;" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" autocomplete="off" />'
++ '<button class="btn primary" type="button" data-entry-key-join>🚀 用呢條密鑰加入</button></div></div>';
+}
+}
+function setEntryQrKey(key, msg){
+entryQrKey = normalizeEntryQrKey(key);
+entryQrKeyRevealed = false;
+try{ if(entryQrKey) localStorage.setItem(ENTRY_QR_KEY_LS, entryQrKey); else localStorage.removeItem(ENTRY_QR_KEY_LS);}catch(e){}
+renderEntryQrKeyBox();
+attachTripListener();
+attachEntryQrListener();
+if(msg) toast(msg);
+}
+function attachEntryQrListener(){
+if(entryQrRef){ entryQrRef.off(); entryQrRef = null;}
+if(!entryQrKey || !fbDb) return;
+syncKeyHash("gogogothere-entryqr:", entryQrKey).then(function(hash){
+if(!fbDb) return;
+entryQrRef = fbDb.ref("entryqr/"+hash);
+entryQrRef.on("value", function(snap){
+var data = snap.val() || {};
+var merged = mergeEntryQrData(state.entryQrs, state.entryQrDeleted, data.entryQrs, data.entryQrDeleted);
+var localChanged = JSON.stringify(merged.entryQrs)!==JSON.stringify(state.entryQrs||{})
+|| JSON.stringify(merged.entryQrDeleted)!==JSON.stringify(state.entryQrDeleted||{});
+if(localChanged){
+state.entryQrs = merged.entryQrs; state.entryQrDeleted = merged.entryQrDeleted;
+ensureItemIds(state); saveLocal(false); renderEntryQrs();
+}
+var remoteChanged = JSON.stringify(merged.entryQrs)!==JSON.stringify(data.entryQrs||{})
+|| JSON.stringify(merged.entryQrDeleted)!==JSON.stringify(data.entryQrDeleted||{});
+if(remoteChanged) pushEntryQrs();
+}, function(){ toast("⚠️ 入境 QR 同步失敗，圖片已存喺呢部電話");});
+}).catch(function(){ toast("⚠️ 呢個瀏覽器唔支援安全同步密鑰");});
+}
+function pushEntryQrs(){
+if(!entryQrKey || !fbDb) return;
+clearTimeout(entryQrPushTimer);
+entryQrPushTimer = setTimeout(function(){
+if(!entryQrRef){ attachEntryQrListener(); return;}
+entryQrRef.once("value").then(function(snap){
+var data = snap.val() || {};
+var merged = mergeEntryQrData(state.entryQrs, state.entryQrDeleted, data.entryQrs, data.entryQrDeleted);
+state.entryQrs = merged.entryQrs; state.entryQrDeleted = merged.entryQrDeleted;
+ensureItemIds(state); saveLocal(false); renderEntryQrs();
+return entryQrRef.set({entryQrs:merged.entryQrs, entryQrDeleted:merged.entryQrDeleted, updatedAt:Date.now()});
+}).catch(function(){ toast("⚠️ 入境 QR 同步失敗，圖片已存喺呢部電話，連線後再撳儲存並同步");});
+}, 350);
+}
+function entryQrOwners(){
+ensureItemIds(state);
+var owners = (state.travelers||[]).slice();
+Object.keys(state.entryQrs||{}).forEach(function(n){ if(owners.indexOf(n)<0) owners.push(n);});
+if(!owners.length) owners = [state.currentUser || "我"];
+return owners;
+}
+function fmtTs(ts){ if(!ts) return ""; var d=new Date(ts); function p(n){return (n<10?"0":"")+n;} return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());}
+function renderEntryQrs(){
+var box = $("entryQrList"); if(!box) return;
+ensureItemIds(state);
+box.innerHTML = entryQrOwners().map(function(owner){
+var rec = state.entryQrs[owner] || null;
+var hasImg = !!(rec && rec.image);
+var isMe = owner===state.currentUser;
+return '<div class="entry-card'+(isMe?" me":"")+'" data-entry-card="'+esc(owner)+'">'
++ '<div class="entry-head"><span class="entry-name">🛂 '+esc(owner)+(isMe?'<span class="tag">我</span>':"")+'</span>'
++ '<span class="tag">'+(hasImg?"✔ 已上載":"未上載")+'</span></div>'
++ (hasImg
+  ? '<div class="entry-imgwrap" data-entry-zoom="'+esc(owner)+'" role="button" aria-label="放大顯示 '+esc(owner)+' 嘅入境 QR code"><img src="'+esc(rec.image)+'" alt="'+esc(owner)+' 嘅入境 QR code" /></div>'
+    + '<p class="muted" style="text-align:center; margin:6px 0 0;">撳圖放大顯示俾職員掃</p>'
+  : '<div class="entry-empty">📷 未有入境 QR code<br/>撳下面「上載」揀截圖就得</div>')
++ (rec && rec.updatedAt? '<p class="muted" style="margin:8px 0 0;">最後更新：'+esc(fmtTs(rec.updatedAt))+(rec.updatedBy?" ・ 由 "+esc(rec.updatedBy)+" 上載":"")+'</p>':"")
++ '<label class="f">備註（可留空）</label>'
++ '<input type="text" data-entry-note="'+esc(owner)+'" placeholder="例如：Visit Japan Web" value="'+esc(rec? rec.note: "")+'" />'
++ '<div class="row" style="margin-top:10px;">'
++ '<label class="btn primary" for="entryQrFile" data-entry-upload="'+esc(owner)+'" style="cursor:pointer;">'+(hasImg?"🔄 更新 QR code 圖片":"⬆️ 上載 QR code 圖片")+'</label>'
++ '<button class="btn ghost" type="button" data-entry-note-save="'+esc(owner)+'">💾 儲存備註</button>'
++ (hasImg? '<button class="btn ghost" type="button" data-entry-download="'+esc(owner)+'">⬇️ 下載圖片</button>'
+  + '<button class="btn ghost" type="button" data-entry-delete="'+esc(owner)+'">🗑️ 刪除</button>':"")
++ '</div></div>';
+}).join("");
+}
+/* 上載前縮細圖片：最長邊 1600px，優先 PNG（QR 最清晰），太大就轉 JPEG，
+   目標約 900KB 以下，唔會塞爆 localStorage／雲端同步。 */
+function processEntryQrImage(file, done, fail){
+var url = URL.createObjectURL(file);
+var img = new Image();
+img.onload = function(){
+try{
+var maxDim = 1600;
+var scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+var dataUrl = "";
+for(var attempt=0; attempt<5; attempt++){
+var w = Math.max(1, Math.round(img.naturalWidth*scale));
+var h = Math.max(1, Math.round(img.naturalHeight*scale));
+var canvas = document.createElement("canvas"); canvas.width=w; canvas.height=h;
+var ctx = canvas.getContext("2d");
+ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,w,h);
+ctx.drawImage(img,0,0,w,h);
+dataUrl = canvas.toDataURL("image/png");
+if(dataUrl.length>950000) dataUrl = canvas.toDataURL("image/jpeg", attempt<2? 0.9: 0.82);
+if(dataUrl.length<=950000) break;
+scale *= 0.75;
+}
+URL.revokeObjectURL(url);
+if(!dataUrl || dataUrl.indexOf("data:image/")!==0){ fail(); return;}
+done(dataUrl);
+}catch(e){ URL.revokeObjectURL(url); fail();}
+};
+img.onerror = function(){ URL.revokeObjectURL(url); fail();};
+img.src = url;
+}
+$("entryQrKeyBox").addEventListener("click", function(e){
+if(e.target.closest("[data-entry-key-gen]")){
+setEntryQrKey(genEntryQrKey(), "🔑 新密鑰已產生，請抄低佢，再喺其他電話入返同一條");
+entryQrKeyRevealed = true; renderEntryQrKeyBox();
+pushEntryQrs();
+return;
+}
+if(e.target.closest("[data-entry-key-join]")){
+var v = normalizeEntryQrKey(($("entryQrKeyInput")||{}).value);
+if(v.length<20){ toast("⚠️ 密鑰太短，請輸入完整嘅同步密鑰"); return;}
+setEntryQrKey(v, "🚀 已用密鑰加入，同步緊行程同入境 QR…");
+return;
+}
+if(e.target.closest("[data-entry-key-reveal]")){ entryQrKeyRevealed = !entryQrKeyRevealed; renderEntryQrKeyBox(); return;}
+if(e.target.closest("[data-entry-key-copy]")){
+var txt = formatEntryQrKey(entryQrKey);
+if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ toast("📋 密鑰已複製");}, function(){ toast("密鑰："+txt);});
+else toast("密鑰："+txt);
+return;
+}
+var rotate = e.target.closest("[data-entry-key-rotate]");
+if(rotate){
+if(rotate.getAttribute("data-armed")!=="1"){ rotate.setAttribute("data-armed","1"); rotate.textContent="⚠️ 確定更換？舊密鑰即時失效，其他電話要入新密鑰"; return;}
+var oldRef = entryQrRef, oldTripRef = fbRef;
+setEntryQrKey(genEntryQrKey(), "🔄 已更換密鑰，請抄低新密鑰俾其他電話重新加入");
+entryQrKeyRevealed = true; renderEntryQrKeyBox();
+if(oldRef) oldRef.set(null).catch(function(){}); /* 清走舊密鑰位置嘅雲端副本 */
+if(oldTripRef) oldTripRef.set(null).catch(function(){});
+pushEntryQrs();
+return;
+}
+var remove = e.target.closest("[data-entry-key-remove]");
+if(remove){
+if(remove.getAttribute("data-armed")!=="1"){ remove.setAttribute("data-armed","1"); remove.textContent="⚠️ 確定移除？呢部電話之後唔會再同步任何資料"; return;}
+setEntryQrKey("", "🗑️ 已移除呢部電話嘅同步密鑰，之後只存本機（雲端同其他電話不受影響）");
+}
+});
+$("entryQrList").addEventListener("click", function(e){
+var up = e.target.closest("[data-entry-upload]");
+if(up){
+if(!entryQrKey){ e.preventDefault(); toast("🔑 請先喺上面設定同步密鑰，先可以上載入境 QR"); window.scrollTo(0,0); return;}
+pendingEntryQrOwner = up.getAttribute("data-entry-upload"); return;
+}
+var zoom = e.target.closest("[data-entry-zoom]");
+if(zoom){
+var zOwner = zoom.getAttribute("data-entry-zoom");
+var zRec = state.entryQrs[zOwner];
+if(zRec && zRec.image){
+$("entryQrOverlayImg").src = zRec.image;
+$("entryQrOverlayCap").textContent = "🛂 "+zOwner+" 嘅入境 QR code（撳任何位置關閉）";
+$("entryQrOverlay").classList.add("on");
+}
+return;
+}
+var noteSave = e.target.closest("[data-entry-note-save]");
+if(noteSave){
+var nOwner = noteSave.getAttribute("data-entry-note-save");
+var input = document.querySelector('[data-entry-note="'+CSS.escape(nOwner)+'"]');
+ensureItemIds(state);
+var prev = state.entryQrs[nOwner] || {image:""};
+state.entryQrs[nOwner] = {image:prev.image||"", note:input? input.value.trim(): "", updatedAt:Date.now(), updatedBy:state.currentUser};
+renderEntryQrs(); save(true); pushEntryQrs(); toast("💾 "+nOwner+" 嘅備註已儲存並同步");
+return;
+}
+var dl = e.target.closest("[data-entry-download]");
+if(dl){
+var dOwner = dl.getAttribute("data-entry-download");
+var dRec = state.entryQrs[dOwner];
+if(dRec && dRec.image){
+var a = document.createElement("a");
+a.href = dRec.image;
+a.download = dOwner+"-入境QRcode."+(dRec.image.indexOf("data:image/png")===0?"png":"jpg");
+document.body.appendChild(a); a.click(); a.remove();
+}
+return;
+}
+var del = e.target.closest("[data-entry-delete]");
+if(del){
+var delOwner = del.getAttribute("data-entry-delete");
+if(del.getAttribute("data-armed")!=="1"){
+del.setAttribute("data-armed","1"); del.textContent="⚠️ 確定刪除？再撳一次";
+setTimeout(function(){ if(del.isConnected){ del.removeAttribute("data-armed"); del.textContent="🗑️ 刪除";}}, 3500);
+return;
+}
+ensureItemIds(state);
+state.entryQrDeleted[delOwner] = Date.now();
+delete state.entryQrs[delOwner];
+renderEntryQrs(); save(true); pushEntryQrs();
+toast("🗑️ 已刪除 "+delOwner+" 嘅入境 QR code，其他電話都會同步刪除");
+}
+});
+$("entryQrOverlay").addEventListener("click", function(){ this.classList.remove("on"); $("entryQrOverlayImg").removeAttribute("src");});
+$("entryQrFile").addEventListener("change", function(){
+var file = this.files && this.files[0];
+var owner = pendingEntryQrOwner || state.currentUser;
+this.value = "";
+if(!file) return;
+if(!entryQrKey){ toast("🔑 請先設定同步密鑰，先可以上載入境 QR"); return;}
+if(file.type && file.type.indexOf("image/")!==0){ toast("⚠️ 請揀圖片檔案（截圖 PNG／JPG）"); return;}
+if(file.size > 20*1024*1024){ toast("⚠️ 圖片太大，請揀 20MB 以下嘅截圖"); return;}
+toast("⏳ 處理緊 "+owner+" 嘅 QR code 圖片…");
+processEntryQrImage(file, function(dataUrl){
+ensureItemIds(state);
+var input = document.querySelector('[data-entry-note="'+CSS.escape(owner)+'"]');
+var prev = state.entryQrs[owner] || {};
+state.entryQrs[owner] = {
+image:dataUrl,
+note: input? input.value.trim(): (prev.note||""),
+updatedAt:Date.now(),
+updatedBy:state.currentUser
+};
+renderEntryQrs(); save(true); pushEntryQrs();
+toast("✅ "+owner+" 嘅入境 QR code 已上載，同步緊去雲端 ☁️");
+}, function(){ toast("⚠️ 讀唔到呢張圖片，請改用 PNG／JPG 截圖再試");});
+});
 
 /* ---------- theme & font size ---------- */
 $("themeSwatches").addEventListener("click", function(e){
@@ -1528,7 +1897,7 @@ function itinText(){
 var out = ["Gogogothere — "+state.tripTitle, ""];
 DAYS.forEach(function(d){
 out.push("天氣："+d.wx);
-(state.days[d.key]||[]).forEach(function(it){ out.push("・"+(it.time||"")+" "+it.title+(it.note?" — "+it.note:"")); if(it.transport) out.push(" 交通："+it.transport);});
+(state.days[d.key]||[]).forEach(function(it){ out.push("・"+(it.time||"")+" "+it.title+(it.note?" — "+it.note:"")); if(it.ticketNote) out.push(" 門票備註："+it.ticketNote+(it.ticketUrl?"（"+it.ticketUrl+"）":"")); if(it.transport) out.push(" 交通："+it.transport);});
 out.push("");
 });
 return out.join("\n");
@@ -1548,7 +1917,7 @@ doc.save("gogogothere-itinerary.pdf"); toast("⬇️ 已匯出 PDF 行程");
 });
 function downloadCSV(){
 var rows = [["類型","日期/項目","內容","金額/備註"]];
-DAYS.forEach(function(d){ (state.days[d.key]||[]).forEach(function(it){ rows.push(["行程", d.label, (it.time||"")+" "+it.title, it.note||""]);});});
+DAYS.forEach(function(d){ (state.days[d.key]||[]).forEach(function(it){ rows.push(["行程", d.label, (it.time||"")+" "+it.title, (it.note||"")+(it.ticketNote?"｜門票備註："+it.ticketNote+(it.ticketUrl?" "+it.ticketUrl:""):"")]);});});
 state.expenses.forEach(function(ex){ rows.push(["記帳", ex.createdAt, ex.name+"（"+ex.payer+"付）", ex.amount+" "+ex.currency+(ex.settled?" 已結清":"")]);});
 state.shopping.forEach(function(s){ rows.push(["購物", s.owner, s.name, s.note||""]);});
 (state.packing||[]).forEach(function(p){ rows.push(["行李", p.cat||"", p.name+(p.packed?"（已入袋）":"（未入袋）"), p.note||""]);});
@@ -1594,81 +1963,26 @@ $("exportJsonBtn").addEventListener("click", function(){ download("gogogothere-b
 $("importJsonFile").addEventListener("change", function(){
 var f = this.files[0]; if(!f) return;
 var r = new FileReader();
-r.onload = function(){ try{ var data = JSON.parse(r.result); if(data && data.days){ state = data; ensureItemIds(state); applyItineraryUpdate(state); renderAll(); save(true); toast("✅ 資料已還原");} else toast("⚠️ 檔案格式唔啱");}catch(e){ toast("⚠️ 檔案讀取失敗");}};
+r.onload = function(){ try{ var data = JSON.parse(r.result); if(data && data.days){ var keepQ = state.entryQrs, keepQD = state.entryQrDeleted; state = data; ensureItemIds(state); if(!Object.keys(state.entryQrs).length){ state.entryQrs = keepQ; state.entryQrDeleted = keepQD;} applyItineraryUpdate(state); applyTicketNotes(state); renderAll(); save(true); pushEntryQrs(); toast("✅ 資料已還原");} else toast("⚠️ 檔案格式唔啱");}catch(e){ toast("⚠️ 檔案讀取失敗");}};
 r.readAsText(f); this.value="";
 });
 
-/* ---------- QR / Trip ID ---------- */
-/* QR 產生器已直接嵌入本頁（見上方 qrcode-generator 程式），唔需要再由外邊網站載入，
-   所以斷網或者外部程式庫載入失敗都照樣畫到 QR code。 */
-function qrPayload(){ return "Gogogothere Trip ID: " + state.tripId;}
-function drawQR(box, size){
-if(!box) return;
-box.innerHTML = "";
-if(typeof qrcode==="undefined"){
-box.innerHTML = '<p style="font-size:16px; font-weight:800; text-align:center;">QR 暫時畫唔到<br/>Trip ID：<b>'+esc(state.tripId)+'</b><br/><span class="muted">撳下面「重新產生 QR」再試下</span></p>';
-return;
-}
-try{
-var qr = qrcode(0, "M");
-qr.addData(qrPayload());
-qr.make();
-var count = qr.getModuleCount(), quiet = 4, total = count + quiet*2;
-var cell = Math.max(2, Math.floor(size/total));
-var px = cell*total;
-var canvas = document.createElement("canvas");
-canvas.width = px; canvas.height = px;
-canvas.style.width = px+"px"; canvas.style.height = px+"px";
-canvas.setAttribute("role","img");
-canvas.setAttribute("aria-label","QR code，內容係 Trip ID："+state.tripId);
-canvas.title = qrPayload();
-var ctx = canvas.getContext("2d");
-ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,px,px);
-ctx.fillStyle = "#000000";
-for(var r=0;r<count;r++) for(var c=0;c<count;c++){
-if(qr.isDark(r,c)) ctx.fillRect((c+quiet)*cell,(r+quiet)*cell,cell,cell);
-}
-box.appendChild(canvas);
-}catch(e){
-box.innerHTML = '<p style="font-size:16px; font-weight:800; text-align:center;">QR 暫時畫唔到<br/>Trip ID：<b>'+esc(state.tripId)+'</b><br/><span class="muted">撳下面「重新產生 QR」再試下</span></p>';
-}
-}
-function makeQR(){
-var t = $("tripIdText"); if(t) t.textContent = state.tripId;
-var th = $("tripIdHome"); if(th) th.textContent = state.tripId;
-drawQR($("qrcode"), 232);
-drawQR($("qrcodeHome"), 184);
-}
-$("copyTripBtn").addEventListener("click", function(){
-if(navigator.clipboard) navigator.clipboard.writeText(state.tripId).then(function(){ toast("📋 Trip ID 已複製");});
-else toast("Trip ID：" + state.tripId);
-});
-$("joinTripBtn").addEventListener("click", function(){
-var v = $("joinTripInput").value.trim(); if(!v){ toast("請入 Trip ID"); return;}
-state.tripId = v; explicitJoinTrip = true; saveLocal(false); attachTripListener(); makeQR();
-/* 唔好喺度 save(true)：加入既有 Trip 時要以嗰個 Trip 嘅雲端資料為準（listener 會處理），
-   唔可以將而家呢個 Trip 嘅項目合併入去；如果嗰個 Trip 仲係空，listener 會自動將目前資料上載建立。 */
-toast("🚀 已切換去 Trip："+v);
-});
+function makeQR(){ /* 分享 QR 已由同步密鑰取代，保留空函數俾舊呼叫位 */ }
 
 /* ---------- init ---------- */
 function renderAll(){
-applyTheme(); renderLastEdited(); renderUsers(); renderCountdown(); renderDay(); renderExpenses(); renderRate(); renderShopping(); renderPacking(); fillImportDays(); makeQR();
+applyTheme(); renderLastEdited(); renderUsers(); renderCountdown(); renderDay(); renderExpenses(); renderRate(); renderShopping(); renderPacking(); renderEntryQrKeyBox(); renderEntryQrs(); fillImportDays(); makeQR();
 expParticipantsSel = state.travelers.slice();
 renderParticipants();
 }
 (function init(){
-var params = new URLSearchParams(window.location.search);
-var tripFromUrl = params.get("trip");
 var had = loadLocal();
-if(tripFromUrl){ state.tripId = tripFromUrl;}
 if(!had) saveLocal(false);
 renderAll();
 showPage(state.selectedPage || "home", true);
 initFirebase();
-/* firebaseConfig 已填：保持「同步中／已連線」狀態，唔好跌返離線；只有 CDN 未載入先顯示離線 */
-if(!fbReady && typeof firebase==="undefined") setSync("off");
-else if(fbReady) setSync("syncing");
+if(!entryQrKey) setSync("nokey");
+else if(!fbReady && typeof firebase==="undefined") setSync("off");
 })();
 </script>
 </body>
