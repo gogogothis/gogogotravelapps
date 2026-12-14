@@ -161,6 +161,7 @@
   .modal.on{ display:flex; }
   .sheet{ background:var(--card); width:100%; max-width:560px; max-height:88vh; overflow:auto; border-radius:24px 24px 0 0; padding:18px; }
   @media (min-width:760px){ .modal{ align-items:center; } .sheet{ border-radius:24px; } }
+  .revision-list{ margin:8px 0; padding-left:22px; line-height:1.75; font-size:calc(15px * var(--font-scale)); }
   .userrow{ display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1.5px dashed var(--line); }
   .userrow .nm{ flex:1; font-weight:800; min-width:0; }
   .swatches{ display:flex; gap:10px; flex-wrap:wrap; }
@@ -192,6 +193,11 @@
   .mealbox-sub{ font-size:calc(12.5px * var(--font-scale)); color:var(--ink2); line-height:1.55; margin:3px 0 10px; }
   .meal-hours{ font-weight:900; color:var(--ink); }
   .meal-links{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .precheck{ margin:8px 0 4px; padding-left:4px; list-style:none; line-height:1.7; font-size:calc(14.5px * var(--font-scale)); }
+  .precheck li{ padding:7px 0 7px 30px; position:relative; border-bottom:1.5px dashed var(--line); }
+  .precheck li:last-child{ border-bottom:none; }
+  .precheck li::before{ content:"☐"; position:absolute; left:2px; top:5px; font-size:calc(18px * var(--font-scale)); color:#b03060; }
+  .precheck li.done::before{ content:"☑"; color:var(--good); }
   .meal-links .maplink{ margin-top:0; }
   /* ---------- 深色模式：跟系統設定，保留主題色但底色轉深、字轉淺 ---------- */
   @media (prefers-color-scheme: dark){
@@ -265,6 +271,17 @@
     </div>
 
     <div class="card">
+      <h2>🎫 出發前清單（買定／對憑證）</h2>
+      <p class="muted" style="margin-top:0;">未買就出發前買定，唔好假設已經買咗；買完／收到憑證就逐項對一次。</p>
+      <ul class="precheck">
+        <li><b>18/12 福岡城 teamLab</b>：預先網上買成人 <b>¥2,300</b>（現場 ¥2,500、只收信用卡，預售賣晒就冇現場飛）。<a href="https://www.teamlab.art/e/fukuoka-castle/" target="_blank" rel="noopener">🎫 官方門票頁</a></li>
+        <li><b>全九州 JR Pass 3 日版</b>：官方網上 <b>¥21,000</b> 買定，<b>20/12 啟用</b>；<b>17/12 到博多站換 Pass</b>，帶護照（要有 Temporary Visitor 印／貼紙，行自動閘要即刻同職員講補返）同<b>買 Pass 用嗰張實體信用卡</b>。</li>
+        <li><b>19/12 KKday 阿蘇一日遊</b>：出發前<b>對憑證</b>——集合地點同時間以 KKday 憑證為準，<b>提早 10 分鐘</b>到，逾時不候；行程包高千穗遊船，唔使另外訂船。</li>
+        <li class="done"><b>22/12 酒店退房</b>：已確認 HOTEL TORIFITO HAKATA GION 退房時間 <b>11:00</b>、退房後可寄存行李；照原計劃早啲退房，去博多站早餐、寄行李同最後補購，12:00 去機場。</li>
+      </ul>
+    </div>
+
+    <div class="card">
       <h2>🔑 同步密鑰（幾部電話同步）</h2>
       <p class="muted" style="margin-top:0;">行程、記帳、清單同入境 QR code 全部用一條<b>同步密鑰</b>經雲端同步，唔再用公開 Trip ID。第一次用先產生一條密鑰並抄低，其他電話喺「入境 QR code」頁入返同一條，就會見到同一個行程同即時更新。<b>之前已加入嘅電話，每部都要入一次同一條密鑰</b>，本機原有資料會逐件合併，唔會唔見。未設定密鑰嗰陣，資料只會存喺呢部電話，唔會上雲端。</p>
       <div class="row">
@@ -308,7 +325,7 @@
   <section class="page" id="page-itin">
     <div class="card">
       <h2>🗓️ 行程表</h2>
-      <p class="muted" style="margin-top:0;">🆕 最新更新：🎄 <b>19 號夜晚天神聖誕市集</b>：阿蘇 Day Tour 照舊，18:00 上車回程返博多站筑紫口之後，博多搭地下鐵空港線去天神站約 5 分鐘，步行約 4 分鐘去福岡市役所西側ふれあい広場 TENJIN CHRISTMAS ADVENT（天神1-8-1）；19 號星期六開 12:00–23:00、最後落單 22:45，入場免費。當晚晚餐喺市集食小食／熱紅酒，取代原本晚餐 AI 建議。實際到達時間視乎 Day Tour 回程，市集開到 23:00 所以遲返都仲去到；如果回程太夜／太攰就直接返酒店，唔好勉強，翌日 20 號要早起去別府。21 號已改鹿兒島，唔再有天神聖誕市集項目。<br/><b>18 號</b> 15:00 改去天神行地下街及 Pixel Tree（ONE FUKUOKA BLDG. 門外，天神1丁目11-1，5.7 米高像素樹藝術品影相位；天神地下街商店 10:00–20:00、餐廳到 21:00），當日其他行程不變（早餐食堂おわん、10:00 Hands／Daiso／3Coins／Pokemon Centre／HMV、午餐短名單、晚餐短名單、19:00 福岡城 teamLab、20:30 大濠公園聖誕燈飾），交通改為天神搭地下鐵去赤坂／大濠公園接晚餐同 teamLab，唔好遲到；美術館門票備註已移除，teamLab 預先買平 ¥200 一個人，記得提早買呀。<br/>🎫 <b>買全九州 JR Pass 3 日版</b>：JR Kyushu Rail Pass 全九州 3 日版官方網上 ¥21,000、車站 ¥22,000，20/12 啟用到 22/12，包 20 號博多⇄別府 Sonic、21 號博多⇄鹿兒島中央新幹線同去仙巖園 JR 本地線，指定席免費預約不限次數；<b>北九州版去唔到鹿兒島（新幹線只到熊本），唔好買錯</b>。入境護照要有 Temporary Visitor 印／貼紙，行自動閘即刻同職員講補返，先換到 Pass。<br/>♨️ <b>20 號別府一日遊（先鐵輪五地獄同地獄蒸，後柴石兩個）</b>：07:30 酒店出發買外賣早餐，08:00 左右搭 JR 特急 Sonic 去別府（最快約 2 小時 1 分鐘）。Sonic 已包喺 Pass，唔再需要「2枚きっぷ」¥8,500／正價指定席來回 ¥13,820 二選一，但 21:38 尾班車要預先劃指定席、散場早入站。景點一個都唔刪：10:30–12:15 鐵輪 5 個地獄（海地獄、鬼石坊主、灶地獄、鬼山、白池；7 個共通券成人 ¥2,400）、地獄蒸工房攞籌自己蒸午餐（蒸釜細 ¥400／15 分鐘、食材另計，星期日午市高峰有機會等 60–90 分鐘）、14:19 龜之井 16 號巴士去柴石睇血之池同龍卷地獄（後備 14:49，縮短夢 Town，唔好縮煙花同尾班車嗰段）、再去北濱 16:30 別府塔（大人 ¥800）、17:30 夢 Town 買手信食早晚餐（煙花嗰兩晚全館提早 20:00 閂門，晚餐 19:00 前食完）、19:30 Spa Beach 霸位、20:08:08 聖誕煙花 8,888 發、<b>21:00 前步行返別府站，21:38 尾班直達 Sonic 返博多、23:51 到，錯過就冇直達火車</b>。每人基本開支約 ¥4,700（未計地獄蒸食材、其他飲食同付費煙花座位），Pass ¥21,000 係 20–22 號三日共用，唔重複計。天氣預報日間落雨機會約 70%、最高約 10°C，夜晚陣雨機會約 50%、約 6°C，嗰晚返到酒店可能過 12 點。<br/>🌋 <b>21 號改去鹿兒島</b>，取代 LaLaport／天神嗰日：早餐保留博多站一帶短名單，食完博多搭新幹線去鹿兒島中央（約 1 小時 20–45 分鐘），仙巖園 9:00–17:00、最後入場 16:30、成人 ¥1,600 包御殿同尚古集成館（園內御膳所櫻華亭 21–23/12 休息，唔好預嗰間午餐）、櫻島港、午餐天文館一帶、鹿兒島水族館 9:30–18:00、最後入場 17:00、成人 ¥2,000（21 號照開，休館 15、22 號）、晚餐天文館、鹿兒島中央站前 AMU 廣場聖誕市集（12 月 4–25 號），之後新幹線返博多；次序水族館 → 天文館晚餐 → 返站行市集 → 上車，唔好太夜，翌日回港。<br/>🍽️ <b>18 號午餐、18 號晚餐同 21 號早餐</b>短名單已按新路線更新（每餐 4 間唔同類型，附已核實營業時間同 Google Maps 連結），去到嗰餐自己揀就得。</p>
+      <p class="muted" style="margin-top:0;">撳一日睇嗰日行程：時間、地點、交通、門票同實用提示都喺項目入面，每個地點有 Google Maps 連結。</p>
       <div class="daychips" id="dayChips"></div>
       <div id="dayDetail" style="margin-top:12px;"></div>
       <div class="row" style="margin-top:12px;">
@@ -321,7 +338,7 @@
         <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1-03rV6jjPDY9zqKMpQvmiT2nCmoBYYbvoE6O4eOu1ag/edit?usp=drivesdk" target="_blank" rel="noopener">📊 儲存至 Google 試算表</a>
         <button class="btn ghost" data-csv type="button">⬇️ 下載 CSV</button>
       </div>
-      <p class="muted">🌦️ 上面天氣已按最新預報更新（17 號微雨、19 號落雨、20 號別府先鐵輪五地獄同地獄蒸、後柴石兩個，再別府塔＋商場、夜晚海邊睇煙花要保暖、21 號最凍體感 6°C）；執李照「🧳 行李清單」頁就得，出發前記得再查一次日本氣象廳預報呀。</p>
+      <p class="muted">🌦️ 天氣：17 號微雨、19 號落雨、20 號別府日間落雨機會約 70%、夜晚海邊睇煙花要保暖、21 號最凍體感 6°C；執李照「🧳 行李清單」頁，出發前再查一次日本氣象廳預報。</p>
     </div>
   </section>
 
@@ -575,6 +592,18 @@
   </div>
 </div>
 
+<!-- 今次修定提示：每個修定版本只顯示一次，關閉後唔再出現 -->
+<div class="modal" id="revisionModal" role="dialog" aria-modal="true" aria-labelledby="revisionTitle">
+  <div class="sheet">
+    <h3 id="revisionTitle" style="margin-top:0;">📝 今次修定</h3>
+    <div id="revisionBody"></div>
+    <p class="muted">呢個提示只會顯示一次，關閉之後唔會再出現。</p>
+    <div class="row" style="margin-top:14px;">
+      <button class="btn primary" id="revisionCloseBtn" type="button">✔ 知道喇</button>
+    </div>
+  </div>
+</div>
+
 <div class="entry-overlay" id="entryQrOverlay" role="dialog" aria-label="放大顯示入境 QR code">
   <img id="entryQrOverlayImg" alt="入境 QR code 放大圖" />
   <div class="cap" id="entryQrOverlayCap"></div>
@@ -615,10 +644,10 @@ var HOTEL = "HOTEL TORIFITO HAKATA GION";
 var DAYS = [
 { key:"2026-12-17", label:"12月17日", dow:"星期四", city:"福岡", wx:"🌦️ 微雨 14°C／最低 10°C", start:"✈️ 香港國際機場出發", end:"🏨 回酒店休息"},
 { key:"2026-12-18", label:"12月18日", dow:"星期五", city:"福岡・天神・大濠公園", wx:"☁️ 多雲 13°C・體感 9°C", start:"🏨 酒店出發", end:"🏨 回酒店休息"},
-{ key:"2026-12-19", label:"12月19日", dow:"星期六", city:"阿蘇・高千穗 Day Tour・天神聖誕市集", wx:"🌧️ 落雨 13°C・體感 8°C", start:"🏨 酒店出發", end:"🎄 天神聖誕市集後回酒店休息"},
+{ key:"2026-12-19", label:"12月19日", dow:"星期六", city:"KKday 阿蘇・草千里・高千穗一日遊・天神聖誕市集", wx:"🌧️ 落雨 13°C・體感 8°C", start:"🏨 酒店出發", end:"🎄 天神聖誕市集後回酒店休息"},
 { key:"2026-12-20", label:"12月20日", dow:"星期日", city:"別府一日遊", wx:"♨️ 地獄巡禮・🗼 別府塔・🎆 煙花 🌧️ 日間落雨約 70%、最高約 10°C；夜晚陣雨約 50%、約 6°C", start:"🏨 07:30 酒店出發", end:"🌙 23:51 到博多・返酒店"},
 { key:"2026-12-21", label:"12月21日", dow:"星期一", city:"鹿兒島一日遊", wx:"☁️ 多雲・最凍 11°C・體感 6°C／最低 7°C", start:"🏨 酒店出發・博多站早餐", end:"🌙 新幹線返博多・回酒店休息"},
-{ key:"2026-12-22", label:"12月22日", dow:"星期二", city:"福岡 → 回港", wx:"☀️ 晴天 11°C", start:"🏨 酒店出發", end:"✈️ 福岡機場回港"}
+{ key:"2026-12-22", label:"12月22日", dow:"星期二", city:"福岡 → 回港", wx:"☀️ 晴天 11°C", start:"🏨 退房・博多站早餐", end:"✈️ 福岡機場回港"}
 ];
 
 /* 門票／交通備註：18 號天神地下街＋Pixel Tree、福岡城 teamLab（美術館段已移除）；
@@ -633,13 +662,13 @@ label:""
 },
 "itin2_1218_06": {
 heading:"🎫 門票備註",
-note:"12 月開 18:15–22:00，最後入場 21:30，19:00 入場啱。18 號係星期五（平日），唔使預約時段；成人預先網上買 ¥2,300（中高生 ¥1,300、小學生 ¥700、未就學兒童免費），現場買成人 ¥2,500 而且只收信用卡，預售賣晒就冇現場飛 — 建議預先買，平 ¥200 一個人又穩陣。12 月 9 號起新加石垣花動物作品《石垣に住まう花と共に生きる動物たち》，嗰晚會睇到。",
+note:"12 月開 18:15–22:00，最後入場 21:30，19:00 入場啱。18 號係星期五（平日），唔使預約時段；出發前買定：成人預先網上買 ¥2,300（中高生 ¥1,300、小學生 ¥700、未就學兒童免費），現場買成人 ¥2,500 而且只收信用卡，預售賣晒就冇現場飛 — 預先買平 ¥200 一個人又穩陣。12 月 9 號起新加石垣花動物作品《石垣に住まう花と共に生きる動物たち》，嗰晚會睇到。",
 url:"https://www.teamlab.art/e/fukuoka-castle/",
 label:"🎫 官方門票／購票（teamLab 福岡城）"
 },
 "itin3_1220_02": {
 heading:"🎫 全九州 JR Pass 備註（20–22/12）",
-note:"買 JR Kyushu Rail Pass 全九州 3 日版：官方網上 ¥21,000、車站 ¥22,000，20/12 啟用到 22/12。包 20 號博多⇄別府 Sonic、21 號博多⇄鹿兒島中央新幹線同去仙巖園 JR 本地線，指定席免費預約不限次數。⚠️ 北九州版去唔到鹿兒島（新幹線只到熊本），唔好買錯。入境護照要有 Temporary Visitor 印／貼紙，行自動閘即刻同職員講補返，先換到 Pass。Sonic 已包喺 Pass，唔再需要「2枚きっぷ」¥8,500／正價指定席來回 ¥13,820 二選一；但 21:38 尾班車要預先劃指定席，煙花散場早啲入站。實際班次出發前再對時刻表。",
+note:"出發前買定／對憑證：JR Kyushu Rail Pass 全九州 3 日版官方網上 ¥21,000 買定（車站 ¥22,000），20/12 啟用到 22/12；17/12 到博多站換 Pass，帶護照同買 Pass 用嗰張實體信用卡。包 20 號博多⇄別府 Sonic、21 號博多⇄鹿兒島中央新幹線同去仙巖園 JR 本地線，指定席免費預約不限次數。入境護照要有 Temporary Visitor 印／貼紙，行自動閘即刻同職員講補返，先換到 Pass。21:38 尾班車要預先劃指定席，煙花散場早啲入站。實際班次出發前再對時刻表。",
 url:"",
 label:""
 },
@@ -651,19 +680,19 @@ label:""
 },
 "itin5_1220_kannawa": {
 heading:"🎫 地獄巡禮門票備註",
-note:"7 個地獄共通券成人 ¥2,400，開放 8:00–17:00，價錢不變。先行鐵輪 5 個（海地獄、鬼石坊主、灶地獄、鬼山、白池），地獄蒸之後先搭 16 號巴士去柴石睇埋血之池同龍卷地獄，景點一個都唔刪。",
+note:"7 個地獄共通券成人 ¥2,400，開放 8:00–17:00。鐵輪 5 個（海地獄、鬼石坊主、灶地獄、鬼山、白池）步行行晒，地獄蒸午餐之後搭 16 號巴士去柴石睇血之池同龍卷地獄。",
 url:"",
 label:""
 },
 "itin5_1220_steam": {
 heading:"♨️ 地獄蒸備註",
-note:"蒸釜細 ¥400／15 分鐘，食材另計。營業 10:00–19:00，最後落單 18:00；唔接受預約，行完鐵輪五地獄即刻嚟攞籌，星期日午市高峰有機會等 60–90 分鐘，等候期間行湯煙街／食溫泉布甸買手信。唔浸溫泉，純粹自己揀食材、用溫泉蒸氣蒸熟嚟食。",
+note:"蒸釜細 ¥400／15 分鐘，食材另計。營業 10:00–19:00，最後落單 18:00；唔接受預約，行完鐵輪五地獄即刻嚟攞籌，星期日午市高峰有機會等 60–90 分鐘，等候期間行湯煙街／食溫泉布甸買手信。自己揀食材，用溫泉蒸氣蒸熟嚟食。",
 url:"",
 label:""
 },
 "itin5_1220_bus_shibaseki": {
 heading:"🚌 16 號巴士備註",
-note:"星期日鐵輪開 13:49、14:19、14:49，6 分鐘到血之池地獄前；睇完柴石兩個再搭同一方向 16 號去北濱，唔使折返鐵輪。市內巴士 1 日迷你自由乘車券成人 ¥1,100 包埋呢幾程。",
+note:"星期日鐵輪開 13:49、14:19、14:49，6 分鐘到血之池地獄前；睇完柴石兩個，搭同一方向 16 號去北濱。市內巴士 1 日迷你自由乘車券成人 ¥1,100 包埋呢幾程。",
 url:"",
 label:""
 },
@@ -675,37 +704,62 @@ label:""
 },
 "itin4_1220_mall": {
 heading:"🛍️ 夢 Town 別府備註",
-note:"北濱海邊商場，有 Daiso、Kaldi、超市同餐廳，買手信同食早晚餐一次過搞掂。⚠️ 煙花嗰兩晚全館提早 20:00 閂門，晚餐要 19:00 前食完，19:30 步行去 Spa Beach。",
+note:"17:30 入商場買手信，晚餐唔預先定店，揀排隊最短嗰間，19:00 前食完，19:30 步行去 Spa Beach。⚠️ 煙花嗰兩晚全館提早 20:00 閂門。如果地獄蒸等太耐、用咗 14:49 後備巴士，就縮短購物、晚餐改快食，唔好縮煙花同尾班車嗰段。",
 url:"",
 label:""
 },
 "itin3_1220_08": {
-heading:"🎆 煙花座位備註",
-note:"免費區喺別府 Spa Beach，19:30 到去霸位，揀近別府站嗰邊，免費睇仍然可以。北濱綠地付費支援席：椅位 ¥4,000、草地成人 ¥1,000，要預先買；其中一個售票渠道 12 月 14 號 18:00 截止，其他渠道到 12 月 18 號 18:00，唔好等當日。夜晚預報陣雨機會約 50%、約 6°C，著夠暖同帶雨具；煙花落雨照放，惡劣天氣先取消、唔延期。",
+heading:"🎆 煙花備註（維持免費 Spa Beach）",
+note:"維持免費 Spa Beach：19:30 到，企近別府站嗰邊霸位，完場即走趕 21:38 尾班車。付費席只列備註：北濱綠地付費支援席椅位 ¥4,000、草地成人 ¥1,000，其中一個售票渠道 12 月 14 號 18:00 截止、其他渠道到 12 月 18 號 18:00。夜晚預報陣雨機會約 50%、約 6°C，著夠暖同帶雨具；煙花落雨照放，惡劣天氣先取消、唔延期。",
 url:"",
 label:""
 },
+/* 19 號 KKday 一日遊（商品編號 266452）：已報名，包高千穗遊船 */
+"itin2_1219_02": {
+heading:"🚌 KKday 行程備註（商品編號 266452）",
+note:"已報 KKday「九州一日遊｜阿蘇山、草千里、高千穗峽谷（福岡出發）」（商品編號 266452），包高千穗遊船，唔使另外訂船。出發前對憑證：集合地點同時間以 KKday 憑證為準（產品頁標準集合 8:00–9:00），提早 10 分鐘到，逾時不候。餐飲自理，早、午、晚餐都唔包；行程有步行，著舒適鞋。週末塞車可能縮短停留時間，唔好預約晚餐。",
+url:"https://www.kkday.com/zh-hk/product/266452-mount-aso-kusasenri-takachiho-gorge-cruise-kyushu-one-day-tour",
+label:"🚌 KKday 產品頁（商品編號 266452）"
+},
+"itin2_1219_06": {
+heading:"🍱 草千里食堂餐牌備註",
+note:"招牌赤牛丼 ¥2,580、赤牛牛扒定食 ¥2,500、だご汁定食約 ¥1,100–1,320、熊本拉麵 ¥980。食完落 1 樓：草千里珈琲焙煎所 10:00–17:30，仲有 ASO MILK 雪糕同物產館買手信。",
+url:"",
+label:""
+},
+"itin2_1219_03": {
+heading:"🌋 阿蘇山接駁車票備註",
+note:"行程贈送阿蘇山火山口接駁車票；如阿蘇山關閉，贈送項目唔退款、唔更改。火山口開放視乎當日火山活動管制。",
+url:"",
+label:""
+},
+"itin2_1219_08": {
+heading:"🚣 高千穗遊船備註",
+note:"遊船已包喺 KKday 行程入面，唔使另外訂船。2–3 人一組共划一艘，單人會同其他團員同船；如因不可抗力取消遊船，退回 ¥2,000／位。",
+url:"https://www.kkday.com/zh-hk/product/266452-mount-aso-kusasenri-takachiho-gorge-cruise-kyushu-one-day-tour",
+label:"🚌 KKday 產品頁（商品編號 266452）"
+},
 "itin7_1219_tenjin_xmas": {
 heading:"🎄 天神聖誕市集備註",
-note:"TENJIN CHRISTMAS ADVENT 喺福岡市役所西側ふれあい広場（天神1-8-1）。19 號星期六開 12:00–23:00、最後落單 22:45，入場免費。實際到達時間視乎 Day Tour 回程，市集開到 23:00 所以遲返都仲去到；如果回程太夜／太攰就直接返酒店，唔好勉強，翌日 20 號要早起去別府。",
+note:"TENJIN CHRISTMAS ADVENT 喺福岡市役所西側ふれあい広場（天神1-8-1）。19 號星期六開 12:00–23:00、最後落單 22:45，入場免費。決定線：Day Tour 回程返到博多仲早、唔太攰就去（市集開到 23:00，遲返都仲去到）；回程太夜／太攰就直接返酒店，唔好勉強，翌日 20 號要早起去別府。",
 url:"",
 label:""
 },
 "itin6_1221_shinkansen_go": {
 heading:"🎫 全九州 JR Pass 備註",
-note:"博多⇄鹿兒島中央新幹線同去仙巖園 JR 本地線都包喺全九州 JR Pass 3 日版（20/12 啟用到 22/12，官方網上 ¥21,000、車站 ¥22,000），指定席免費預約不限次數，來回都要預先劃位。⚠️ 北九州版去唔到鹿兒島（新幹線只到熊本），唔好買錯。入境護照要有 Temporary Visitor 印／貼紙，行自動閘即刻同職員講補返，先換到 Pass。",
+note:"博多⇄鹿兒島中央新幹線同去仙巖園 JR 本地線都包喺全九州 JR Pass 3 日版（出發前官方網上 ¥21,000 買定，20/12 啟用到 22/12；17/12 博多站換 Pass，帶護照同買 Pass 用嗰張實體信用卡），指定席免費預約不限次數，來回都要預先劃位。入境護照要有 Temporary Visitor 印／貼紙，行自動閘即刻同職員講補返，先換到 Pass。",
 url:"",
 label:""
 },
 "itin6_1221_senganen": {
 heading:"🎫 仙巖園門票備註",
-note:"開放 9:00–17:00，最後入場 16:30；成人 ¥1,600，包御殿同尚古集成館。⚠️ 園內御膳所櫻華亭 21–23/12 休息，午餐唔好預嗰間，留返去天文館一帶食。",
+note:"開放 9:00–17:00，最後入場 16:30；成人 ¥1,600，包御殿同尚古集成館。⚠️ 園內御膳所櫻華亭 21–23/12 休息，午餐去天文館短名單食（黑豚／鹿兒島拉麵／鄉土料理）。",
 url:"",
 label:""
 },
 "itin6_1221_aquarium": {
 heading:"🎫 鹿兒島水族館門票備註",
-note:"開放 9:30–18:00，最後入場 17:00；成人 ¥2,000。21 號照開（休館 15、22 號）。睇完去天文館晚餐，再返鹿兒島中央站行聖誕市集先上新幹線，唔好太夜，翌日回港。",
+note:"開放 9:30–18:00，最後入場 17:00；成人 ¥2,000（休館日：15、22 號）。睇完去天文館晚餐，再返鹿兒島中央站行聖誕市集先上新幹線，唔好太夜，翌日回港。",
 url:"",
 label:""
 },
@@ -742,10 +796,11 @@ var BEPPU_SEED_IDS = ["itin3_1220_01","itin3_1220_02","itin3_1220_03","itin5_122
 /* 20 號開支估算（全九州 Pass 版）：Sonic 已包喺 Pass，唔再計「2枚きっぷ」／正價指定席，
    全日開支唔重複計 Pass，Pass ¥21,000 係 20–22 號三日共用。
    舊寫法只用嚟校正舊裝置／雲端舊資料。 */
-var BEPPU_EXPENSE_TITLE = "每人基本開支：約 ¥4,700（Sonic 已包喺 Pass）";
-var BEPPU_EXPENSE_NOTE = "市內巴士 1 日券 ¥1,100＋地獄巡禮共通券 ¥2,400＋地獄蒸蒸釜 ¥400＋別府塔 ¥800，合共約 ¥4,700。博多⇄別府 Sonic 已包喺全九州 JR Pass，唔再另外買飛，所以呢日開支唔重複計 Pass；Pass ¥21,000（官方網上）係 20–22 號三日共用。未計地獄蒸食材（另計）、其他飲食同付費煙花座位。";
-var BEPPU_EXPENSE_OLD_TITLES = ["每人基本開支粗計約 ¥12,300", "每人基本開支：自由席約 ¥13,800／指定席約 ¥19,120", "每人基本開支：自由席約 ¥13,200／指定席約 ¥18,520"];
+var BEPPU_EXPENSE_TITLE = "每人基本開支：約 ¥4,700";
+var BEPPU_EXPENSE_NOTE = "市內巴士 1 日券 ¥1,100＋地獄巡禮共通券 ¥2,400＋地獄蒸蒸釜 ¥400＋別府塔 ¥800，合共約 ¥4,700。博多⇄別府 Sonic 車費包喺全九州 JR Pass（官方網上 ¥21,000，20–22 號三日共用）。未計地獄蒸食材（另計）、其他飲食同付費煙花座位。";
+var BEPPU_EXPENSE_OLD_TITLES = ["每人基本開支：約 ¥4,700（Sonic 已包喺 Pass）", "每人基本開支粗計約 ¥12,300", "每人基本開支：自由席約 ¥13,800／指定席約 ¥19,120", "每人基本開支：自由席約 ¥13,200／指定席約 ¥18,520"];
 var BEPPU_EXPENSE_OLD_NOTES = [
+"市內巴士 1 日券 ¥1,100＋地獄巡禮共通券 ¥2,400＋地獄蒸蒸釜 ¥400＋別府塔 ¥800，合共約 ¥4,700。博多⇄別府 Sonic 已包喺全九州 JR Pass，唔再另外買飛，所以呢日開支唔重複計 Pass；Pass ¥21,000（官方網上）係 20–22 號三日共用。未計地獄蒸食材（另計）、其他飲食同付費煙花座位。",
 "Sonic 來回約 ¥7,000＋市內巴士 1 日券 ¥1,100＋地獄巡禮共通券 ¥2,400＋纜車來回 ¥1,800。未計飲食同付費煙花座位。",
 "自由席揀法：「2枚きっぷ」兩張 ¥8,500（一個人來回用晒、7 日有效）＋市內巴士 1 日券 ¥1,100＋地獄巡禮共通券 ¥2,400＋纜車來回 ¥1,800，合共約 ¥13,800。指定席揀法：正價指定席來回 ¥13,820＋市內巴士 ¥1,100＋地獄巡禮 ¥2,400＋纜車 ¥1,800，合共約 ¥19,120。未計飲食、付費煙花座位，同鐵輪去纜車站的士（估計約 ¥2,350）。",
 "自由席揀法：「2枚きっぷ」兩張 ¥8,500（一個人來回用晒、7 日有效）＋市內巴士 1 日券 ¥1,100＋地獄巡禮共通券 ¥2,400＋地獄蒸蒸釜 ¥400＋別府塔 ¥800，合共約 ¥13,200。指定席揀法：正價指定席來回 ¥13,820＋市內巴士 ¥1,100＋地獄巡禮 ¥2,400＋地獄蒸蒸釜 ¥400＋別府塔 ¥800，合共約 ¥18,520。未計地獄蒸食材（另計）、其他飲食同付費煙花座位；唔再需要鐵輪去纜車站的士。"
@@ -762,7 +817,7 @@ var BEPPU_SPA_TRANSPORT = "由夢 Town／北濱一帶步行去 Spa Beach（會�
 var BEPPU_CORRECTIONS = {
 "itin3_1220_01":{note:{from:"早餐買外賣，喺 Sonic 車上食，唔好坐低慢慢食，留返時間俾別府。", to:"早餐買外賣，喺 Sonic 車上食，唔好坐低慢慢食，留返時間俾別府。今日天氣預報：日間落雨機會約 70%、最高約 10°C，夜晚陣雨機會約 50%、約 6°C，雨具同保暖要跟身。"}},
 "itin3_1220_02":{note:{from:["車程最快約 2 小時 1 分鐘。實際班次出發前再對時刻表，指定席要預先訂。","車程最快約 2 小時 1 分鐘。實際班次出發前再對時刻表。車票二選一：車站買「2枚きっぷ」自由席兩張 ¥8,500 一個人來回用晒，或者正價指定席來回 ¥13,820（詳情睇下面車票備註）。"], to:"車程最快約 2 小時 1 分鐘。實際班次出發前再對時刻表。Sonic 車票已包喺全九州 JR Pass（20/12 啟用到 22/12），指定席免費預約、次數不限，記得預先劃位（詳情睇下面 Pass 備註）。"}},
-"itin3_1220_08":{note:{from:"免費區霸位，揀近別府站嗰邊，煙花一完即刻走。", to:"免費區霸位，揀近別府站嗰邊，煙花一完即刻走。付費席其中一個售票渠道 12 月 14 號 18:00 截止、其他渠道到 12 月 18 號 18:00；免費 Spa Beach 仍然可以。"}},
+"itin3_1220_08":{note:{from:["免費區霸位，揀近別府站嗰邊，煙花一完即刻走。","免費區霸位，揀近別府站嗰邊，煙花一完即刻走。付費席其中一個售票渠道 12 月 14 號 18:00 截止、其他渠道到 12 月 18 號 18:00。"], to:"維持免費 Spa Beach：企近別府站嗰邊霸位，煙花完場即走趕 21:38 尾班車。付費席只列備註：其中一個售票渠道 12 月 14 號 18:00 截止、其他渠道到 12 月 18 號 18:00。"}},
 "itin3_1220_09":{note:{from:"8,888 發，約 40 分鐘。落雨照放；惡劣天氣取消、唔延期。", to:"8,888 發，約 40 分鐘。夜晚預報陣雨機會約 50%、約 6°C，著夠暖同帶雨具。煙花落雨照放；惡劣天氣先取消、唔延期。"}},
 "itin3_1220_10":{
 note:{from:["煙花一完就走，唔好喺會場附近食宵夜，趕 21:38 尾班直達 Sonic。","煙花一完就走，唔好喺會場附近食宵夜，趕 21:38 尾班直達 Sonic。散場好多人，買咗自由席（2枚きっぷ）要早啲入站排隊。"], to:"煙花一完就走，唔好喺會場附近食宵夜，趕 21:38 尾班直達 Sonic。散場好多人，指定席要預先劃好，21:00 前入站，唔好遲到。"},
@@ -775,35 +830,52 @@ transport:{from:["會場步行約 10 分鐘返 JR 別府站，散場人多要預
    每餐俾唔同類型自己揀。出發前以 Google Maps／來源連結最新公佈為準。 */
 var MEAL_SHORTLISTS = {
 "itin2_1218_03": {
-intro:"上午喺博多站 AMU Plaza／KITTE 博多買嘢，午餐揀晒博多站商場入面，唔使再行遠。建議約 12:00–13:30 食，14:30 前離開博多站坐地下鐵去天神，15:00 天神地下街＋Pixel Tree 啱啱好；邊間排長龍就轉同一商場另一間。",
+intro:"首選椒房庵明太子和食，後備 ShinShin 拉麵；其餘短名單保留做後備。上午喺博多站 AMU Plaza／KITTE 博多買嘢，午餐揀晒博多站商場入面，唔使再行遠。約 12:00–13:30 食，14:30 前離開博多站坐地下鐵去天神，15:00 天神地下街＋Pixel Tree 啱啱好；首選排長龍就轉後備。",
 picks:[
-{name:"博多らーめんShinShin KITTE博多店", type:"拉麵", hours:"11:00–23:00（L.O. 22:30）", where:"KITTE 博多（博多站旁）", fit:"買完嘢落去食就得，食完直接去博多站坐地下鐵去天神。", map:"博多らーめんShinShin KITTE博多店 福岡", source:"https://hakata.jp-kitte.jp/shop/pdfimage.jsp?id=5", sourceLabel:"KITTE 博多官方營業時間表"},
-{name:"めんたい料理 博多 椒房庵", type:"明太子和食", hours:"午市 11:00–16:00（L.O. 15:30）", where:"JR 博多シティ「くうてん」9 樓（AMU Plaza 同一棟）", fit:"同上午購物同一棟，唔使出商場；午市開到 16:00，時間最鬆動。", map:"めんたい料理 博多 椒房庵 JR博多シティ くうてん", source:"https://www.kubara.jp/shoplist/shobouan/", sourceLabel:"椒房庵官方店舖頁"},
+{name:"めんたい料理 博多 椒房庵", type:"首選・明太子和食", hours:"午市 11:00–16:00（L.O. 15:30）", where:"JR 博多シティ「くうてん」9 樓（AMU Plaza 同一棟）", fit:"首選：同上午購物同一棟，唔使出商場；午市開到 16:00，時間最鬆動。", map:"めんたい料理 博多 椒房庵 JR博多シティ くうてん", source:"https://www.kubara.jp/shoplist/shobouan/", sourceLabel:"椒房庵官方店舖頁"},
+{name:"博多らーめんShinShin KITTE博多店", type:"後備・拉麵", hours:"11:00–23:00（L.O. 22:30）", where:"KITTE 博多（博多站旁）", fit:"後備：首選排長龍就轉呢間，買完嘢落去食就得，食完直接去博多站坐地下鐵去天神。", map:"博多らーめんShinShin KITTE博多店 福岡", source:"https://hakata.jp-kitte.jp/shop/pdfimage.jsp?id=5", sourceLabel:"KITTE 博多官方營業時間表"},
 {name:"鮨やハレの日 KITTE博多店", type:"壽司", hours:"11:00–23:00（L.O. 22:00）", where:"KITTE 博多（博多站旁）", fit:"全日通開，買嘢買晏咗都唔怕過咗午市。", map:"鮨やハレの日 KITTE博多店 福岡", source:"https://hakata.jp-kitte.jp/shop/pdfimage.jsp?id=5", sourceLabel:"KITTE 博多官方營業時間表"},
 {name:"とんかつ新宿さぼてん KITTE博多店", type:"炸豬扒定食", hours:"11:00–23:00（L.O. 22:00）", where:"KITTE 博多（博多站旁）", fit:"同 ShinShin、鮨やハレの日同一商場，三間可以即場睇邊間少人啲。", map:"とんかつ新宿さぼてん KITTE博多店 福岡", source:"https://hakata.jp-kitte.jp/shop/pdfimage.jsp?id=5", sourceLabel:"KITTE 博多官方營業時間表"}
 ]},
 "itin2_1218_05": {
-intro:"15:00 天神地下街＋Pixel Tree 之後食早晚餐，19:00 要到福岡城 teamLab。建議約 17:00–18:15 食，最遲 18:15–18:30 離開餐廳，由天神／赤坂站坐地下鐵去大濠公園站再步行入城，唔好遲到；大濠公園入面嗰間最近福岡城。",
+intro:"首選大濠公園 Royal Garden Cafe，其餘短名單保留做後備。15:00 天神地下街＋Pixel Tree 之後食早晚餐，19:00 要到福岡城 teamLab。約 17:00–18:15 食，18:30 前離開餐廳趕 19:00 teamLab；首選喺大濠公園入面，最近福岡城，食完步行入城最穩。",
 picks:[
-{name:"ロイヤルガーデンカフェ大濠公園", type:"Cafe・西式", hours:"星期一至五 11:00–20:30 L.O.（9–2 月 L.O. 20:00）", where:"大濠公園內（ボートハウス大濠パーク 1 樓）", fit:"四間入面最近福岡城：天神坐地下鐵去大濠公園站再行過去，食完步行去福岡城跡，18:30 前走就得。", map:"ロイヤルガーデンカフェ大濠公園 福岡", source:"http://royal-gardencafe.com/ohoripark/", sourceLabel:"餐廳官方頁"},
+{name:"ロイヤルガーデンカフェ大濠公園", type:"首選・Cafe・西式", hours:"星期一至五 11:00–20:30 L.O.（9–2 月 L.O. 20:00）", where:"大濠公園內（ボートハウス大濠パーク 1 樓）", fit:"首選：四間入面最近福岡城，天神坐地下鐵去大濠公園站再行過去，食完步行去福岡城跡，18:30 前走趕 19:00 teamLab。", map:"ロイヤルガーデンカフェ大濠公園 福岡", source:"http://royal-gardencafe.com/ohoripark/", sourceLabel:"餐廳官方頁"},
 {name:"博多ふる里割烹 魚村", type:"博多和食・割烹", hours:"17:00–24:00（星期日休息）", where:"赤坂 1-1-18（赤坂站一帶）", fit:"天神行去赤坂站方向，食完赤坂站坐一站地下鐵去大濠公園站再步行入城；18:20 前離開。", map:"博多ふる里割烹 魚村 赤坂 福岡", source:"http://www.gyoson.jp/", sourceLabel:"餐廳官方頁"},
 {name:"梅山鉄平食堂 本店", type:"定食（魚／肉／野菜菜單）", hours:"11:30–21:00（L.O. 20:30，星期三休息）", where:"渡邊通 3-6-1（天神南一帶）", fit:"全日通開，唔使等晚市開門；食完去天神站坐地鐵返大濠公園，18:15 前離開。", map:"梅山鉄平食堂 本店 渡辺通 福岡", source:"http://umeyamateppei.com/", sourceLabel:"餐廳官方頁"},
 {name:"もつ鍋一藤 天神西通り店", type:"もつ鍋", hours:"星期五 17:00–23:30", where:"大名 2-6-4（天神西通り）", fit:"17:00 開門即入座先趕得切，鍋物需時，18:15 前一定要離開去天神站坐地鐵返大濠公園。", map:"もつ鍋一藤 天神西通り店 福岡", source:"https://www.ichifuji-f.jp/nishidori/", sourceLabel:"餐廳官方頁"}
 ]},
 "itin2_1221_01": {
-intro:"酒店喺祇園，今日去鹿兒島。早餐保留博多站／博多站前短名單，建議約 7:30–8:30 食，食完返博多站搭新幹線去鹿兒島中央（約 1 小時 20–45 分鐘），唔好太晏出發。",
+intro:"首選喜水丸和定食，排長龍就改 DACOMECCA 外賣麵包；其餘短名單保留做後備。酒店喺祇園，今日去鹿兒島，約 7:30–8:30 食，食完返博多站搭新幹線去鹿兒島中央（約 1 小時 20–45 分鐘），唔好太晏出發。",
 picks:[
-{name:"どんぶり居酒屋 喜水丸 KITTE博多店", type:"和定食・丼飯", hours:"朝市 7:30–10:30／11:00–23:00", where:"KITTE 博多 B1（博多站旁）", fit:"喺博多站食完直接入閘搭新幹線去鹿兒島中央，路線最順。", map:"どんぶり居酒屋 喜水丸 KITTE博多店 福岡", source:"https://hakata.jp-kitte.jp/shop/pdfimage.jsp?id=5", sourceLabel:"KITTE 博多官方營業時間表"},
+{name:"どんぶり居酒屋 喜水丸 KITTE博多店", type:"首選・和定食・丼飯", hours:"朝市 7:30–10:30／11:00–23:00", where:"KITTE 博多 B1（博多站旁）", fit:"首選：喺博多站食完直接入閘搭新幹線去鹿兒島中央，路線最順；排長龍就改 DACOMECCA 外賣麵包。", map:"どんぶり居酒屋 喜水丸 KITTE博多店 福岡", source:"https://hakata.jp-kitte.jp/shop/pdfimage.jsp?id=5", sourceLabel:"KITTE 博多官方營業時間表"},
 {name:"粥餐庁 KITTE博多店", type:"粥", hours:"7:30–22:00（L.O. 21:30）", where:"KITTE 博多（博多站旁）", fit:"同喜水丸同一商場，朝早開門，食完返博多站搭新幹線一樣順路。", map:"粥餐庁 KITTE博多店 福岡", source:"https://hakata.jp-kitte.jp/shop/pdfimage.jsp?id=5", sourceLabel:"KITTE 博多官方營業時間表"},
-{name:"DACOMECCA", type:"麵包・Cafe", hours:"7:00–19:00（Cafe 7:00–18:00，不定休、售完即止）", where:"博多駅前 4-14-1（博多站步行範圍）", fit:"可以坐低食亦可以外賣拎住走；人多排隊嗰陣外賣最穩陣，之後步行返博多站搭新幹線。出發前確認當日有冇休息。", map:"DACOMECCA 博多駅前4-14-1 福岡", source:"https://en.fukuoka-leapup.jp/gourmet/202402.25566", sourceLabel:"營業時間資料來源"},
+{name:"DACOMECCA", type:"後備・麵包・Cafe", hours:"7:00–19:00（Cafe 7:00–18:00，不定休、售完即止）", where:"博多駅前 4-14-1（博多站步行範圍）", fit:"後備：喜水丸排長龍就改呢間外賣麵包拎住走，之後步行返博多站搭新幹線。出發前確認當日有冇休息。", map:"DACOMECCA 博多駅前4-14-1 福岡", source:"https://en.fukuoka-leapup.jp/gourmet/202402.25566", sourceLabel:"營業時間資料來源"},
 {name:"WHITE GLASS COFFEE 福岡店", type:"Cafe 早餐", hours:"8:00–20:00（早餐供應至 10:00）", where:"博多駅前 3-16-3（博多站步行範圍）", fit:"8:00 開門，食完步行返博多站搭新幹線去鹿兒島中央，時間啱啱好。", map:"WHITE GLASS COFFEE 福岡 博多駅前3-16-3", source:"https://whiteglasscoffee.com/", sourceLabel:"餐廳官方頁"}
+]},
+"itin6_1221_lunch": {
+intro:"櫻島港之後去天文館午餐，食完去鹿兒島水族館（最後入場 17:00）。三類各一間，21/12 星期一營業時間已核實，附來源同 Maps：熊襲亭最後落單 13:30 要早到，いちにぃさん午餐菜單到 15:00，こむらさき開到 18:00 最鬆動。",
+picks:[
+{name:"遊食豚彩いちにぃさん 天文館店", type:"黑豚", hours:"星期一 11:00–21:30（午餐菜單 11:00–15:00，L.O. 21:00；無休，年始除外）", where:"東千石町11-6 そばビル 2・3F（天文館通電停步行約 2 分鐘）", fit:"黑豚涮涮鍋同黑豚午餐定食，午餐到 15:00，櫻島港過嚟時間最鬆。", map:"遊食豚彩いちにぃさん 天文館店 鹿児島市東千石町11-6", source:"https://ichiniisan.jp/access/tenmonkan/", sourceLabel:"餐廳官方店舖頁"},
+{name:"ラーメン専門 こむらさき 天文館店", type:"鹿兒島拉麵", hours:"星期一 11:00–18:00（定休：每月第 3 個星期四，臨時休業除外）", where:"東千石町11-19（天文館通電停步行約 2 分鐘）", fit:"老字號鹿兒島拉麵，開到 18:00，午餐遲咗都食到，食完去水族館。", map:"ラーメン専門 こむらさき 天文館店 鹿児島市東千石町11-19", source:"https://www.kagoshimakomurasaki.com/shop.html", sourceLabel:"餐廳官方店舖頁"},
+{name:"正調さつま料理 熊襲亭", type:"鄉土料理", hours:"星期一午市 11:30–14:00（L.O. 13:30；只休 12/31、1/1）", where:"東千石町6-10（天文館通電停步行約 3 分鐘）", fit:"薩摩鄉土料理老店，想食呢間要 13:30 前落單，櫻島港之後唔好拖太晏。", map:"正調さつま料理 熊襲亭 鹿児島市東千石町6-10", source:"https://www.kumasotei.com/about", sourceLabel:"餐廳官方營業頁"}
+]},
+"itin6_1221_dinner": {
+intro:"水族館之後返天文館輕食為主，食完返鹿兒島中央站行 AMU 聖誕市集再上新幹線，唔好坐太夜。21/12 星期一營業時間已核實，附來源同 Maps：むじゃき料理最後落單 18:15 要早到，太晏就揀吾愛人或者豚とろ。",
+picks:[
+{name:"天文館 吾愛人 本店", type:"輕食・鄉土小食", hours:"星期一 17:00–23:00（L.O. 22:00；無定休）", where:"東千石町9-14（天文館通電停步行約 2 分鐘）", fit:"味噌關東煮、薩摩揚げ等鄉土小食輕食，唔使食套餐，食完去鹿兒島中央站 AMU 市集。", map:"天文館 吾愛人 本店 鹿児島市東千石町9-14", source:"https://www.kagoshima-yokanavi.jp/gourmet/10286", sourceLabel:"鹿兒島市官方觀光頁"},
+{name:"鹿児島ラーメン豚とろ 天文館本店", type:"輕食・鹿兒島拉麵", hours:"星期一 11:00–15:00／17:00–翌 2:00（不定休）", where:"山之口町9-41（高見馬場電停步行約 3 分鐘、天文館通約 7 分鐘）", fit:"一碗拉麵快食輕食，夜晚開得晏，水族館玩晏咗都趕得切，食完去 AMU 市集再上車。", map:"鹿児島ラーメン豚とろ 天文館本店 鹿児島市山之口町9-41", source:"https://www.kagoshima-yokanavi.jp/gourmet/10265", sourceLabel:"鹿兒島市官方觀光頁"},
+{name:"天文館むじゃき 本店（白熊菓琲）", type:"輕食・白熊", hours:"11:00–19:00（料理 L.O. 18:15、白熊／飲品 L.O. 18:30；不定休，出發前睇官方公告）", where:"千日町5-8（天文館電停步行約 3 分鐘）", fit:"白熊加輕食，水族館早走先趕得切 18:15 落單；太晏就轉吾愛人或者豚とろ。", map:"天文館むじゃき 本店 鹿児島市千日町5-8", source:"https://mujyaki.co.jp/business-information/", sourceLabel:"餐廳官方營業時間頁"}
 ]}
+
 };
 /* 舊 seed 標題／備註 → 新寫法：只喺原文一字不改嗰陣先換，用戶自己改過就唔郁 */
 var MEAL_NOTE_UPDATES = {
-"itin2_1218_03":{day:"2026-12-18", fromTitle:"午餐：TBC", toTitle:"午餐：短名單自己揀", fromNote:["TBC（未定）— 博多站附近人氣餐廳，按下面食物分類慢慢揀，食完去福岡美術館。","博多站商場入面 4 間短名單（拉麵／明太子和食／壽司／炸豬扒），附營業時間同 Maps，食完去 15:00 福岡美術館。"], toNote:"博多站商場入面 4 間短名單（拉麵／明太子和食／壽司／炸豬扒），附營業時間同 Maps，食完坐地下鐵去天神，15:00 天神地下街＋Pixel Tree。", fromTransport:"博多站步行範圍；食完由博多站坐地鐵去大濠公園站。", toTransport:"博多站步行範圍；食完由博多站坐地下鐵空港線（往姪浜方向）去天神站，行天神地下街。"},
-"itin2_1218_05":{day:"2026-12-18", fromTitle:"晚餐：TBC", toTitle:"晚餐：短名單自己揀", fromNote:"TBC（未定）— 大濠公園／赤坂／天神一帶人氣餐廳，按下面食物分類慢慢揀，食完去福岡城睇 TeamLab。", toNote:"大濠公園／赤坂／天神 4 間短名單，附營業時間同離開時間，食完趕 19:00 福岡城 teamLab。", fromTransport:"美術館一帶步行去赤坂／天神方向餐廳；或者大濠公園站坐地鐵一站到赤坂站、兩站到天神站。", toTransport:"天神一帶步行去餐廳；食完由天神／赤坂站坐地下鐵空港線去大濠公園站，再步行去福岡城跡，唔好遲到。"},
-"itin2_1221_01":{day:"2026-12-21", fromTitle:"早餐：Suggestion by AI", toTitle:"早餐：短名單自己揀", fromNote:["Suggestion by AI（種類：咖啡店／麵包）— 酒店附近人氣之選：祇園站附近咖啡店食早餐，或去博多站買人氣麵包返酒店食。距離酒店約 5–8 分鐘步程。","博多站／博多站前 4 間早餐短名單（和定食／粥／麵包／Cafe），附營業時間同 Maps，食完去筑紫口搭巴士去 LaLaport。"], toNote:"博多站／博多站前 4 間早餐短名單（和定食／粥／麵包／Cafe），附營業時間同 Maps，食完返博多站搭新幹線去鹿兒島中央。", fromTransport:"步行範圍內，無需坐車。", toTransport:"步行去博多站一帶食早餐；食完返博多站搭新幹線去鹿兒島中央。"}
+"itin2_1218_03":{day:"2026-12-18", fromTitle:["午餐：TBC","午餐：短名單自己揀"], toTitle:"午餐：首選椒房庵明太子和食", fromNote:["TBC（未定）— 博多站附近人氣餐廳，按下面食物分類慢慢揀，食完去福岡美術館。","博多站商場入面 4 間短名單（拉麵／明太子和食／壽司／炸豬扒），附營業時間同 Maps，食完去 15:00 福岡美術館。","博多站商場入面 4 間短名單（拉麵／明太子和食／壽司／炸豬扒），附營業時間同 Maps，食完坐地下鐵去天神，15:00 天神地下街＋Pixel Tree。"], toNote:"首選椒房庵明太子和食，後備 ShinShin 拉麵，其餘短名單保留做後備，附營業時間同 Maps。約 12:00–13:30 食，14:30 前離開博多站坐地下鐵去天神，15:00 天神地下街＋Pixel Tree。", fromTransport:["博多站步行範圍；食完由博多站坐地鐵去大濠公園站。"], toTransport:"博多站步行範圍；食完由博多站坐地下鐵空港線（往姪浜方向）去天神站，行天神地下街。"},
+"itin2_1218_05":{day:"2026-12-18", fromTitle:["晚餐：TBC","晚餐：短名單自己揀"], toTitle:"晚餐：首選 Royal Garden Cafe（大濠公園）", fromNote:["TBC（未定）— 大濠公園／赤坂／天神一帶人氣餐廳，按下面食物分類慢慢揀，食完去福岡城睇 TeamLab。","大濠公園／赤坂／天神 4 間短名單，附營業時間同離開時間，食完趕 19:00 福岡城 teamLab。"], toNote:"首選大濠公園 Royal Garden Cafe，其餘短名單保留做後備，附營業時間同 Maps。18:30 前離開餐廳，趕 19:00 福岡城 teamLab。", fromTransport:["美術館一帶步行去赤坂／天神方向餐廳；或者大濠公園站坐地鐵一站到赤坂站、兩站到天神站。"], toTransport:"天神一帶步行去餐廳；食完由天神／赤坂站坐地下鐵空港線去大濠公園站，再步行去福岡城跡，唔好遲到。"},
+"itin2_1221_01":{day:"2026-12-21", fromTitle:["早餐：Suggestion by AI","早餐：短名單自己揀"], toTitle:"早餐：首選喜水丸和定食", fromNote:["Suggestion by AI（種類：咖啡店／麵包）— 酒店附近人氣之選：祇園站附近咖啡店食早餐，或去博多站買人氣麵包返酒店食。距離酒店約 5–8 分鐘步程。","博多站／博多站前 4 間早餐短名單（和定食／粥／麵包／Cafe），附營業時間同 Maps，食完去筑紫口搭巴士去 LaLaport。","博多站／博多站前 4 間早餐短名單（和定食／粥／麵包／Cafe），附營業時間同 Maps，食完返博多站搭新幹線去鹿兒島中央。"], toNote:"首選喜水丸和定食，排長龍就改 DACOMECCA 外賣麵包，其餘短名單保留做後備，附營業時間同 Maps。食完返博多站搭新幹線去鹿兒島中央。", fromTransport:["步行範圍內，無需坐車。"], toTransport:"步行去博多站一帶食早餐；食完返博多站搭新幹線去鹿兒島中央。"},
+"itin6_1221_lunch":{day:"2026-12-21", fromTitle:["午餐：天文館一帶"], toTitle:"午餐：天文館短名單（黑豚／拉麵／鄉土料理）", fromNote:["天文館一帶自己揀。⚠️ 仙巖園內御膳所櫻華亭 21–23/12 休息，唔好預嗰間午餐。","天文館一帶自己揀。⚠️ 仙巖園內御膳所櫻華亭 21–23/12 休息，午餐去天文館一帶食。"], toNote:"天文館短名單三類：黑豚、鹿兒島拉麵、鄉土料理各一間，21/12 星期一營業時間已核實，附來源同 Maps。⚠️ 仙巖園內御膳所櫻華亭 21–23/12 休息，唔好預嗰間午餐。", fromTransport:[], toTransport:"櫻島港一帶去天文館；食完前往鹿兒島水族館。"},
+"itin6_1221_dinner":{day:"2026-12-21", fromTitle:["晚餐：天文館"], toTitle:"晚餐：天文館輕食短名單", fromNote:["水族館之後返天文館食晚餐，食完返鹿兒島中央站行聖誕市集再上新幹線，唔好太夜，翌日回港。"], toNote:"輕食為主：鄉土小食、鹿兒島拉麵或者白熊輕食，21/12 星期一營業時間已核實，附來源同 Maps。食完返鹿兒島中央站行 AMU 聖誕市集再上新幹線，唔好太夜，翌日回港。", fromTransport:[], toTransport:"水族館一帶返天文館晚餐；食完前往鹿兒島中央站。"}
 };
 
 function seedDays(){
@@ -817,7 +889,15 @@ function seedDays(){
    開支唔重複計 Pass；21 號改去鹿兒島，取代 LaLaport／天神，早餐短名單保留；
    版本 7（2026-12-13）：只改 19 號夜晚，阿蘇 Day Tour 照舊，18:00 回程返博多站
    筑紫口之後去天神聖誕市集 TENJIN CHRISTMAS ADVENT 食晚餐，取代晚餐 AI 建議；
-   21 號鹿兒島不變，唔再有天神聖誕市集。其他日子原封不動。
+   21 號鹿兒島不變，唔再有天神聖誕市集；
+   版本 8（2026-12-14）：19 號已報 KKday「九州一日遊｜阿蘇山、草千里、
+   高千穗峽谷（福岡出發）」（商品編號 266452），包高千穗遊船、餐飲自理，
+   集合以 KKday 憑證為準；景點次序、上車安排同夜晚天神聖誕市集保留；
+   版本 9（2026-12-14）：19 號午餐定草千里食堂（ニュー草千里 2 樓），
+   附營業時間、食券制食法、餐牌價錢、1 樓咖啡／雪糕／手信同 Google Maps 連結；
+   版本 10（2026-12-14）：未定／TBC 項目定案——出發前清單（首頁）、三餐首選、
+   21 號天文館午晚餐短名單、20 號夢 Town 晚餐同免費煙花、19 號市集決定線、
+   22 號早餐同上午。已定行程、記帳、購物／行李清單、入境 QR、同步同設定唔郁。
    每項有固定 id，舊版項目會入 tombstones，雲端舊資料唔會將舊行程帶返嚟。 */
 return {
 "2026-12-17":[
@@ -831,35 +911,35 @@ return {
 "2026-12-18":[
 {id:"itin2_1218_01", updatedAt:0, time:"早餐", emoji:"🍚", title:"早餐：食堂 おわん", place:"食堂おわん 博多", note:"日式定食早餐，食完去博多站買嘢。", transport:"酒店步行前往博多站一帶。"},
 {id:"itin2_1218_02", updatedAt:0, time:"10:00", emoji:"🛍️", title:"Hands、Daiso、3Coins、Pokemon Centre、HMV", place:"Hands Hakata AMU Plaza", note:"博多站 AMU Plaza／KITTE 博多一帶一次過行晒：Hands、Daiso、3Coins、Pokemon Centre（AMU Plaza 8 樓）同 HMV。", transport:"祇園站坐地下鐵空港線一站到博多站，博多口出口上 AMU Plaza；KITTE 博多喺博多站旁邊，步行即達。"},
-{id:"itin2_1218_03", updatedAt:0, time:"午餐", emoji:"🍜", title:"午餐：短名單自己揀", place:"", note:"博多站商場入面 4 間短名單（拉麵／明太子和食／壽司／炸豬扒），附營業時間同 Maps，食完坐地下鐵去天神，15:00 天神地下街＋Pixel Tree。", ai:true, mealShortlist:MEAL_SHORTLISTS["itin2_1218_03"], transport:"博多站步行範圍；食完由博多站坐地下鐵空港線（往姪浜方向）去天神站，行天神地下街。"},
+{id:"itin2_1218_03", updatedAt:0, time:"午餐", emoji:"🍜", title:"午餐：首選椒房庵明太子和食", place:"", note:"首選椒房庵明太子和食，後備 ShinShin 拉麵，其餘短名單保留做後備，附營業時間同 Maps。約 12:00–13:30 食，14:30 前離開博多站坐地下鐵去天神，15:00 天神地下街＋Pixel Tree。", ai:true, mealShortlist:MEAL_SHORTLISTS["itin2_1218_03"], transport:"博多站步行範圍；食完由博多站坐地下鐵空港線（往姪浜方向）去天神站，行天神地下街。"},
 {id:"itin6_1218_tenjin", updatedAt:0, time:"15:00", emoji:"🛍️", title:"天神地下街＋Pixel Tree", place:"ONE FUKUOKA BLDG. Tenjin 1-11-1 Fukuoka", note:"行天神地下街，再去 ONE FUKUOKA BLDG. 門外（天神1丁目11-1）睇 5.7 米高 Pixel Tree 像素樹藝術品，影相位嚟。", ticketHeading:TICKET_NOTES["itin6_1218_tenjin"].heading, ticketNote:TICKET_NOTES["itin6_1218_tenjin"].note, ticketUrl:TICKET_NOTES["itin6_1218_tenjin"].url, ticketLabel:TICKET_NOTES["itin6_1218_tenjin"].label, transport:"午餐後博多站坐地下鐵空港線（往姪浜方向）到「天神站」，行天神地下街同去 ONE FUKUOKA BLDG. 門外；之後由天神／赤坂站坐地下鐵去大濠公園站，接晚餐同 19:00 福岡城 teamLab，唔好遲到。"},
-{id:"itin2_1218_05", updatedAt:0, time:"晚餐", emoji:"🍽️", title:"晚餐：短名單自己揀", place:"", note:"大濠公園／赤坂／天神 4 間短名單，附營業時間同離開時間，食完趕 19:00 福岡城 teamLab。", ai:true, mealShortlist:MEAL_SHORTLISTS["itin2_1218_05"], transport:"天神一帶步行去餐廳；食完由天神／赤坂站坐地下鐵空港線去大濠公園站，再步行去福岡城跡，唔好遲到。"},
+{id:"itin2_1218_05", updatedAt:0, time:"晚餐", emoji:"🍽️", title:"晚餐：首選 Royal Garden Cafe（大濠公園）", place:"", note:"首選大濠公園 Royal Garden Cafe，其餘短名單保留做後備，附營業時間同 Maps。18:30 前離開餐廳，趕 19:00 福岡城 teamLab。", ai:true, mealShortlist:MEAL_SHORTLISTS["itin2_1218_05"], transport:"天神一帶步行去餐廳；食完由天神／赤坂站坐地下鐵空港線去大濠公園站，再步行去福岡城跡，唔好遲到。"},
 {id:"itin2_1218_06", updatedAt:0, time:"19:00", emoji:"✨", title:"福岡城 TeamLab", place:"福岡城跡 teamLab 福岡", note:"福岡城跡夜晚活動，夜晚嘅福岡城石垣光影展。", ticketHeading:TICKET_NOTES["itin2_1218_06"].heading, ticketNote:TICKET_NOTES["itin2_1218_06"].note, ticketUrl:TICKET_NOTES["itin2_1218_06"].url, ticketLabel:TICKET_NOTES["itin2_1218_06"].label, transport:"由大濠公園經公園步道步行去福岡城跡約 10–15 分鐘；如由天神出發，坐地鐵到大濠公園站再步行前往。"},
 {id:"itin2_1218_07", updatedAt:0, time:"20:30", emoji:"🎄", title:"大濠公園－聖誕燈飾", place:"Ohori Park Fukuoka Christmas Illumination", note:"夜晚睇大濠公園聖誕燈飾，湖邊散步影相。", transport:"福岡城跡步行落返大濠公園；回酒店由大濠公園站坐地下鐵空港線（往福岡機場方向）到祇園站，5 號出口步行約 3 分鐘。"}
 ],
 "2026-12-19":[
-{id:"itin2_1219_01", updatedAt:0, time:"早餐", emoji:"🍔", title:"早餐：McDonald's", place:"McDonald's Hakata Fukuoka", note:"出發前食飽，Day Tour 車程長。", transport:"酒店步行去博多站附近分店。"},
-{id:"itin2_1219_02", updatedAt:0, time:"07:50", emoji:"🚌", title:"上車去程（福岡東方酒店集合）", place:"Hotel Oriental Fukuoka Hakata Station", note:"阿蘇 Day Tour 集合點，唔好遲到呀！", transport:"酒店步行去博多站，集合點喺博多站筑紫口一邊嘅福岡東方酒店門前。"},
-{id:"itin2_1219_03", updatedAt:0, time:"AM 1", emoji:"🌋", title:"阿蘇山", place:"Mount Aso Nakadake Crater", note:"睇火山口（視乎當日火山活動管制）。", transport:"旅遊巴直達。"},
-{id:"itin2_1219_04", updatedAt:0, time:"AM 2", emoji:"⛩️", title:"上色見熊野座神社", place:"Kamishikimi Kumanoimasu Shrine", note:"石燈籠參道好靚，記得著舒服鞋。", transport:"旅遊巴直達。"},
-{id:"itin2_1219_05", updatedAt:0, time:"AM 3", emoji:"🌿", title:"草千里海濱（草千里ヶ浜）", place:"Kusasenri Aso", note:"大草原＋火山景。", transport:"旅遊巴直達。"},
-{id:"itin2_1219_06", updatedAt:0, time:"午餐", emoji:"🍱", title:"午餐：草千里餐廳", place:"Kusasenri Restaurant Aso", note:"可試阿蘇赤牛丼。", transport:"景點旁，無需交通。"},
-{id:"itin2_1219_07", updatedAt:0, time:"PM 1", emoji:"🏞️", title:"高千穗峽谷", place:"Takachiho Gorge", note:"峽谷步道影相位。", transport:"旅遊巴直達。"},
-{id:"itin2_1219_08", updatedAt:0, time:"PM 2", emoji:"🚣", title:"高千穗遊船", place:"Takachiho Gorge Boat Rental", note:"划船睇真名井瀑布（視乎當日水位／天氣）。", transport:"峽谷內步行前往碼頭。"},
-{id:"itin2_1219_09", updatedAt:0, time:"18:00", emoji:"🚌", title:"上車回程（博多站筑紫口落車）", place:"Hakata Station Chikushi Exit", note:"回程落車點：博多站筑紫口。實際到達時間視乎 Day Tour 回程，之後去天神聖誕市集；如果回程太夜／太攰就直接返酒店，唔好勉強。", transport:"旅遊巴直達博多站筑紫口；之後博多站搭地下鐵空港線去天神站約 5 分鐘去聖誕市集，或者太夜／太攰就步行或一站地鐵直接返酒店。"},
-{id:"itin7_1219_tenjin_xmas", updatedAt:0, time:"夜晚（回程後）", emoji:"🎄", title:"天神聖誕市集 TENJIN CHRISTMAS ADVENT（晚餐）", place:"福岡市役所西側ふれあい広場 天神1-8-1 福岡", note:"阿蘇 Day Tour 回程返博多站筑紫口之後去。19 號星期六開 12:00–23:00、最後落單 22:45，入場免費。當晚晚餐喺市集食小食／熱紅酒，取代原本晚餐 AI 建議。實際到達時間視乎 Day Tour 回程，市集開到 23:00 所以遲返都仲去到；如果回程太夜／太攰就直接返酒店，唔好勉強，翌日 20 號要早起去別府。", ticketHeading:TICKET_NOTES["itin7_1219_tenjin_xmas"].heading, ticketNote:TICKET_NOTES["itin7_1219_tenjin_xmas"].note, ticketUrl:TICKET_NOTES["itin7_1219_tenjin_xmas"].url, ticketLabel:TICKET_NOTES["itin7_1219_tenjin_xmas"].label, transport:"博多站搭地下鐵空港線去天神站約 5 分鐘，落車步行約 4 分鐘去福岡市役所西側ふれあい広場（天神1-8-1）；行完由天神站搭地下鐵空港線返祇園站，步行返酒店。如果回程太夜／太攰，博多站筑紫口直接步行或一站地鐵返酒店，唔好勉強。"}
+{id:"itin2_1219_01", updatedAt:0, time:"早餐", emoji:"🍔", title:"早餐：McDonald's", place:"McDonald's Hakata Fukuoka", note:"早餐自理（KKday 行程唔包餐飲）。出發前食飽，Day Tour 車程長。", transport:"酒店步行去博多站附近分店。"},
+{id:"itin2_1219_02", updatedAt:0, time:"07:50", emoji:"🚌", title:"上車去程（福岡東方酒店集合）", place:"Hotel Oriental Fukuoka Hakata Station", note:"已報 KKday「九州一日遊｜阿蘇山、草千里、高千穗峽谷（福岡出發）」（商品編號 266452），包高千穗遊船，唔使另外訂船。出發前對憑證：集合地點同時間以 KKday 憑證為準（產品頁標準集合 8:00–9:00），提早 10 分鐘到，逾時不候。餐飲自理，早、午、晚餐都唔包。著舒適鞋，行程有步行。", ticketHeading:TICKET_NOTES["itin2_1219_02"].heading, ticketNote:TICKET_NOTES["itin2_1219_02"].note, ticketUrl:TICKET_NOTES["itin2_1219_02"].url, ticketLabel:TICKET_NOTES["itin2_1219_02"].label, transport:"酒店步行去博多站，集合點喺博多站筑紫口一邊嘅福岡東方酒店門前；實際集合地點同時間以 KKday 憑證為準，提早 10 分鐘到，逾時不候。"},
+{id:"itin2_1219_03", updatedAt:0, time:"AM 1", emoji:"🌋", title:"阿蘇山", place:"Mount Aso Nakadake Crater", note:"睇火山口（視乎當日火山活動管制）。行程贈送阿蘇山火山口接駁車票；如阿蘇山關閉，贈送項目唔退款、唔更改。", ticketHeading:TICKET_NOTES["itin2_1219_03"].heading, ticketNote:TICKET_NOTES["itin2_1219_03"].note, ticketUrl:TICKET_NOTES["itin2_1219_03"].url, ticketLabel:TICKET_NOTES["itin2_1219_03"].label, transport:"旅遊巴直達。"},
+{id:"itin2_1219_04", updatedAt:0, time:"AM 2", emoji:"⛩️", title:"上色見熊野座神社", place:"Kamishikimi Kumanoimasu Shrine", note:"石燈籠參道好靚，行程有步行，記得著舒適鞋。", transport:"旅遊巴直達。"},
+{id:"itin2_1219_05", updatedAt:0, time:"AM 3", emoji:"🌿", title:"草千里海濱（草千里ヶ浜）", place:"Kusasenri Aso", note:"大草原＋火山景，著舒適鞋慢慢行。", transport:"旅遊巴直達。"},
+{id:"itin2_1219_06", updatedAt:0, time:"午餐", emoji:"🍱", title:"午餐：草千里食堂（ニュー草千里 2 樓）", place:"ニュー草千里 草千里食堂 阿蘇", note:"午餐自理（KKday 行程唔包餐飲）。ニュー草千里 2 樓「草千里食堂」，喺草千里正面停車場旁。11:00–16:00、最後落單 15:00，冬季天氣差可能提早閂。食券制 food court：買飛、自己搵位、叫號攞餐。", ticketHeading:TICKET_NOTES["itin2_1219_06"].heading, ticketNote:TICKET_NOTES["itin2_1219_06"].note, ticketUrl:TICKET_NOTES["itin2_1219_06"].url, ticketLabel:TICKET_NOTES["itin2_1219_06"].label, transport:"草千里正面停車場旁，景點旁步行即到，無需交通；跟團停留時間內食完，落 1 樓買手信唔好遲上車。"},
+{id:"itin2_1219_07", updatedAt:0, time:"PM 1", emoji:"🏞️", title:"高千穗峽谷", place:"Takachiho Gorge", note:"峽谷步道影相位，著舒適鞋。", transport:"旅遊巴直達。"},
+{id:"itin2_1219_08", updatedAt:0, time:"PM 2", emoji:"🚣", title:"高千穗遊船（已包，唔使另外訂船）", place:"Takachiho Gorge Boat Rental", note:"划船睇真名井瀑布。遊船已包喺 KKday 行程，2–3 人一組共划一艘，單人會同其他團員同船；如因不可抗力取消遊船，退回 ¥2,000／位。", ticketHeading:TICKET_NOTES["itin2_1219_08"].heading, ticketNote:TICKET_NOTES["itin2_1219_08"].note, ticketUrl:TICKET_NOTES["itin2_1219_08"].url, ticketLabel:TICKET_NOTES["itin2_1219_08"].label, transport:"峽谷內步行前往碼頭，著舒適鞋。"},
+{id:"itin2_1219_09", updatedAt:0, time:"18:00", emoji:"🚌", title:"上車回程（博多站筑紫口落車）", place:"Hakata Station Chikushi Exit", note:"回程落車點：博多站筑紫口。週末塞車可能縮短停留、回程時間或有變動，唔好預約晚餐。決定線：回程返到博多仲早、唔太攰就去天神聖誕市集（開到 23:00）；太夜／太攰就直接返酒店，唔好勉強。", transport:"旅遊巴直達博多站筑紫口；之後博多站搭地下鐵空港線去天神站約 5 分鐘去聖誕市集，或者太夜／太攰就步行或一站地鐵直接返酒店。"},
+{id:"itin7_1219_tenjin_xmas", updatedAt:0, time:"夜晚（回程後）", emoji:"🎄", title:"天神聖誕市集 TENJIN CHRISTMAS ADVENT（晚餐）", place:"福岡市役所西側ふれあい広場 天神1-8-1 福岡", note:"阿蘇 Day Tour 回程返博多站筑紫口之後去。19 號星期六開 12:00–23:00、最後落單 22:45，入場免費。當晚晚餐自理（KKday 行程唔包晚餐），喺市集食小食／熱紅酒，唔好預約晚餐。決定線：回程返到博多仲早、唔太攰就去（市集開到 23:00，遲返都仲去到）；太夜／太攰就直接返酒店，唔好勉強，翌日 20 號要早起去別府。", ticketHeading:TICKET_NOTES["itin7_1219_tenjin_xmas"].heading, ticketNote:TICKET_NOTES["itin7_1219_tenjin_xmas"].note, ticketUrl:TICKET_NOTES["itin7_1219_tenjin_xmas"].url, ticketLabel:TICKET_NOTES["itin7_1219_tenjin_xmas"].label, transport:"博多站搭地下鐵空港線去天神站約 5 分鐘，落車步行約 4 分鐘去福岡市役所西側ふれあい広場（天神1-8-1）；行完由天神站搭地下鐵空港線返祇園站，步行返酒店。如果回程太夜／太攰，博多站筑紫口直接步行或一站地鐵返酒店，唔好勉強。"}
 ],
 "2026-12-20":[
 {id:"itin3_1220_01", updatedAt:0, time:"07:30", emoji:"🚶", title:"酒店出發去博多站・買外賣早餐", place:"Hakata Station", note:BEPPU_CORRECTIONS["itin3_1220_01"].note.to, transport:"酒店步行去博多站。"},
 {id:"itin3_1220_02", updatedAt:0, time:"08:00 左右", emoji:"🚆", title:"JR 特急 Sonic：博多 → 別府", place:"Hakata Station", note:BEPPU_CORRECTIONS["itin3_1220_02"].note.to, ticketHeading:TICKET_NOTES["itin3_1220_02"].heading, ticketNote:TICKET_NOTES["itin3_1220_02"].note, ticketUrl:TICKET_NOTES["itin3_1220_02"].url, ticketLabel:TICKET_NOTES["itin3_1220_02"].label, transport:"博多站入閘，坐往別府方向嘅特急 Sonic；外賣早餐上車先食。"},
 {id:"itin3_1220_03", updatedAt:0, time:"10:00 左右", emoji:"🚌", title:"到別府站・巴士去鐵輪", place:"Beppu Station", note:"別府站西口搭龜之井巴士 2、5、24 或 41 號去鐵輪，約 20 分鐘，喺「海地獄前」落車。", ticketHeading:TICKET_NOTES["itin3_1220_03"].heading, ticketNote:TICKET_NOTES["itin3_1220_03"].note, ticketUrl:TICKET_NOTES["itin3_1220_03"].url, ticketLabel:TICKET_NOTES["itin3_1220_03"].label, transport:"別府站西口出，搭龜之井巴士 2／5／24／41 號往鐵輪，約 20 分鐘，喺「海地獄前」落車。"},
-{id:"itin5_1220_kannawa", updatedAt:0, time:"10:30–12:15", emoji:"♨️", title:"鐵輪五地獄（海地獄、鬼石坊主、灶地獄、鬼山、白池）", place:"Umi Jigoku Beppu", note:"先行鐵輪 5 個地獄，全部步行可達；柴石嘅血之池同龍卷地獄留返地獄蒸之後先睇，景點一個都唔刪。", ticketHeading:TICKET_NOTES["itin5_1220_kannawa"].heading, ticketNote:TICKET_NOTES["itin5_1220_kannawa"].note, ticketUrl:TICKET_NOTES["itin5_1220_kannawa"].url, ticketLabel:TICKET_NOTES["itin5_1220_kannawa"].label, transport:"「海地獄前」落車後步行行鐵輪 5 個地獄；行完即刻去地獄蒸工房鐵輪攞籌，唔好先去柴石再折返。"},
-{id:"itin5_1220_steam", updatedAt:0, time:"12:15–14:19", emoji:"♨️", title:"地獄蒸工房鐵輪：攞籌＋自己蒸午餐", place:"Jigokumushi Kobo Kannawa Beppu", note:"行完鐵輪五地獄即刻嚟攞籌。星期日午市高峰有機會等 60–90 分鐘，等候期間行湯煙街／食溫泉布甸買手信；到籌就自己揀食材，用溫泉蒸氣蒸熟嚟食，食完趕 14:19 巴士去柴石。", ticketHeading:TICKET_NOTES["itin5_1220_steam"].heading, ticketNote:TICKET_NOTES["itin5_1220_steam"].note, ticketUrl:TICKET_NOTES["itin5_1220_steam"].url, ticketLabel:TICKET_NOTES["itin5_1220_steam"].label, transport:"鐵輪一帶步行前往；唔接受預約，要現場攞籌。後備：如果等候太長，改搭 14:49 巴士去柴石，之後縮短夢 Town，唔好縮煙花同尾班車嗰段。"},
+{id:"itin5_1220_kannawa", updatedAt:0, time:"10:30–12:15", emoji:"♨️", title:"鐵輪五地獄（海地獄、鬼石坊主、灶地獄、鬼山、白池）", place:"Umi Jigoku Beppu", note:"鐵輪 5 個地獄全部步行可達；之後地獄蒸午餐，再去柴石睇血之池同龍卷地獄。", ticketHeading:TICKET_NOTES["itin5_1220_kannawa"].heading, ticketNote:TICKET_NOTES["itin5_1220_kannawa"].note, ticketUrl:TICKET_NOTES["itin5_1220_kannawa"].url, ticketLabel:TICKET_NOTES["itin5_1220_kannawa"].label, transport:"「海地獄前」落車後步行行鐵輪 5 個地獄；行完去地獄蒸工房鐵輪攞籌。"},
+{id:"itin5_1220_steam", updatedAt:0, time:"12:15–14:19", emoji:"♨️", title:"地獄蒸工房鐵輪：攞籌＋自己蒸午餐", place:"Jigokumushi Kobo Kannawa Beppu", note:"行完鐵輪五地獄即刻嚟攞籌。星期日午市高峰有機會等 60–90 分鐘，等候期間行湯煙街／食溫泉布甸買手信；到籌就自己揀食材，用溫泉蒸氣蒸熟嚟食，食完趕 14:19 巴士去柴石。", ticketHeading:TICKET_NOTES["itin5_1220_steam"].heading, ticketNote:TICKET_NOTES["itin5_1220_steam"].note, ticketUrl:TICKET_NOTES["itin5_1220_steam"].url, ticketLabel:TICKET_NOTES["itin5_1220_steam"].label, transport:"鐵輪一帶步行前往；唔接受預約，要現場攞籌。後備：如果等候太長，改搭 14:49 巴士去柴石，之後縮短夢 Town 購物、晚餐改快食，唔好縮煙花同尾班車嗰段。"},
 {id:"itin5_1220_bus_shibaseki", updatedAt:0, time:"14:19", emoji:"🚌", title:"龜之井 16 號巴士：鐵輪 → 柴石", place:"Chinoike Jigoku Beppu", note:"食完地獄蒸趕呢班車去柴石。星期日鐵輪開 13:49、14:19、14:49，車程 6 分鐘到「血之池地獄前」落車。", ticketHeading:TICKET_NOTES["itin5_1220_bus_shibaseki"].heading, ticketNote:TICKET_NOTES["itin5_1220_bus_shibaseki"].note, ticketUrl:TICKET_NOTES["itin5_1220_bus_shibaseki"].url, ticketLabel:TICKET_NOTES["itin5_1220_bus_shibaseki"].label, transport:"鐵輪搭龜之井 16 號巴士往柴石方向，6 分鐘到「血之池地獄前」。後備：如果地獄蒸等候太長，用 14:49 嗰班，之後縮短夢 Town，唔好縮煙花同尾班車嗰段。"},
-{id:"itin5_1220_shibaseki", updatedAt:0, time:"14:25 起", emoji:"♨️", title:"柴石兩地獄：血之池＋龍卷地獄", place:"Chinoike Jigoku Beppu", note:"睇埋血之池同龍卷地獄，7 個地獄共通券成人 ¥2,400 不變，景點一個都唔刪。睇完唔使折返鐵輪，直接搭同一方向 16 號巴士去北濱。", transport:"「血之池地獄前」落車，步行睇血之池同龍卷地獄；之後喺柴石一帶搭同一方向 16 號巴士往北濱。"},
-{id:"itin5_1220_bus_kitahama", updatedAt:0, time:"約 16:00 到北濱", emoji:"🚌", title:"16 號巴士：柴石 → 北濱", place:"Kitahama Beppu", note:"搭同一方向 16 號巴士去北濱，唔使折返鐵輪，約 16:00 前後到北濱，之後步行去別府塔，16:30 上塔睇黃昏。", transport:"柴石搭龜之井 16 號巴士往北濱方向，約 16:00 前後到北濱；落車後步行去別府塔。如果用咗 14:49 後備巴士，呢段照舊，之後縮短夢 Town 就得。"},
+{id:"itin5_1220_shibaseki", updatedAt:0, time:"14:25 起", emoji:"♨️", title:"柴石兩地獄：血之池＋龍卷地獄", place:"Chinoike Jigoku Beppu", note:"血之池同龍卷地獄，7 個地獄共通券成人 ¥2,400。睇完搭同一方向 16 號巴士去北濱。", transport:"「血之池地獄前」落車，步行睇血之池同龍卷地獄；之後喺柴石一帶搭同一方向 16 號巴士往北濱。"},
+{id:"itin5_1220_bus_kitahama", updatedAt:0, time:"約 16:00 到北濱", emoji:"🚌", title:"16 號巴士：柴石 → 北濱", place:"Kitahama Beppu", note:"搭同一方向 16 號巴士去北濱，約 16:00 前後到，之後步行去別府塔，16:30 上塔睇黃昏。", transport:"柴石搭龜之井 16 號巴士往北濱方向，約 16:00 前後到北濱；落車後步行去別府塔。如果搭 14:49 巴士，之後縮短夢 Town 就得。"},
 {id:"itin4_1220_tower", updatedAt:0, time:"16:30–17:30", emoji:"🗼", title:"別府塔展望台", place:"Beppu Tower", note:"室內 360 度睇別府灣同湯煙市景，黃昏睇日落轉夜景，落雨都去得。", ticketHeading:TICKET_NOTES["itin4_1220_tower"].heading, ticketNote:TICKET_NOTES["itin4_1220_tower"].note, ticketUrl:TICKET_NOTES["itin4_1220_tower"].url, ticketLabel:TICKET_NOTES["itin4_1220_tower"].label, transport:"北濱一帶步行前往別府塔。"},
-{id:"itin4_1220_mall", updatedAt:0, time:"17:30–19:00", emoji:"🛍️", title:"夢 Town 別府（ゆめタウン別府）", place:"ゆめタウン別府", note:"北濱海邊商場：Daiso、Kaldi、超市同餐廳，買手信同食早晚餐一次過搞掂。", ticketHeading:TICKET_NOTES["itin4_1220_mall"].heading, ticketNote:TICKET_NOTES["itin4_1220_mall"].note, ticketUrl:TICKET_NOTES["itin4_1220_mall"].url, ticketLabel:TICKET_NOTES["itin4_1220_mall"].label, transport:"別府塔步行去夢 Town 別府（北濱海邊）；食完步行去 Spa Beach。"},
+{id:"itin4_1220_mall", updatedAt:0, time:"17:30–19:00", emoji:"🛍️", title:"夢 Town 別府（ゆめタウン別府）", place:"ゆめタウン別府", note:"17:30 入商場買手信，晚餐唔預先定店，揀排隊最短嗰間，19:00 前食完，19:30 步行去 Spa Beach。如果地獄蒸等太耐、用咗 14:49 後備巴士，就縮短購物、晚餐改快食。", ticketHeading:TICKET_NOTES["itin4_1220_mall"].heading, ticketNote:TICKET_NOTES["itin4_1220_mall"].note, ticketUrl:TICKET_NOTES["itin4_1220_mall"].url, ticketLabel:TICKET_NOTES["itin4_1220_mall"].label, transport:"別府塔步行去夢 Town 別府（北濱海邊）；食完步行去 Spa Beach。"},
 {id:"itin3_1220_08", updatedAt:0, time:"19:30", emoji:"🎆", title:"別府 Spa Beach 免費區霸位", place:"Beppu Spa Beach Kitahama", note:BEPPU_CORRECTIONS["itin3_1220_08"].note.to, ticketHeading:TICKET_NOTES["itin3_1220_08"].heading, ticketNote:TICKET_NOTES["itin3_1220_08"].note, ticketUrl:TICKET_NOTES["itin3_1220_08"].url, ticketLabel:TICKET_NOTES["itin3_1220_08"].label, transport:BEPPU_SPA_TRANSPORT},
 {id:"itin3_1220_09", updatedAt:0, time:"20:08:08", emoji:"🎇", title:"別府聖誕煙花", place:"Beppu Spa Beach Kitahama", note:BEPPU_CORRECTIONS["itin3_1220_09"].note.to, transport:"原地觀賞；完場即刻步行返別府站，唔好食宵夜。"},
 {id:"itin3_1220_10", updatedAt:0, time:"21:00 前", emoji:"🚶", title:"步行返別府站", place:"Beppu Station", note:BEPPU_CORRECTIONS["itin3_1220_10"].note.to, transport:BEPPU_CORRECTIONS["itin3_1220_10"].transport.to},
@@ -867,19 +947,19 @@ return {
 {id:"itin3_1220_12", updatedAt:0, time:"開支", emoji:"💴", title:BEPPU_EXPENSE_TITLE, place:"", note:BEPPU_EXPENSE_NOTE, transport:""}
 ],
 "2026-12-21":[
-{id:"itin2_1221_01", updatedAt:0, time:"早餐", emoji:"🥐", title:"早餐：短名單自己揀", place:"", note:"博多站／博多站前 4 間早餐短名單（和定食／粥／麵包／Cafe），附營業時間同 Maps，食完返博多站搭新幹線去鹿兒島中央。", ai:true, mealShortlist:MEAL_SHORTLISTS["itin2_1221_01"], transport:"步行去博多站一帶食早餐；食完返博多站搭新幹線去鹿兒島中央。"},
+{id:"itin2_1221_01", updatedAt:0, time:"早餐", emoji:"🥐", title:"早餐：首選喜水丸和定食", place:"", note:"首選喜水丸和定食，排長龍就改 DACOMECCA 外賣麵包，其餘短名單保留做後備，附營業時間同 Maps。食完返博多站搭新幹線去鹿兒島中央。", ai:true, mealShortlist:MEAL_SHORTLISTS["itin2_1221_01"], transport:"步行去博多站一帶食早餐；食完返博多站搭新幹線去鹿兒島中央。"},
 {id:"itin6_1221_shinkansen_go", updatedAt:0, time:"早餐後", emoji:"🚄", title:"JR 九州新幹線：博多 → 鹿兒島中央", place:"Hakata Station", note:"博多搭新幹線去鹿兒島中央，約 1 小時 20–45 分鐘。車票已包喺全九州 JR Pass，指定席預先劃位。", ticketHeading:TICKET_NOTES["itin6_1221_shinkansen_go"].heading, ticketNote:TICKET_NOTES["itin6_1221_shinkansen_go"].note, ticketUrl:TICKET_NOTES["itin6_1221_shinkansen_go"].url, ticketLabel:TICKET_NOTES["itin6_1221_shinkansen_go"].label, transport:"博多站入閘搭九州新幹線往鹿兒島中央；到站後轉 JR 本地線去仙巖園一帶（Pass 包埋），實際班次出發前再對時刻表。"},
 {id:"itin6_1221_senganen", updatedAt:0, time:"上午", emoji:"🌿", title:"仙巖園", place:"Sengan-en Kagoshima", note:"睇櫻島同錦江灣景色嘅大名庭園，御殿同尚古集成館都包喺門票入面。", ticketHeading:TICKET_NOTES["itin6_1221_senganen"].heading, ticketNote:TICKET_NOTES["itin6_1221_senganen"].note, ticketUrl:TICKET_NOTES["itin6_1221_senganen"].url, ticketLabel:TICKET_NOTES["itin6_1221_senganen"].label, transport:"鹿兒島中央站轉 JR 本地線去仙巖園一帶（全九州 Pass 包埋），落車步行入園；實際班次出發前再對時刻表。"},
 {id:"itin6_1221_sakurajima_port", updatedAt:0, time:"中午", emoji:"🌋", title:"櫻島港", place:"Sakurajima Port Kagoshima", note:"去櫻島港一帶睇櫻島同錦江灣，影相位；之後去天文館午餐。", transport:"仙巖園一帶前往櫻島港，之後去天文館一帶午餐；出發前用 Google Maps 確認巴士／步行路線同時間。"},
-{id:"itin6_1221_lunch", updatedAt:0, time:"午餐", emoji:"🍜", title:"午餐：天文館一帶", place:"Tenmonkan Kagoshima", note:"天文館一帶自己揀。⚠️ 仙巖園內御膳所櫻華亭 21–23/12 休息，唔好預嗰間午餐。", transport:"櫻島港一帶去天文館；食完前往鹿兒島水族館。"},
+{id:"itin6_1221_lunch", updatedAt:0, time:"午餐", emoji:"🍜", title:"午餐：天文館短名單（黑豚／拉麵／鄉土料理）", place:"Tenmonkan Kagoshima", note:"天文館短名單三類：黑豚、鹿兒島拉麵、鄉土料理各一間，21/12 星期一營業時間已核實，附來源同 Maps。⚠️ 仙巖園內御膳所櫻華亭 21–23/12 休息，唔好預嗰間午餐。", mealShortlist:MEAL_SHORTLISTS["itin6_1221_lunch"], transport:"櫻島港一帶去天文館；食完前往鹿兒島水族館。"},
 {id:"itin6_1221_aquarium", updatedAt:0, time:"下午", emoji:"🐠", title:"鹿兒島水族館", place:"Kagoshima City Aquarium", note:"下午睇水族館，預留時間慢慢行；最後入場 17:00，唔好太晏到。", ticketHeading:TICKET_NOTES["itin6_1221_aquarium"].heading, ticketNote:TICKET_NOTES["itin6_1221_aquarium"].note, ticketUrl:TICKET_NOTES["itin6_1221_aquarium"].url, ticketLabel:TICKET_NOTES["itin6_1221_aquarium"].label, transport:"天文館一帶前往水族館，出發前用 Google Maps 確認步行／市電路線；睇完返天文館晚餐。"},
-{id:"itin6_1221_dinner", updatedAt:0, time:"晚餐", emoji:"🍽️", title:"晚餐：天文館", place:"Tenmonkan Kagoshima", note:"水族館之後返天文館食晚餐，食完返鹿兒島中央站行聖誕市集再上新幹線，唔好太夜，翌日回港。", transport:"水族館一帶返天文館晚餐；食完前往鹿兒島中央站。"},
+{id:"itin6_1221_dinner", updatedAt:0, time:"晚餐", emoji:"🍽️", title:"晚餐：天文館輕食短名單", place:"Tenmonkan Kagoshima", note:"輕食為主：鄉土小食、鹿兒島拉麵或者白熊輕食，21/12 星期一營業時間已核實，附來源同 Maps。食完返鹿兒島中央站行 AMU 聖誕市集再上新幹線，唔好太夜，翌日回港。", mealShortlist:MEAL_SHORTLISTS["itin6_1221_dinner"], transport:"水族館一帶返天文館晚餐；食完前往鹿兒島中央站。"},
 {id:"itin6_1221_market", updatedAt:0, time:"晚餐後", emoji:"🎄", title:"鹿兒島中央站前 AMU 廣場聖誕市集", place:"AMU Plaza Kagoshima Chuo Station", note:"返站行聖誕市集，行完直接上新幹線返博多。", ticketHeading:TICKET_NOTES["itin6_1221_market"].heading, ticketNote:TICKET_NOTES["itin6_1221_market"].note, ticketUrl:TICKET_NOTES["itin6_1221_market"].url, ticketLabel:TICKET_NOTES["itin6_1221_market"].label, transport:"天文館晚餐後前往鹿兒島中央站，站前 AMU 廣場行市集，之後入閘上車。"},
 {id:"itin6_1221_shinkansen_back", updatedAt:0, time:"夜晚", emoji:"🚄", title:"JR 九州新幹線：鹿兒島中央 → 博多", place:"Kagoshima-Chuo Station", note:"新幹線返博多，約 1 小時 20–45 分鐘。車票已包喺全九州 JR Pass，指定席預先劃位；唔好太夜，翌日回港。", transport:"鹿兒島中央站入閘搭九州新幹線返博多；到博多後步行或的士返 HOTEL TORIFITO HAKATA GION。"}
 ],
 "2026-12-22":[
-{id:"itin2_1222_01", updatedAt:0, time:"早餐", emoji:"🥐", title:"早餐（未定）", place:"", note:"退房日簡單食：酒店附近便利店買飯糰，或者博多站買麵包上機前食。", transport:"步行範圍內。"},
-{id:"itin2_1222_02", updatedAt:0, time:"AM", emoji:"🧳", title:"AM：TBC", place:"Hakata Station", note:"收拾行李、最後補購；Check-out 後行李可寄博多站置物櫃。", transport:"祇園站一站到博多站，置物櫃喺中央改札口附近。"},
+{id:"itin2_1222_01", updatedAt:0, time:"早餐", emoji:"🥐", title:"早餐：喜水丸或 DACOMECCA（未食嗰間）", place:"Hakata Station", note:"照原計劃早啲退房去博多站食早餐：喜水丸或者 DACOMECCA，未食嗰間就揀嗰間；排長龍就外賣麵包，之後寄行李去補購。", transport:"酒店步行去博多站一帶食早餐。"},
+{id:"itin2_1222_02", updatedAt:0, time:"10:00–11:30", emoji:"🧳", title:"早退房・寄行李・AMU／KITTE 最後補購", place:"Hakata Station", note:"HOTEL TORIFITO HAKATA GION 退房時間 11:00、退房後可寄存行李，已確認。照原計劃早啲退房，博多站早餐後行李寄博多站置物櫃，10:00–11:30 AMU／KITTE 最後補購加早午餐，12:00 去機場。", transport:"祇園站一站到博多站，置物櫃喺中央改札口附近；補購完返置物櫃拎行李，12:00 去機場。"},
 {id:"itin2_1222_03", updatedAt:0, time:"12:00", emoji:"🚇", title:"前往福岡機場", place:"Fukuoka Airport International Terminal", note:"預留時間辦登機同退稅。", transport:"博多站坐地下鐵空港線（往福岡機場方向）到總站「福岡機場站」，轉免費接駁巴士去國際線航廈。"},
 {id:"itin2_1222_04", updatedAt:0, time:"16:35–19:40", emoji:"✈️", title:"回程航班 CX589 福岡 → 香港", place:"Fukuoka Airport International Terminal", note:"國泰航空 CX589，16:35 起飛、19:40 抵達香港。辛苦晒，旅程完滿結束 🎉", transport:"終點：香港國際機場。"}
 ]};
@@ -928,7 +1008,7 @@ fontSize: "medium",
 rate: 0.051,
 selectedDay: "2026-12-17",
 selectedPage: "home",
-itinVersion: 7,
+itinVersion: 11,
 days: seedDays(),
 expenses: [],
 shopping: [],
@@ -1031,7 +1111,7 @@ lalaport:{ label:"LaLaport 福岡・美食廣場一帶", cats:{
 aso:{ label:"阿蘇・草千里一帶", cats:{
 "赤牛・丼飯":[
 {name:"あか牛丼 いわさき", dish:"阿蘇赤牛丼", price:"¥1,800–2,500", dist:"阿蘇站一帶（Day Tour 午餐可留意）", note:"阿蘇名物赤牛，肉味濃又唔肥膩"},
-{name:"草千里 餐廳（新草千里）", dish:"赤牛丼・赤牛咖哩", price:"¥1,500–2,300", dist:"草千里ヶ浜旁邊", note:"Day Tour 停留點旁邊就有，睇住草原食最方便"}
+{name:"草千里食堂（ニュー草千里 2 樓）", dish:"赤牛丼 ¥2,580・赤牛牛扒定食 ¥2,500", price:"¥980–2,580", dist:"草千里正面停車場旁", note:"食券制 food court，買飛自己搵位叫號攞餐；11:00–16:00、最後落單 15:00"}
 ],
 "定食・鄉土":[
 {name:"あか牛専門店 ごとう屋", dish:"赤牛丼・高菜飯・團子湯", price:"¥1,300–2,200", dist:"高森／阿蘇一帶", note:"一次試到赤牛同熊本鄉土料理"}
@@ -1107,8 +1187,8 @@ return '<div class="rest-card">'
 + (/^https?:\/\//.test(r.source||"")? '<a class="maplink" target="_blank" rel="noopener" href="'+esc(r.source)+'">🔎 '+esc(r.sourceLabel||"資料來源")+'</a>':"")
 + '</div></div>';
 }).join("");
-return '<div class="mealbox"><div class="mealbox-title">🍽️ 餐廳短名單 ・ 自己揀</div>'
-+ '<div class="mealbox-sub">'+esc(ms.intro||"")+'<br/>營業時間已於 2026 年 12 月核實，出發前再撳 Google Maps／來源連結確認最新公佈。</div>'
+return '<div class="mealbox"><div class="mealbox-title">🍽️ 餐廳短名單（首選／後備・附營業時間）</div>'
++ '<div class="mealbox-sub">'+esc(ms.intro||"")+'<br/>營業時間已於 2026 年 12 月核實（天文館嗰啲係 21/12 星期一時間），出發前再撳 Google Maps／來源連結確認最新公佈。</div>'
 + '<div class="rest-list">'+cards+'</div></div>';
 }
 
@@ -1170,11 +1250,18 @@ if(!it.updatedAt) it.updatedAt = 0;
    Pixel Tree（其他行程不變）、20 號 Pass 備註同開支更新、21 號改去鹿兒島取代
    LaLaport／天神（早餐短名單保留）；
    版本 7（2026-12-13）只改 19 號夜晚：阿蘇 Day Tour 照舊，18:00 回程後去天神
-   聖誕市集食晚餐，取代晚餐 AI 建議；21 號鹿兒島不變、唔再有天神聖誕市集。
+   聖誕市集食晚餐，取代晚餐 AI 建議；21 號鹿兒島不變、唔再有天神聖誕市集；
+   版本 8（2026-12-14）19 號已報 KKday 一日遊（商品編號 266452，包高千穗
+   遊船、餐飲自理、集合以憑證為準），由 applyKkdayCorrections 逐件校正
+   舊 seed 文字，KKday 備註同產品連結由 applyTicketNotes 補入；
+   版本 9（2026-12-14）19 號午餐定草千里食堂，同樣由 applyKkdayCorrections
+   校正舊午餐寫法、applyTicketNotes 補餐牌備註，Google Maps 連結由地點名產生；
+   版本 10（2026-12-14）未定／TBC 項目定案，由 applyV10Corrections 同
+   applyMealShortlists 逐件校正舊 seed 原文，用戶自己改過嘅唔郁，刪咗嘅唔翻生。
    其他日子、記帳、購物清單、行李清單、入境 QR、同步同設定唔郁。
    舊項目 id 入 tombstones，雲端／舊裝置合併唔會將舊行程帶返嚟；
    記帳、購物、行李、入境 QR、同行者、主題等其他資料完全保留。 */
-var ITIN_VERSION = 7;
+var ITIN_VERSION = 11;
 function isLegacyDay20KagoshimaItem(it){
 if(!it) return false;
 if(LEGACY_KAGOSHIMA_IDS.indexOf(String(it.id))>=0) return true;
@@ -1431,6 +1518,162 @@ if(itemChanged){ it.updatedAt = Math.max(Date.now(), (it.updatedAt||0)+1); chang
 return changed;
 }
 
+
+/* 行程表只顯示最終行程：舊 seed 備註入面嘅修定過程文字（改咗乜、取代乜、
+   舊項目唔好點之類）喺本機載入、雲端合併同匯入備份時換成最終寫法，
+   只喺原文一字不改嗰陣先換，用戶自己改過就唔郁；更新 updatedAt 等逐件
+   合併同步以清理後版本為準，舊文字唔會俾雲端／舊裝置合併翻生。
+   門票備註同餐飲短名單分別由 applyTicketNotes／applyMealShortlists 直接
+   以最新版覆寫，開支估算由 applyBeppuAfternoonCorrections 處理。 */
+var REVISION_CLEANUP = {
+"itin7_1219_tenjin_xmas":{note:{from:"阿蘇 Day Tour 回程返博多站筑紫口之後去。19 號星期六開 12:00–23:00、最後落單 22:45，入場免費。當晚晚餐喺市集食小食／熱紅酒，取代原本晚餐 AI 建議。實際到達時間視乎 Day Tour 回程，市集開到 23:00 所以遲返都仲去到；如果回程太夜／太攰就直接返酒店，唔好勉強，翌日 20 號要早起去別府。", to:"阿蘇 Day Tour 回程返博多站筑紫口之後去。19 號星期六開 12:00–23:00、最後落單 22:45，入場免費。當晚晚餐喺市集食小食／熱紅酒。實際到達時間視乎 Day Tour 回程，市集開到 23:00 所以遲返都仲去到；如果回程太夜／太攰就直接返酒店，唔好勉強，翌日 20 號要早起去別府。"}},
+"itin5_1220_kannawa":{
+note:{from:"先行鐵輪 5 個地獄，全部步行可達；柴石嘅血之池同龍卷地獄留返地獄蒸之後先睇，景點一個都唔刪。", to:"鐵輪 5 個地獄全部步行可達；之後地獄蒸午餐，再去柴石睇血之池同龍卷地獄。"},
+transport:{from:"「海地獄前」落車後步行行鐵輪 5 個地獄；行完即刻去地獄蒸工房鐵輪攞籌，唔好先去柴石再折返。", to:"「海地獄前」落車後步行行鐵輪 5 個地獄；行完去地獄蒸工房鐵輪攞籌。"}},
+"itin5_1220_shibaseki":{note:{from:"睇埋血之池同龍卷地獄，7 個地獄共通券成人 ¥2,400 不變，景點一個都唔刪。睇完唔使折返鐵輪，直接搭同一方向 16 號巴士去北濱。", to:"血之池同龍卷地獄，7 個地獄共通券成人 ¥2,400。睇完搭同一方向 16 號巴士去北濱。"}},
+"itin5_1220_bus_kitahama":{
+note:{from:"搭同一方向 16 號巴士去北濱，唔使折返鐵輪，約 16:00 前後到北濱，之後步行去別府塔，16:30 上塔睇黃昏。", to:"搭同一方向 16 號巴士去北濱，約 16:00 前後到，之後步行去別府塔，16:30 上塔睇黃昏。"},
+transport:{from:"柴石搭龜之井 16 號巴士往北濱方向，約 16:00 前後到北濱；落車後步行去別府塔。如果用咗 14:49 後備巴士，呢段照舊，之後縮短夢 Town 就得。", to:"柴石搭龜之井 16 號巴士往北濱方向，約 16:00 前後到北濱；落車後步行去別府塔。如果搭 14:49 巴士，之後縮短夢 Town 就得。"}},
+"itin3_1220_08":{note:{from:"免費區霸位，揀近別府站嗰邊，煙花一完即刻走。付費席其中一個售票渠道 12 月 14 號 18:00 截止、其他渠道到 12 月 18 號 18:00；免費 Spa Beach 仍然可以。", to:"維持免費 Spa Beach：企近別府站嗰邊霸位，煙花完場即走趕 21:38 尾班車。付費席只列備註：其中一個售票渠道 12 月 14 號 18:00 截止、其他渠道到 12 月 18 號 18:00。"}},
+"itin6_1221_lunch":{note:{from:"天文館一帶自己揀。⚠️ 仙巖園內御膳所櫻華亭 21–23/12 休息，唔好預嗰間午餐。", to:"天文館短名單三類：黑豚、鹿兒島拉麵、鄉土料理各一間，21/12 星期一營業時間已核實，附來源同 Maps。⚠️ 仙巖園內御膳所櫻華亭 21–23/12 休息，唔好預嗰間午餐。"}}
+};
+function applyRevisionCleanup(st){
+if(!st || !st.days) return false;
+var changed = false;
+for(var dk in st.days){
+(st.days[dk]||[]).forEach(function(it){
+if(!it) return;
+var corr = REVISION_CLEANUP[String(it.id)];
+if(!corr) return;
+var itemChanged = false;
+for(var field in corr){
+if(it[field]===corr[field].from){ it[field] = corr[field].to; itemChanged = true;}
+}
+if(itemChanged){ it.updatedAt = Math.max(Date.now(), (it.updatedAt||0)+1); changed = true;}
+});
+}
+return changed;
+}
+
+/* 版本 8（2026-12-14）19 號 KKday 一日遊校正＋版本 9 草千里食堂午餐：
+   舊 seed 原文先換做最終寫法，用戶自己改過嘅唔郁；更新 updatedAt 等逐件
+   合併同步以新版為準。本機載入、雲端合併同匯入備份後都會行一次，舊文字
+   唔會俾雲端／舊裝置合併翻生。KKday 備註、產品連結同草千里食堂餐牌備註
+   另外由 applyTicketNotes 補入（itin2_1219_02／03／06／08）。
+   項目俾用戶刪咗就唔會翻生（只校正仲存在嘅項目）。 */
+var KKDAY_CORRECTIONS = {
+"itin2_1219_01":{note:{from:"出發前食飽，Day Tour 車程長。", to:"早餐自理（KKday 行程唔包餐飲）。出發前食飽，Day Tour 車程長。"}},
+"itin2_1219_02":{
+note:{from:"阿蘇 Day Tour 集合點，唔好遲到呀！", to:"已報 KKday「九州一日遊｜阿蘇山、草千里、高千穗峽谷（福岡出發）」（商品編號 266452），包高千穗遊船，唔使另外訂船。集合提早 10 分鐘到，逾時不候；集合地點同時間以 KKday 憑證為準（產品頁標準集合 8:00–9:00）。餐飲自理，早、午、晚餐都唔包。著舒適鞋，行程有步行。"},
+transport:{from:"酒店步行去博多站，集合點喺博多站筑紫口一邊嘅福岡東方酒店門前。", to:"酒店步行去博多站，集合點喺博多站筑紫口一邊嘅福岡東方酒店門前；實際集合地點同時間以 KKday 憑證為準，提早 10 分鐘到，逾時不候。"}},
+"itin2_1219_03":{note:{from:"睇火山口（視乎當日火山活動管制）。", to:"睇火山口（視乎當日火山活動管制）。行程贈送阿蘇山火山口接駁車票；如阿蘇山關閉，贈送項目唔退款、唔更改。"}},
+"itin2_1219_04":{note:{from:"石燈籠參道好靚，記得著舒服鞋。", to:"石燈籠參道好靚，行程有步行，記得著舒適鞋。"}},
+"itin2_1219_05":{note:{from:"大草原＋火山景。", to:"大草原＋火山景，著舒適鞋慢慢行。"}},
+"itin2_1219_06":{
+title:{from:["午餐：草千里餐廳","午餐：草千里一帶自理"], to:"午餐：草千里食堂（ニュー草千里 2 樓）"},
+place:{from:"Kusasenri Restaurant Aso", to:"ニュー草千里 草千里食堂 阿蘇"},
+note:{from:["可試阿蘇赤牛丼。","午餐自理（KKday 行程唔包餐飲），喺草千里一帶食，可試阿蘇赤牛丼。"], to:"午餐自理（KKday 行程唔包餐飲）。ニュー草千里 2 樓「草千里食堂」，喺草千里正面停車場旁。11:00–16:00、最後落單 15:00，冬季天氣差可能提早閂。食券制 food court：買飛、自己搵位、叫號攞餐。"},
+transport:{from:"景點旁，無需交通。", to:"草千里正面停車場旁，景點旁步行即到，無需交通；跟團停留時間內食完，落 1 樓買手信唔好遲上車。"}},
+"itin2_1219_07":{note:{from:"峽谷步道影相位。", to:"峽谷步道影相位，著舒適鞋。"}},
+"itin2_1219_08":{
+title:{from:"高千穗遊船", to:"高千穗遊船（已包，唔使另外訂船）"},
+note:{from:"划船睇真名井瀑布（視乎當日水位／天氣）。", to:"划船睇真名井瀑布。遊船已包喺 KKday 行程，2–3 人一組共划一艘，單人會同其他團員同船；如因不可抗力取消遊船，退回 ¥2,000／位。"},
+transport:{from:"峽谷內步行前往碼頭。", to:"峽谷內步行前往碼頭，著舒適鞋。"}},
+"itin2_1219_09":{note:{from:["回程落車點：博多站筑紫口。實際到達時間視乎 Day Tour 回程，之後去天神聖誕市集；如果回程太夜／太攰就直接返酒店，唔好勉強。","回程落車點：博多站筑紫口。"], to:"回程落車點：博多站筑紫口。週末塞車可能縮短停留、回程時間或有變動，唔好預約晚餐；實際到達時間視乎回程，之後先決定去唔去天神聖誕市集；如果回程太夜／太攰就直接返酒店，唔好勉強。"}},
+"itin7_1219_tenjin_xmas":{note:{from:["阿蘇 Day Tour 回程返博多站筑紫口之後去。19 號星期六開 12:00–23:00、最後落單 22:45，入場免費。當晚晚餐喺市集食小食／熱紅酒。實際到達時間視乎 Day Tour 回程，市集開到 23:00 所以遲返都仲去到；如果回程太夜／太攰就直接返酒店，唔好勉強，翌日 20 號要早起去別府。","阿蘇 Day Tour 回程返博多站筑紫口之後去。19 號星期六開 12:00–23:00、最後落單 22:45，入場免費。當晚晚餐喺市集食小食／熱紅酒，取代原本晚餐 AI 建議。實際到達時間視乎 Day Tour 回程，市集開到 23:00 所以遲返都仲去到；如果回程太夜／太攰就直接返酒店，唔好勉強，翌日 20 號要早起去別府。"], to:"阿蘇 Day Tour 回程返博多站筑紫口之後去。19 號星期六開 12:00–23:00、最後落單 22:45，入場免費。當晚晚餐自理（KKday 行程唔包晚餐），喺市集食小食／熱紅酒，唔好預約晚餐。去唔去視乎 Day Tour 回程時間，市集開到 23:00 所以遲返都仲去到；如果回程太夜／太攰就直接返酒店，唔好勉強，翌日 20 號要早起去別府。"}}
+};
+function applyKkdayCorrections(st){
+if(!st || !st.days) return false;
+var changed = false;
+for(var dk in st.days){
+(st.days[dk]||[]).forEach(function(it){
+if(!it) return;
+var corr = KKDAY_CORRECTIONS[String(it.id)];
+if(!corr) return;
+var itemChanged = false;
+for(var field in corr){
+var froms = Array.isArray(corr[field].from)? corr[field].from: [corr[field].from];
+if(froms.indexOf(it[field])>=0){ it[field] = corr[field].to; itemChanged = true;}
+}
+if(itemChanged){ it.updatedAt = Math.max(Date.now(), (it.updatedAt||0)+1); changed = true;}
+});
+}
+return changed;
+}
+
+/* 版本 10（2026-12-14）未定／TBC 項目定案校正：舊 seed 原文先換做最終寫法，
+   用戶自己改過嘅唔郁；更新 updatedAt 等逐件合併同步以新版為準。本機載入、
+   雲端合併同匯入備份後都會行一次，舊 TBC 文字唔會俾雲端／舊裝置合併翻生。
+   三餐首選同天文館短名單由 applyMealShortlists 處理，門票／Pass／KKday 備註
+   由 applyTicketNotes 補入，出發前清單喺首頁。項目刪咗就唔會翻生。 */
+var V10_CORRECTIONS = {
+"itin2_1219_02":{
+note:{from:"已報 KKday「九州一日遊｜阿蘇山、草千里、高千穗峽谷（福岡出發）」（商品編號 266452），包高千穗遊船，唔使另外訂船。集合提早 10 分鐘到，逾時不候；集合地點同時間以 KKday 憑證為準（產品頁標準集合 8:00–9:00）。餐飲自理，早、午、晚餐都唔包。著舒適鞋，行程有步行。", to:"已報 KKday「九州一日遊｜阿蘇山、草千里、高千穗峽谷（福岡出發）」（商品編號 266452），包高千穗遊船，唔使另外訂船。出發前對憑證：集合地點同時間以 KKday 憑證為準（產品頁標準集合 8:00–9:00），提早 10 分鐘到，逾時不候。餐飲自理，早、午、晚餐都唔包。著舒適鞋，行程有步行。"}},
+"itin2_1219_09":{note:{from:"回程落車點：博多站筑紫口。週末塞車可能縮短停留、回程時間或有變動，唔好預約晚餐；實際到達時間視乎回程，之後先決定去唔去天神聖誕市集；如果回程太夜／太攰就直接返酒店，唔好勉強。", to:"回程落車點：博多站筑紫口。週末塞車可能縮短停留、回程時間或有變動，唔好預約晚餐。決定線：回程返到博多仲早、唔太攰就去天神聖誕市集（開到 23:00）；太夜／太攰就直接返酒店，唔好勉強。"}},
+"itin7_1219_tenjin_xmas":{note:{from:"阿蘇 Day Tour 回程返博多站筑紫口之後去。19 號星期六開 12:00–23:00、最後落單 22:45，入場免費。當晚晚餐自理（KKday 行程唔包晚餐），喺市集食小食／熱紅酒，唔好預約晚餐。去唔去視乎 Day Tour 回程時間，市集開到 23:00 所以遲返都仲去到；如果回程太夜／太攰就直接返酒店，唔好勉強，翌日 20 號要早起去別府。", to:"阿蘇 Day Tour 回程返博多站筑紫口之後去。19 號星期六開 12:00–23:00、最後落單 22:45，入場免費。當晚晚餐自理（KKday 行程唔包晚餐），喺市集食小食／熱紅酒，唔好預約晚餐。決定線：回程返到博多仲早、唔太攰就去（市集開到 23:00，遲返都仲去到）；太夜／太攰就直接返酒店，唔好勉強，翌日 20 號要早起去別府。"}},
+"itin5_1220_steam":{transport:{from:"鐵輪一帶步行前往；唔接受預約，要現場攞籌。後備：如果等候太長，改搭 14:49 巴士去柴石，之後縮短夢 Town，唔好縮煙花同尾班車嗰段。", to:"鐵輪一帶步行前往；唔接受預約，要現場攞籌。後備：如果等候太長，改搭 14:49 巴士去柴石，之後縮短夢 Town 購物、晚餐改快食，唔好縮煙花同尾班車嗰段。"}},
+"itin4_1220_mall":{note:{from:"北濱海邊商場：Daiso、Kaldi、超市同餐廳，買手信同食早晚餐一次過搞掂。", to:"17:30 入商場買手信，晚餐唔預先定店，揀排隊最短嗰間，19:00 前食完，19:30 步行去 Spa Beach。如果地獄蒸等太耐、用咗 14:49 後備巴士，就縮短購物、晚餐改快食。"}},
+"itin3_1220_08":{note:{from:["免費區霸位，揀近別府站嗰邊，煙花一完即刻走。","免費區霸位，揀近別府站嗰邊，煙花一完即刻走。付費席其中一個售票渠道 12 月 14 號 18:00 截止、其他渠道到 12 月 18 號 18:00。"], to:"維持免費 Spa Beach：企近別府站嗰邊霸位，煙花完場即走趕 21:38 尾班車。付費席只列備註：其中一個售票渠道 12 月 14 號 18:00 截止、其他渠道到 12 月 18 號 18:00。"}},
+"itin2_1222_01":{
+title:{from:"早餐（未定）", to:"早餐：喜水丸或 DACOMECCA（未食嗰間）"},
+place:{from:"", to:"Hakata Station"},
+note:{from:"退房日簡單食：酒店附近便利店買飯糰，或者博多站買麵包上機前食。", to:"博多站早餐食喜水丸或者 DACOMECCA，未食嗰間就揀嗰間；排長龍就外賣麵包，唔好阻住退房同寄行李。"},
+transport:{from:"步行範圍內。", to:"酒店步行去博多站一帶食早餐。"}},
+"itin2_1222_02":{
+time:{from:"AM", to:"10:00–11:30"},
+title:{from:"AM：TBC", to:"退房・寄行李・AMU／KITTE 最後補購"},
+note:{from:"收拾行李、最後補購；Check-out 後行李可寄博多站置物櫃。", to:"退房後行李寄博多站置物櫃，10:00–11:30 AMU／KITTE 最後補購加早午餐，12:00 照原定去機場。⚠️ 酒店退房時間未確認，先確認退房時間再定出門時間。"},
+transport:{from:"祇園站一站到博多站，置物櫃喺中央改札口附近。", to:"祇園站一站到博多站，置物櫃喺中央改札口附近；補購完返置物櫃拎行李，12:00 去機場。"}}
+};
+function applyV10Corrections(st){
+if(!st || !st.days) return false;
+var changed = false;
+for(var dk in st.days){
+(st.days[dk]||[]).forEach(function(it){
+if(!it) return;
+var corr = V10_CORRECTIONS[String(it.id)];
+if(!corr) return;
+var itemChanged = false;
+for(var field in corr){
+var froms = Array.isArray(corr[field].from)? corr[field].from: [corr[field].from];
+if(froms.indexOf(it[field])>=0){ it[field] = corr[field].to; itemChanged = true;}
+}
+if(itemChanged){ it.updatedAt = Math.max(Date.now(), (it.updatedAt||0)+1); changed = true;}
+});
+}
+return changed;
+}
+
+/* 版本 11（2026-12-14）22/12 退房已確認：HOTEL TORIFITO HAKATA GION
+   退房 11:00、退房後可寄存行李；照原計劃早啲退房去博多站早餐、
+   寄置物櫃、10:00–11:30 AMU／KITTE 補購加早午餐，12:00 去機場。
+   舊 seed 原文先換，用戶自己改過嘅唔郁；項目刪咗就唔會翻生。 */
+var V11_CORRECTIONS = {
+"itin2_1222_01":{
+note:{from:"博多站早餐食喜水丸或者 DACOMECCA，未食嗰間就揀嗰間；排長龍就外賣麵包，唔好阻住退房同寄行李。", to:"照原計劃早啲退房去博多站食早餐：喜水丸或者 DACOMECCA，未食嗰間就揀嗰間；排長龍就外賣麵包，之後寄行李去補購。"}},
+"itin2_1222_02":{
+title:{from:"退房・寄行李・AMU／KITTE 最後補購", to:"早退房・寄行李・AMU／KITTE 最後補購"},
+note:{from:"退房後行李寄博多站置物櫃，10:00–11:30 AMU／KITTE 最後補購加早午餐，12:00 照原定去機場。⚠️ 酒店退房時間未確認，先確認退房時間再定出門時間。", to:"HOTEL TORIFITO HAKATA GION 退房時間 11:00、退房後可寄存行李，已確認。照原計劃早啲退房，博多站早餐後行李寄博多站置物櫃，10:00–11:30 AMU／KITTE 最後補購加早午餐，12:00 去機場。"}}
+};
+function applyV11Corrections(st){
+if(!st || !st.days) return false;
+var changed = false;
+for(var dk in st.days){
+(st.days[dk]||[]).forEach(function(it){
+if(!it) return;
+var corr = V11_CORRECTIONS[String(it.id)];
+if(!corr) return;
+var itemChanged = false;
+for(var field in corr){
+var froms = Array.isArray(corr[field].from)? corr[field].from: [corr[field].from];
+if(froms.indexOf(it[field])>=0){ it[field] = corr[field].to; itemChanged = true;}
+}
+if(itemChanged){ it.updatedAt = Math.max(Date.now(), (it.updatedAt||0)+1); changed = true;}
+});
+}
+return changed;
+}
+
 /* 餐飲短名單補入（18 午／晚、21 早）：同門票備註一樣逐件補入既有項目，
    更新 updatedAt 等逐件合併同步以新版為準，唔成份覆寫、唔會抹走其他裝置資料；
    標題／備註只喺仲係舊 seed 原文嗰陣先換，用戶改過就保留；項目刪咗就唔翻生。 */
@@ -1452,10 +1695,12 @@ if(stableMealStr(it.mealShortlist||null)!==stableMealStr(MEAL_SHORTLISTS[id])){
 it.mealShortlist = JSON.parse(JSON.stringify(MEAL_SHORTLISTS[id]));
 itemChanged = true;
 }
-if(upd && it.title===upd.fromTitle){ it.title = upd.toTitle; itemChanged = true;}
+var fromTitles = (upd && Array.isArray(upd.fromTitle))? upd.fromTitle: (upd? [upd.fromTitle]: []);
+if(upd && fromTitles.indexOf(it.title)>=0){ it.title = upd.toTitle; itemChanged = true;}
 var fromNotes = (upd && Array.isArray(upd.fromNote))? upd.fromNote: (upd? [upd.fromNote]: []);
 if(upd && fromNotes.indexOf(it.note)>=0){ it.note = upd.toNote; itemChanged = true;}
-if(upd && upd.fromTransport && it.transport===upd.fromTransport){ it.transport = upd.toTransport; itemChanged = true;}
+var fromTransports = (upd && Array.isArray(upd.fromTransport))? upd.fromTransport: (upd && upd.fromTransport? [upd.fromTransport]: []);
+if(upd && fromTransports.indexOf(it.transport)>=0){ it.transport = upd.toTransport; itemChanged = true;}
 if(itemChanged){ it.updatedAt = Math.max(Date.now(), (it.updatedAt||0)+1); changed = true;}
 });
 }
@@ -1555,7 +1800,7 @@ if(localItinVer!==remoteItinVer && Math.min(localItinVer, remoteItinVer) >= 2){
 var newerIsLocal = localItinVer > remoteItinVer;
 var winDays2 = ((newerIsLocal? local.days: remote.days) || {});
 var oldDays2 = ((newerIsLocal? remote.days: local.days) || {});
-var versionedDays = {"2026-12-18":1, "2026-12-19":1, "2026-12-20":1, "2026-12-21":1};
+var versionedDays = {"2026-12-18":1, "2026-12-19":1, "2026-12-20":1, "2026-12-21":1, "2026-12-22":1};
 var allDayKeys = {}, dk2;
 for(dk2 in (local.days||{})) allDayKeys[dk2]=1;
 for(dk2 in (remote.days||{})) allDayKeys[dk2]=1;
@@ -1594,6 +1839,10 @@ applyTicketNotes(out); /* 雲端／舊裝置未有門票備註時，合併後補
 applyBeppuCorrections(out); /* 合併後校正 20 號別府舊備註，舊錯誤價錢唔會翻生 */
 applyBeppuAfternoonCorrections(out); /* 合併後校正 20 號下午開支，舊纜車開支唔會翻生 */
 applyMealShortlists(out); /* 餐飲短名單同樣逐件補入，唔覆寫其他裝置資料 */
+applyRevisionCleanup(out); /* 合併後清走舊備註入面嘅修定過程文字 */
+applyKkdayCorrections(out); /* 合併後校正 19 號 KKday 一日遊寫法，舊文字唔會翻生 */
+applyV10Corrections(out); /* 合併後校正未定／TBC 定案寫法，舊文字唔會翻生 */
+applyV11Corrections(out); /* 合併後校正 22/12 退房已確認寫法，舊未確認文字唔會翻生 */
 return out;
 }
 function pushMerged(){
@@ -1640,7 +1889,11 @@ var ticketUpdated = applyTicketNotes(state);
 var beppuUpdated = applyBeppuCorrections(state);
 var afternoonUpdated = applyBeppuAfternoonCorrections(state);
 var mealUpdated = applyMealShortlists(state);
-if(itinUpdated || ticketUpdated || beppuUpdated || afternoonUpdated || mealUpdated){ saveLocal(false); toast(itinUpdated? "🗓️ 行程已更新：19 號夜晚天神聖誕市集": ((beppuUpdated || afternoonUpdated)? "🎫 20 號 Pass 備註／開支已更新": (mealUpdated? "🍽️ 18 號午／晚餐同 21 號早餐短名單已按新路線更新": "🎫 門票／交通備註已加入行程")));}
+var cleanupUpdated = applyRevisionCleanup(state);
+var kkdayUpdated = applyKkdayCorrections(state);
+var v10Updated = applyV10Corrections(state);
+var v11Updated = applyV11Corrections(state);
+if(itinUpdated || ticketUpdated || beppuUpdated || afternoonUpdated || mealUpdated || cleanupUpdated || kkdayUpdated || v10Updated || v11Updated) saveLocal(false); /* 修定內容只經「今次修定」提示顯示一次，唔再彈 toast */
 return true;
 }catch(e){ return false;}
 }
@@ -2491,11 +2744,38 @@ $("exportJsonBtn").addEventListener("click", function(){ download("gogogothere-b
 $("importJsonFile").addEventListener("change", function(){
 var f = this.files[0]; if(!f) return;
 var r = new FileReader();
-r.onload = function(){ try{ var data = JSON.parse(r.result); if(data && data.days){ var keepQ = state.entryQrs, keepQD = state.entryQrDeleted; state = data; ensureItemIds(state); if(!Object.keys(state.entryQrs).length){ state.entryQrs = keepQ; state.entryQrDeleted = keepQD;} applyItineraryUpdate(state); applyTicketNotes(state); applyBeppuCorrections(state); applyBeppuAfternoonCorrections(state); applyMealShortlists(state); renderAll(); save(true); pushEntryQrs(); toast("✅ 資料已還原");} else toast("⚠️ 檔案格式唔啱");}catch(e){ toast("⚠️ 檔案讀取失敗");}};
+r.onload = function(){ try{ var data = JSON.parse(r.result); if(data && data.days){ var keepQ = state.entryQrs, keepQD = state.entryQrDeleted; state = data; ensureItemIds(state); if(!Object.keys(state.entryQrs).length){ state.entryQrs = keepQ; state.entryQrDeleted = keepQD;} applyItineraryUpdate(state); applyTicketNotes(state); applyBeppuCorrections(state); applyBeppuAfternoonCorrections(state); applyMealShortlists(state); applyRevisionCleanup(state); applyKkdayCorrections(state); applyV10Corrections(state); applyV11Corrections(state); renderAll(); save(true); pushEntryQrs(); toast("✅ 資料已還原");} else toast("⚠️ 檔案格式唔啱");}catch(e){ toast("⚠️ 檔案讀取失敗");}};
 r.readAsText(f); this.value="";
 });
 
 function makeQR(){ /* 分享 QR 已由同步密鑰取代，保留空函數俾舊呼叫位 */ }
+
+
+/* ---------- 今次修定提示（只顯示一次） ----------
+   修定內容唔再寫入行程表：更新後第一次開頁面顯示一次「今次修定」，
+   之後用 localStorage 記低已睇過嘅修定版本，唔會再彈；下一次有新修定，
+   改下面 version 同 items 就會再顯示新嗰次一次。 */
+var REVISION_SEEN_KEY = "gogogothere_revision_seen";
+var REVISION_NOTICE = {
+version: "2026-12-14-5",
+items: [
+"22/12 退房已確認：HOTEL TORIFITO HAKATA GION 退房時間 11:00、退房後可寄存行李。照原計劃早啲退房，博多站早餐（喜水丸或 DACOMECCA 未食嗰間），行李寄博多站置物櫃，10:00–11:30 AMU／KITTE 最後補購加早午餐，12:00 去機場。首頁出發前清單「確認酒店退房時間」已剔走並標明已確認 11:00"
+]
+};
+function showRevisionNoticeOnce(){
+var seen = null;
+try{ seen = localStorage.getItem(REVISION_SEEN_KEY);}catch(e){}
+if(seen===REVISION_NOTICE.version) return;
+var modal = $("revisionModal");
+if(!modal) return;
+$("revisionBody").innerHTML = '<ul class="revision-list">' + REVISION_NOTICE.items.map(function(t){ return "<li>"+esc(t)+"</li>";}).join("") + "</ul>";
+modal.classList.add("on");
+try{ localStorage.setItem(REVISION_SEEN_KEY, REVISION_NOTICE.version);}catch(e){}
+function closeRevision(){ modal.classList.remove("on");}
+$("revisionCloseBtn").onclick = closeRevision;
+modal.onclick = function(e){ if(e.target===modal) closeRevision();};
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeRevision();});
+}
 
 /* ---------- init ---------- */
 function renderAll(){
@@ -2508,6 +2788,7 @@ var had = loadLocal();
 if(!had) saveLocal(false);
 renderAll();
 showPage(state.selectedPage || "home", true);
+showRevisionNoticeOnce();
 initFirebase();
 if(!entryQrKey) setSync("nokey");
 else if(!fbReady && typeof firebase==="undefined") setSync("off");
