@@ -135,6 +135,13 @@
   .exp{ border:2px solid var(--line); border-radius:16px; padding:12px; margin:10px 0; background:var(--card); }
   .exp.settled{ opacity:.62; } .exp.settled .ttl{ text-decoration:line-through; }
   .settlebox{ background:var(--accentSoft); border:2px dashed var(--accent); border-radius:16px; padding:14px; font-size:calc(16px * var(--font-scale)); font-weight:800; line-height:1.9; }
+  .person-grid{ display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+  @media (min-width:760px){ .person-grid{ grid-template-columns:1fr 1fr; } }
+  .person-card{ border:2px solid var(--line); border-radius:16px; padding:12px; background:var(--card); min-width:0; }
+  .person-name{ font-weight:900; font-size:calc(16px * var(--font-scale)); }
+  .person-total{ font-size:calc(23px * var(--font-scale)); font-weight:900; line-height:1.3; margin:4px 0 2px; }
+  .person-sub{ color:var(--ink2); font-size:calc(13.5px * var(--font-scale)); line-height:1.65; }
+  .person-sub b{ color:var(--ink); }
   table.mini{ width:100%; border-collapse:collapse; font-size:calc(14px * var(--font-scale)); }
   table.mini td, table.mini th{ border-bottom:1px dashed var(--line); padding:6px 4px; text-align:left; }
   /* ---------- shopping ---------- */
@@ -348,6 +355,9 @@
       <h2>💰 記帳 ＆ 結算</h2>
       <p class="muted">邊個幫大家付咗錢就記低佢：可以揀「人均」自動除返開，或者「分開付」逐個人入返各自金額。已結清嘅項目會畫線，唔會再計入統一結算。</p>
       <div id="settleResult"></div>
+      <h3>👥 每人消費數字</h3>
+      <p class="muted" style="margin-top:0;">「未結算消費總額」只計未結清項目入面每個人應付嗰份；已結清消費分開列喺下面，唔會計入未結算總額。港幣同日圓用返現時匯率換算。</p>
+      <div id="personTotals"></div>
       <h3>➕ 新增一筆</h3>
       <label class="f" for="expName">項目名稱</label>
       <input type="text" id="expName" placeholder="例如：午餐 一蘭拉麵" />
@@ -371,8 +381,8 @@
       <h3>📜 結清紀錄</h3>
       <div id="settleHistory"><p class="muted">暫時未有結清紀錄。</p></div>
       <div class="row" style="margin-top:12px;">
-        <button class="btn" id="exportTxtBtn" type="button">⬇️ 匯出帳單（文字）</button>
-        <button class="btn" id="exportImgBtn" type="button">🖼️ 匯出帳單（圖片）</button>
+        <button class="btn primary" id="exportXlsxBtn" type="button">⬇️ 匯出帳單（Excel .xlsx）</button>
+        <span class="muted">Excel 檔可用 Google Sheets 開啟，入面有逐項細明、每人消費總額同結算結果。</span>
       </div>
       <div class="savebar">
         <button class="btn primary" data-save type="button">💾 儲存本頁修改</button>
@@ -2501,6 +2511,39 @@ for(var n in ex.shares){ if(bal[n]===undefined) bal[n]=0; bal[n] -= toHKD(ex.sha
 });
 return bal;
 }
+/* 每人消費數字：以 HKD 計（跟返 computeBalances 同一邏輯），顯示時再換 JPY。
+   unsettledShare = 未結清項目入面嗰個人應付嗰份總和（消費總額）；
+   settledShare 分開計，唔入未結算總額。balance = 未結算已付 − 未結算消費。 */
+function computePersonStats(){
+var stats = {}, order = [];
+function ensure(n){
+if(!n) return null;
+if(!stats[n]){ stats[n] = { name:n, unsettledShare:0, unsettledPaid:0, settledShare:0, settledPaid:0, balance:0}; order.push(n);}
+return stats[n];
+}
+state.travelers.forEach(ensure);
+state.expenses.forEach(function(ex){
+var payer = ensure(ex.payer);
+if(payer){ if(ex.settled) payer.settledPaid += toHKD(ex.amount, ex.currency); else payer.unsettledPaid += toHKD(ex.amount, ex.currency);}
+for(var n in (ex.shares||{})){
+var p = ensure(n); if(!p) continue;
+if(ex.settled) p.settledShare += toHKD(ex.shares[n], ex.currency); else p.unsettledShare += toHKD(ex.shares[n], ex.currency);
+}
+(ex.participants||[]).forEach(ensure);
+});
+return order.map(function(n){ var p = stats[n]; p.balance = p.unsettledPaid - p.unsettledShare; return p;});
+}
+/* 邊個應該付邊個幾多（HKD）：同之前結算顯示同一套配對邏輯 */
+function computeSettlements(){
+var bal = computeBalances(), debtors = [], creditors = [], out = [];
+for(var n in bal){ if(bal[n] < -0.01) debtors.push({n:n, amt:-bal[n]}); else if(bal[n] > 0.01) creditors.push({n:n, amt:bal[n]});}
+debtors.forEach(function(d){ creditors.forEach(function(c){
+if(d.amt<=0.01||c.amt<=0.01) return;
+var pay = Math.min(d.amt, c.amt); d.amt-=pay; c.amt-=pay;
+out.push({ from:d.n, to:c.n, hkd:pay});
+});});
+return out;
+}
 function renderExpenses(){
 $("expRateHint").textContent = "現時匯率：1 日圓 ＝ "+state.rate+" 港幣（¥10,000 ≈ "+fmtHKD(10000*state.rate)+"）";
 var list = $("expList");
@@ -2514,15 +2557,23 @@ return '<div class="exp'+(ex.settled?" settled":"")+'"><div class="row"><span cl
 + '<div class="row" style="margin-top:6px;"><button class="iconbtn" type="button" data-settle="'+ex.id+'">'+(ex.settled?"↩️ 取消結清":"✔ 已結清")+'</button>'
 + '<button class="iconbtn" type="button" data-del-exp="'+ex.id+'">🗑️ 刪除</button></div></div>';
 }).join("");
+/* 每人消費數字 */
+var people = computePersonStats();
+$("personTotals").innerHTML = people.length? '<div class="person-grid">' + people.map(function(p){
+var netTxt = p.balance > 0.01? "應收回 <b>"+fmtHKD(p.balance)+"</b>（≈ "+fmtJPY(p.balance/state.rate)+"）"
+: p.balance < -0.01? "仲要付 <b>"+fmtHKD(-p.balance)+"</b>（≈ "+fmtJPY(-p.balance/state.rate)+"）"
+: "<b>已平衡</b>";
+return '<div class="person-card"><div class="person-name">👤 '+esc(p.name)+'</div>'
++ '<div class="person-sub">未結算消費總額</div>'
++ '<div class="person-total">'+fmtHKD(p.unsettledShare)+' <span style="font-size:calc(15px * var(--font-scale));">≈ '+fmtJPY(p.unsettledShare/state.rate)+'</span></div>'
++ '<div class="person-sub">未結算已付（幫大家俾咗）：<b>'+fmtHKD(p.unsettledPaid)+'</b>（≈ '+fmtJPY(p.unsettledPaid/state.rate)+'）<br/>'
++ '淨結算：'+netTxt+'<br/>'
++ '已結清消費（不計入上面總額）：<b>'+fmtHKD(p.settledShare)+'</b>（≈ '+fmtJPY(p.settledShare/state.rate)+'）</div></div>';
+}).join("") + '</div>' : '<p class="muted">暫時未有同行者。</p>';
 /* settlement */
-var bal = computeBalances(), debtors=[], creditors=[];
-for(var n in bal){ if(bal[n] < -0.01) debtors.push({n:n, amt:-bal[n]}); else if(bal[n] > 0.01) creditors.push({n:n, amt:bal[n]});}
-var lines = [];
-debtors.forEach(function(d){ creditors.forEach(function(c){
-if(d.amt<=0.01||c.amt<=0.01) return;
-var pay = Math.min(d.amt, c.amt); d.amt-=pay; c.amt-=pay;
-lines.push("💸 <b>"+esc(d.n)+"</b> 應該付 <b>"+esc(c.n)+"</b>："+fmtHKD(pay)+"（≈ "+fmtJPY(pay/state.rate)+"）");
-});});
+var lines = computeSettlements().map(function(s){
+return "💸 <b>"+esc(s.from)+"</b> 應該付 <b>"+esc(s.to)+"</b>："+fmtHKD(s.hkd)+"（≈ "+fmtJPY(s.hkd/state.rate)+"）";
+});
 $("settleResult").innerHTML = '<div class="settlebox">'+(lines.length? lines.join("<br/>"): "🎉 暫時大家互不相欠！")+'</div>';
 /* history */
 var h = $("settleHistory");
@@ -2545,16 +2596,108 @@ state.expenses = state.expenses.filter(function(ex){ return String(ex.id)!==Stri
 renderExpenses(); save(true);
 }
 });
-function billText(){
-var lines = ["🧾 Gogogothere 最終帳單明細 — "+state.tripTitle, "匯率：1 日圓 ＝ "+state.rate+" 港幣", ""];
-state.expenses.forEach(function(ex){
-lines.push((ex.settled?"✔ 已結清 ":"・ ")+ex.name+"｜"+ex.payer+" 付 "+(ex.currency==="JPY"?fmtJPY(ex.amount):fmtHKD(ex.amount))+"（"+(ex.split==="equal"?"人均":"分開付")+"） "+ex.createdAt);
+/* ---------- 匯出 Excel 帳單（.xlsx，Google Sheets 開到） ----------
+   三張表：「帳單細明」逐項列項目、金額、付款人、參與人同每人嗰項應付，
+   最尾有未結算小計（每人消費總額）、已結清小計、全部總計；
+   「每人消費總額」每人未結算／已結清消費、已付同淨額（HKD＋JPY）；
+   「結算」邊個應該付邊個幾多。金額係數字格，方便喺 Sheets 再計。 */
+function round2(n){ return Math.round((Number(n)||0)*100)/100;}
+function round0(n){ return Math.round(Number(n)||0);}
+function xlsxSheet(rows, widths, colFormats){
+var ws = XLSX.utils.aoa_to_sheet(rows);
+ws["!cols"] = widths.map(function(w){ return { wch:w};});
+rows.forEach(function(row, r){
+row.forEach(function(v, c){
+if(typeof v!=="number" || !colFormats[c]) return;
+var cell = ws[XLSX.utils.encode_cell({r:r, c:c})];
+if(cell) cell.z = colFormats[c];
 });
-lines.push("", "結算結果：");
-var bal = computeBalances(), txt = $("settleResult").textContent.trim();
-lines.push(txt);
-if(state.settledHistory.length){ lines.push("", "結清紀錄："); state.settledHistory.forEach(function(x){ lines.push("✔ "+x.name+" — "+x.time+"（"+x.by+"）");});}
-return lines.join("\n");
+});
+return ws;
+}
+function exportBillXlsx(){
+if(typeof XLSX==="undefined" || !XLSX.utils){ toast("⚠️ Excel 元件未載入，請檢查網絡後再試"); return;}
+try{
+var people = computePersonStats();
+var names = people.map(function(p){ return p.name;});
+var HKD_FMT = '#,##0.00', JPY_FMT = '#,##0';
+/* --- 表一：帳單細明 --- */
+var detailHead = ["項目","日期","付款人","分帳方式","參與人","幣種","金額（原幣）","金額 HKD","金額 JPY","狀態"]
+.concat(names.map(function(n){ return n+" 應付 HKD";}))
+.concat(names.map(function(n){ return n+" 應付 JPY";}));
+var detailRows = [
+["🧾 Gogogothere 帳單細明 — "+state.tripTitle],
+["匯出時間", nowStr(), "匯率", "1 日圓 = "+state.rate+" 港幣", "說明", "未結算小計不包括已結清項目；每人應付欄空白即係嗰項冇份"],
+[],
+detailHead
+];
+var unsettledAmtHKD = 0, unsettledAmtJPY = 0, settledAmtHKD = 0, settledAmtJPY = 0;
+state.expenses.forEach(function(ex){
+var amtHKD = toHKD(ex.amount, ex.currency), amtJPY = toJPY(ex.amount, ex.currency);
+if(ex.settled){ settledAmtHKD += amtHKD; settledAmtJPY += amtJPY;}
+else { unsettledAmtHKD += amtHKD; unsettledAmtJPY += amtJPY;}
+var parts = (ex.participants && ex.participants.length)? ex.participants.slice(): Object.keys(ex.shares||{});
+function shareCell(n, cur){
+if(parts.indexOf(n)<0 && !(ex.shares && ex.shares[n]!==undefined)) return "";
+var v = (ex.shares && ex.shares[n]) || 0;
+return cur==="HKD"? round2(toHKD(v, ex.currency)): round0(toJPY(v, ex.currency));
+}
+detailRows.push([ex.name, ex.createdAt||"", ex.payer||"", ex.split==="equal"?"人均":"分開付", parts.join("、"),
+ex.currency==="JPY"?"日圓 JPY":"港幣 HKD", round2(ex.amount), round2(amtHKD), round0(amtJPY), ex.settled?"已結清":"未結算"]
+.concat(names.map(function(n){ return shareCell(n, "HKD");}))
+.concat(names.map(function(n){ return shareCell(n, "JPY");})));
+});
+function detailTotalRow(label, amtHKD, amtJPY, shareOf){
+return [label,"","","","","","", round2(amtHKD), round0(amtJPY), ""]
+.concat(people.map(function(p){ return round2(shareOf(p));}))
+.concat(people.map(function(p){ return round0(shareOf(p)/state.rate);}));
+}
+detailRows.push(detailTotalRow("未結算小計（每人消費總額）", unsettledAmtHKD, unsettledAmtJPY, function(p){ return p.unsettledShare;}));
+detailRows.push(detailTotalRow("已結清小計", settledAmtHKD, settledAmtJPY, function(p){ return p.settledShare;}));
+detailRows.push(detailTotalRow("全部總計", unsettledAmtHKD+settledAmtHKD, unsettledAmtJPY+settledAmtJPY, function(p){ return p.unsettledShare+p.settledShare;}));
+var detailFormats = {6:HKD_FMT, 7:HKD_FMT, 8:JPY_FMT};
+names.forEach(function(n, i){ detailFormats[10+i] = HKD_FMT; detailFormats[10+names.length+i] = JPY_FMT;});
+var wsDetail = xlsxSheet(detailRows,
+[26,16,12,10,24,10,14,13,13,10].concat(names.map(function(){ return 15;})).concat(names.map(function(){ return 15;})),
+detailFormats);
+wsDetail["!merges"] = [{ s:{r:0,c:0}, e:{r:0,c:5}}];
+if(state.expenses.length) wsDetail["!autofilter"] = { ref: XLSX.utils.encode_range({s:{r:3,c:0}, e:{r:3+state.expenses.length-1, c:detailHead.length-1}})};
+/* --- 表二：每人消費總額 --- */
+var personRows = [["同行者","未結算消費總額 HKD","未結算消費總額 JPY","未結算已付 HKD","未結算已付 JPY","淨額 HKD","淨額 JPY","結算狀態","已結清消費 HKD","已結清消費 JPY","全部消費 HKD","全部消費 JPY"]];
+people.forEach(function(p){
+personRows.push([p.name, round2(p.unsettledShare), round0(p.unsettledShare/state.rate),
+round2(p.unsettledPaid), round0(p.unsettledPaid/state.rate),
+round2(p.balance), round0(p.balance/state.rate),
+p.balance>0.01?"應收回":(p.balance<-0.01?"仲要付":"已平衡"),
+round2(p.settledShare), round0(p.settledShare/state.rate),
+round2(p.unsettledShare+p.settledShare), round0((p.unsettledShare+p.settledShare)/state.rate)]);
+});
+function sumPeople(f){ return people.reduce(function(s,p){ return s+f(p);}, 0);}
+personRows.push(["總計", round2(sumPeople(function(p){return p.unsettledShare;})), round0(sumPeople(function(p){return p.unsettledShare;})/state.rate),
+round2(sumPeople(function(p){return p.unsettledPaid;})), round0(sumPeople(function(p){return p.unsettledPaid;})/state.rate),
+round2(sumPeople(function(p){return p.balance;})), round0(sumPeople(function(p){return p.balance;})/state.rate), "",
+round2(sumPeople(function(p){return p.settledShare;})), round0(sumPeople(function(p){return p.settledShare;})/state.rate),
+round2(sumPeople(function(p){return p.unsettledShare+p.settledShare;})), round0(sumPeople(function(p){return p.unsettledShare+p.settledShare;})/state.rate)]);
+var wsPeople = xlsxSheet(personRows, [16,19,19,16,16,13,13,12,16,16,16,16],
+{1:HKD_FMT,2:JPY_FMT,3:HKD_FMT,4:JPY_FMT,5:HKD_FMT,6:JPY_FMT,8:HKD_FMT,9:JPY_FMT,10:HKD_FMT,11:JPY_FMT});
+/* --- 表三：結算（邊個付邊個） --- */
+var settlements = computeSettlements();
+var settleRows = [["應付俾人（付款人）","收款人","金額 HKD","金額 JPY"]];
+if(settlements.length){
+settlements.forEach(function(s){ settleRows.push([s.from, s.to, round2(s.hkd), round0(s.hkd/state.rate)]);});
+settleRows.push(["總計","", round2(settlements.reduce(function(a,s){return a+s.hkd;},0)),
+round0(settlements.reduce(function(a,s){return a+s.hkd;},0)/state.rate)]);
+} else settleRows.push(["暫時大家互不相欠 🎉","","",""]);
+var wsSettle = xlsxSheet(settleRows, [20,16,14,14], {2:HKD_FMT, 3:JPY_FMT});
+var wb = XLSX.utils.book_new();
+XLSX.utils.book_append_sheet(wb, wsDetail, "帳單細明");
+XLSX.utils.book_append_sheet(wb, wsPeople, "每人消費總額");
+XLSX.utils.book_append_sheet(wb, wsSettle, "結算");
+var d = new Date(); function pad(n){ return (n<10?"0":"")+n;}
+var fname = "gogogothere-bill-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+".xlsx";
+XLSX.writeFile(wb, fname);
+toast("⬇️ 已匯出 Excel 帳單，可用 Google Sheets 開啟");
+}catch(e){ toast("⚠️ 匯出 Excel 失敗，請再試一次");}
 }
 function download(name, content, type){
 var a = document.createElement("a");
@@ -2562,17 +2705,7 @@ a.href = URL.createObjectURL(new Blob([content], {type:type||"text/plain;charset
 a.download = name; document.body.appendChild(a); a.click(); a.remove();
 setTimeout(function(){ URL.revokeObjectURL(a.href);}, 2000);
 }
-$("exportTxtBtn").addEventListener("click", function(){ download("gogogothere-bill.txt", billText()); toast("⬇️ 已匯出文字帳單");});
-$("exportImgBtn").addEventListener("click", function(){
-var lines = billText().split("\n");
-var cv = document.createElement("canvas"); cv.width = 900; cv.height = 70 + lines.length*30;
-var ctx = cv.getContext("2d");
-ctx.fillStyle = "#fff5f8"; ctx.fillRect(0,0,cv.width,cv.height);
-ctx.fillStyle = "#5c2436"; ctx.font = "20px sans-serif";
-lines.forEach(function(l,i){ ctx.fillText(l.slice(0,52), 30, 48+i*30);});
-var a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = "gogogothere-bill.png"; a.click();
-toast("🖼️ 已匯出圖片帳單");
-});
+$("exportXlsxBtn").addEventListener("click", exportBillXlsx);
 
 /* ---------- FX ---------- */
 function renderRate(){ $("rateInput").value = state.rate; $("rateEcho").textContent = "即係 ¥1,000 ≈ "+fmtHKD(1000*state.rate)+" ｜ ¥10,000 ≈ "+fmtHKD(10000*state.rate); renderExpenses();}
@@ -2757,9 +2890,10 @@ function makeQR(){ /* 分享 QR 已由同步密鑰取代，保留空函數俾舊
    改下面 version 同 items 就會再顯示新嗰次一次。 */
 var REVISION_SEEN_KEY = "gogogothere_revision_seen";
 var REVISION_NOTICE = {
-version: "2026-12-14-5",
+version: "2026-12-14-6",
 items: [
-"22/12 退房已確認：HOTEL TORIFITO HAKATA GION 退房時間 11:00、退房後可寄存行李。照原計劃早啲退房，博多站早餐（喜水丸或 DACOMECCA 未食嗰間），行李寄博多站置物櫃，10:00–11:30 AMU／KITTE 最後補購加早午餐，12:00 去機場。首頁出發前清單「確認酒店退房時間」已剔走並標明已確認 11:00"
+"記帳 ＆ 結算加咗「每人消費數字」：每位同行者未結算消費總額、已付同淨結算，港幣同日圓雙幣顯示；已結清消費分開列，唔計入未結算總額",
+"帳單匯出改做 Excel（.xlsx）：取代咗之前嘅文字同圖片匯出，檔案可用 Google Sheets 開啟，入面有逐項細明（項目、金額、付款人、參與人、每人應付）、每人消費總額同邊個應該付邊個幾多"
 ]
 };
 function showRevisionNoticeOnce(){
